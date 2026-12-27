@@ -1,0 +1,1014 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.09in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdftitle={Beyond the orthoplex in angular nearest neighbor search}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Beyond the orthoplex}
+\fancyhead[R]{\small\color{ink}Angular nearest neighbor search}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Q}{\overline\Phi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\argmax}{arg\,max}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Beyond the orthoplex in angular\\[2pt]
+nearest neighbor search\par}
+\vspace{7pt}
+{\small Research manuscript \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+\begin{abstract}
+We prove Laarhoven's conjecture on the suboptimality of the orthoplex
+for Gaussian project-and-partition hashing. For any fixed $a>1$, a
+single cyclic code of $\lceil k^a\rceil$ sites in dimension $k$ beats
+the orthoplex simultaneously at every acute angle once $k$ is large
+enough. At each fixed angle it removes a fraction $1-1/a+o(1)$ of
+the excess over the limiting exponent $\beta=\tan^2(\theta/2)$.
+A second construction uses regular hexagons in orthogonal planes.
+It gives a strict fixed-angle improvement with linear decoding time.
+We also optimize over all finite measurable partitions of the
+projected sphere. The minimum possible excess, interpreted as an
+infimum, is
+$(1-\beta)\sqrt{\beta(\log k+\log\log k+O_\theta(1))/k}$.
+We determine the necessary effective number of cells. Random
+Voronoi partitions of the predicted size attain the bound with
+high probability. The proofs use Gaussian maxima for the
+uniform comparison and a two-point spherical cap estimate for the
+dimension bound.
+\end{abstract}
+
+\section{The question}
+
+A common rule for angular retrieval is to project a vector onto $k$
+Gaussian coordinates and return the index and sign of the largest
+coordinate in absolute value. This is the nearest-site rule for the
+orthoplex $\OO_k=\{\pm e_i:1\le i\le k\}$.
+Is there a better partition of the same projected space?
+Laarhoven \cite[Conjecture~5]{Laarhoven} asked whether, for each
+acute angle, the orthoplex is beaten in every sufficiently large
+dimension. We answer this question and determine the first two
+orders of the correction to the limiting exponent.
+
+Let $X,Z$ be independent standard Gaussian vectors in $\R^k$ and let
+\[
+  Y=rX+\sqrt{1-r^2}\,Z,\qquad
+  r=\cos\theta\in(0,1),\qquad \beta=\frac{1-r}{1+r}.
+\]
+This is the joint law of the projections of two unit vectors at
+angle $\theta$ by the same matrix of independent standard normal
+entries. A finite measurable partition $\PP$ of $S^{k-1}$ labels
+each nonzero vector by its direction. With $p_i$ the normalized
+surface masses of its cells, write
+\[
+ S_\PP(r)=\Pr\{\PP(X)=\PP(Y)\},\qquad
+ P_\PP=S_\PP(0)=\sum_i p_i^2,\qquad
+ \rho_\PP(r)=\frac{\log(1/S_\PP(r))}{\log(1/P_\PP)}.
+\]
+We use natural logarithms, take $P_\PP<1$, and use independent
+projected directions as the far baseline. For a finite set $\CC$
+of distinct unit sites we use the same subscripts for its partition
+by $\argmax_{c\in\CC}\ang{c}{X}$. Ties have probability zero.
+Put $\Delta_\PP(r)=\rho_\PP(r)-\beta$.
+
+\begin{theorem}[Uniform improvement]\label{th:uniform}
+Fix $a>1$. For each sufficiently large $k$ there is a cyclically
+transitive code $\CC_k\subset S^{k-1}$ of $\lceil k^a\rceil$ sites
+such that
+\begin{equation}\label{eq:uniform}
+ \limsup_{k\to\infty}\ \sup_{0<r<1}
+ \frac{\Delta_{\CC_k}(r)}{\Delta_{\OO_k}(r)}<1 .
+\end{equation}
+For each fixed $0<r<1$, the ratio tends to $1/a$. In particular the
+same code beats the orthoplex for all $0<\theta<\pi/2$.
+\end{theorem}
+
+\begin{theorem}[Optimal dimension dependence]\label{th:sharp}
+For fixed $0<r<1$, let $R_k$ be the infimum of $\rho_\PP(r)$ over
+all finite measurable partitions of $S^{k-1}$, or over just the
+partitions induced by finite spherical codes. In either case,
+\begin{equation}\label{eq:dim}
+ R_k=\beta+(1-\beta)\sqrt{\frac{\beta}{k}
+             \big(\log k+\log\log k+O_r(1)\big)} .
+\end{equation}
+Every sequence with $\Delta_\PP(r)\sim
+(1-\beta)\sqrt{\beta\log k/k}$ must have
+\begin{equation}\label{eq:size}
+ \log(1/P_\PP)\sim T_*=\tfrac12\sqrt{k\log k/\beta}.
+\end{equation}
+A code of $\lceil e^{T_*}\rceil$ independent uniform sites attains
+\eqref{eq:dim} to the indicated precision with probability tending
+to one.
+\end{theorem}
+
+Since $1/P_\PP$ is at most the number of cells, the last result
+also gives the least possible growth of the number of sites on the
+logarithmic scale. The two theorems use different budgets.
+For instance, $k^2$ sites halve the fixed-angle excess of the
+orthoplex to first order. Attaining the optimum in
+Theorem~\ref{th:sharp} requires superpolynomially many sites.
+Both results concern collision exponents at a given projection
+dimension. Evaluation time per projection must be accounted for
+separately in an implementation.
+
+There is also a linear-time answer to the original fixed-angle
+question. Pair the coordinates and use the six vertices of a
+regular hexagon in each pair of coordinate axes. Return the single
+highest score over all pairs. Thus the sites form a union of
+hexagons in orthogonal planes. Ignore the last coordinate if $k$
+is odd. Call this code $\mathcal H_k$.
+
+\begin{theorem}[Linear decoding]\label{th:linear}
+The code $\mathcal H_k$ has $6\lfloor k/2\rfloor$ sites, takes
+$O(k)$ operations to decode after projection, and satisfies,
+for every fixed $0<r<1$,
+\begin{equation}\label{eq:hex}
+ \rho_{\OO_k}(r)-\rho_{\mathcal H_k}(r)
+ \sim\frac{1-\beta}{2}\log(3/2)\,
+             \frac{\log\log k}{(\log k)^2}.
+\end{equation}
+\end{theorem}
+
+Section~\ref{sec:blocks} proves this directly. It provides a short
+route to the original conjecture independent of the two stronger
+asymptotic comparisons above.
+
+\paragraph{Background.}
+Andoni et al.\ \cite{Andoni} computed the leading exponent of
+cross-polytope hashing and studied lower bounds for restricted
+ranges. Laarhoven \cite[Theorem~4 and Section~1.4]{Laarhoven}
+proposed comparing cells to caps, optimized the cap expression
+numerically in low dimensions, and suggested studying random
+codes of superlinear size. Our cap analysis keeps the polynomial prefactors in the
+two-point probability. These prefactors determine both the
+scale of the optimum and the $\log\log k$ term in \eqref{eq:dim}.
+We compare at the actual value of $\sum_i p_i^2$, which allows
+arbitrary unequal cells. For the uniform statement we also need
+the probability that two nearly identical Gaussian score vectors
+have the same maximizing index. We derive the relevant special
+case of extremal concurrence \cite{DRS} directly for the arrays
+of scores used here.
+
+A related problem fixes the number of equal Gaussian masses and
+allows any dimension. Recent preprints by Zhang and Yang
+\cite{ZY} and Lu \cite{Lu} study the failure of simplex optimality
+in that setting. Our feasible sets are conical, the dimension is
+prescribed, and the number of labels enters both collision
+probabilities. Theorem~\ref{th:sharp} allows the masses themselves
+to vary.
+
+\section{Gaussian inequalities and the code}
+
+We record three facts about $S=S_\PP$. For standard Gaussian measure
+$\gamma$ let $T_t f(x)=\E f(tx+\sqrt{1-t^2}Z)$. By the Hermite
+expansion and Gaussian hypercontractivity \cite[Chapter~11]{OD},
+\begin{align}
+ S(r)&=\sum_{j\ge0}b_jr^j,\quad b_j\ge0,\quad b_0=P_\PP,\quad
+                       \sum_jb_j=1,\label{eq:H}\\
+ \Pr(X,Y\in A)&=\|T_{\sqrt r}\ind_A\|_2^2
+       \le \|\ind_A\|_{1+r}^2=\gamma(A)^{1+\beta} .\label{eq:hc}
+\end{align}
+Here the cells in Gaussian space are cones, and $b_j$ sums the
+squared norms of their degree-$j$ components. Thus $S$ increases
+with $r$ and $t\mapsto-\log S(e^{-t})$ is concave by H\"older's
+inequality. In \eqref{eq:hc} the inequality is strict for
+$0<\gamma(A)<1$. Indeed, replacing the indicator by
+$\ind_A+\eps\ind_{A^c}$ increases the squared $L^{1+r}$
+norm by $O(\eps^{1+r})$ and the squared $L^2$ norm after smoothing
+by $2\eps\Pr(X\in A,Y\notin A)+O(\eps^2)$, with positive linear
+coefficient. Consequently
+\begin{equation}\label{eq:jensen}
+ S(r)<\sum_i p_i^{1+\beta}\le P_\PP^\beta,
+\end{equation}
+by concavity of $x^\beta$ under weights $p_i$. In particular
+$\Delta_\PP(r)>0$.
+
+Write $\phi,\Phi,\Q$ for the standard normal density, distribution
+and upper tail, respectively. Let $H_r(u)$ denote the probability
+that two standard normals with correlation $r$ both exceed $u$.
+Borell's Gaussian noise stability theorem \cite{MN} gives
+\begin{equation}\label{eq:borell}
+ \Pr(X,Y\in A)\le H_r(\Q^{-1}(\gamma(A))).
+\end{equation}
+
+\paragraph{A transitive family.}
+Put $m=\lceil k^a\rceil$ and $h=\lfloor k/2\rfloor$. For frequencies
+$f_1,\ldots,f_h$ modulo $m$, take the sites
+\begin{equation}\label{eq:orbit}
+ c_j=h^{-1/2}\big(\cos(2\pi f_\ell j/m),\sin(2\pi f_\ell j/m)
+                \big)_{\ell=1}^h,\qquad 0\le j<m ,
+\end{equation}
+padding by zero if $k$ is odd. Simultaneous plane rotations shift
+all the indices by one. For independent uniform frequencies and
+any nonzero difference $i-j$, the inner product is an average of
+$h$ independent mean-zero cosines. Hoeffding's inequality and a
+union bound over differences give a choice with
+\begin{equation}\label{eq:weak}
+ \max_{i\ne j}|\ang{c_i}{c_j}|\le\delta_k
+       =\sqrt{6\log m/h}=o(1/\log m).
+\end{equation}
+Fix such a choice for each large $k$. The sites are distinct and
+all cells have mass $1/m$. The scores can be computed by adding
+the complex coordinate pairs to their frequency bins and taking
+the real part of a discrete Fourier transform, in
+$O(k+m\log m)$ arithmetic operations after projection.
+
+Below $m$ can denote the size of either \eqref{eq:orbit} or $\OO_k$,
+the latter with $m=2k$. Both are transitive. All off-diagonal
+correlations of the scores $W_i=\ang{c_i}{X}$ are $o(1/\log m)$
+in absolute value except for the antipodal pairs in $\OO_k$.
+Set
+\[
+ L=\log m,\qquad m\Q(u)=1,\qquad
+ u^2=2L-\log L+O(1).
+\]
+The last formula follows from Mills' estimate
+$\Q(x)\asymp e^{-x^2/2}/(1+x)$ for $x\ge0$ and $u\sim\sqrt{2L}$.
+We use $L,u$ with these definitions for any code of size $m$.
+
+\section{Linear decoding by orthogonal blocks}\label{sec:blocks}
+
+The improvement in Theorem~\ref{th:linear} is smaller than the error
+in an estimate of the exponent up to $O_r(1/\log k)$. We show that
+the constant at that order is universal for repeated fixed blocks.
+
+\begin{lemma}\label{lem:blocks}
+Fix a set of $q\ge2$ distinct unit vectors. Form a code by taking
+$N$ copies in mutually orthogonal subspaces and put $m=qN$.
+For fixed $r\in(0,1)$, as $N\to\infty$,
+\begin{equation}\label{eq:block}
+ S(r)=m^{-\beta}u^{-2\lambda}
+ \frac{\Gamma(1-\lambda)^2}{(2\pi)^\lambda\sqrt{1-r^2}}
+       \big(1+O(1/L)\big),\qquad \lambda=\frac{r}{1+r}.
+\end{equation}
+The implied constant may depend on the block and $r$.
+\end{lemma}
+\begin{proof}
+Let $\alpha<1$ be the maximum of $r$ and the inner products of
+distinct sites in a single block. Choose a constant $\tau$ with
+$1+\alpha<\tau<2$ and let $b=\sqrt{\tau L}$. For either vector the
+chance that the largest score falls below $b$ is at most
+$\Phi(b)^N$, by keeping one score per block. This is smaller than
+any inverse power of $m$, since $N\Q(b)=m^{1-\tau/2+o(1)}$.
+We may therefore integrate only over winning scores $x,y\ge b$.
+
+Fix a candidate site and condition on its two scores $x,y$.
+Write $z=m\Q(x)$ and $w=m\Q(y)$. We show that the conditional
+probability of winning both times is
+\begin{equation}\label{eq:win}
+ e^{-z-w}\big(1+O(m^{-\eta})\big)
+\end{equation}
+uniformly on this domain for some $\eta>0$. In a different block
+the probabilities of the $2q$ individual exceedance events
+sum to $q(z+w)/m$. Any two corresponding scores have
+correlation at most $\alpha$, including scores of the same site
+on different queries. By considering their sum, the probability
+of both events is at most $\exp(-b^2/(1+\alpha))$, also valid for
+antipodes. The first two Bonferroni bounds give the probability
+of no such event in that block as
+\[
+ 1-q(z+w)/m+O(m^{-\tau/(1+\alpha)}).
+\]
+Raise this to the power $N-1$ using independence. Since
+$(z+w)/m=O(m^{-\tau/2})$, both the accumulated error and the
+quadratic correction in the logarithm are polynomially small.
+Within the candidate's block each other site of inner product $d$
+has conditional first score $N(dx,1-d^2)$ and similarly for $y$
+on the second query. Its first chance of winning is at most
+$\Q(b\sqrt{(1-\alpha)/(1+\alpha)})$, with zero chance for an
+antipode. A union bound over this fixed block proves \eqref{eq:win}.
+
+Let $\phi_r$ be the bivariate normal density of the two scores.
+Changing variables from $x,y$ to $z,w$ and summing over the $m$
+candidates gives weight
+\[
+ \frac{\phi_r(x,y)}{m\phi(x)\phi(y)}
+  =\frac{m^{-\beta}}{\sqrt{1-r^2}}\,
+    \frac{[B(x)B(y)]^\lambda}{(zw)^\lambda}
+    \exp\left(-\frac{r(x-y)^2}{2(1-r^2)}\right),
+ \qquad B(x)=e^{x^2/2}\Q(x).
+\]
+Uniformly for $x,y\ge b$, $|x-u|\le|\log z|/b$ and
+$|y-u|\le|\log w|/b$, since $u\ge b$ for large $m$ and the
+normal hazard rate $\phi(t)/\Q(t)$ is at least $t$ for $t>0$.
+Mills' expansion $B(x)=(2\pi)^{-1/2}x^{-1}(1+O(x^{-2}))$ gives
+\[
+ [2\pi u^2 B(x)B(y)]^\lambda
+       \exp\left(-\frac{r(x-y)^2}{2(1-r^2)}\right)
+  =1+O\left(\frac{1+|\log z|^2+|\log w|^2}{L}\right).
+\]
+Indeed $x/u,y/u$ are bounded below by a positive constant, so
+their powers with exponent $-\lambda$ are bounded and Lipschitz
+there. For the exponential use $1-e^{-t}\le t$.
+
+Multiplying by \eqref{eq:win}, the remaining integral has weight
+$e^{-z-w}(zw)^{-\lambda}$ for $0<z,w\le m\Q(b)$.
+The logarithmic error terms are integrable under this weight and
+the omitted tails decay faster than any power of $m$. Its integral
+over the positive quadrant is $\Gamma(1-\lambda)^2$.
+This proves \eqref{eq:block}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:linear}]
+For the orthoplex use the two-point block $\{-1,1\}$, and for
+$\mathcal H_k$ use the regular hexagon. Both codes are transitive,
+so $P=1/m$ and \eqref{eq:block} gives
+\[
+ \Delta=\frac{(1-\beta)\log u+C_r}{L}+O_r(L^{-2}),
+\]
+with exactly the same $C_r$ for the two blocks. Their log sizes
+differ by $\log(3/2)+O(1/k)$. As a function of $L$, the derivative
+of $\log u$ is $\Q(u)/(u\phi(u))=O(1/L)$. Hence the numerators
+differ by $O_r(1/L)$ and each is
+$\tfrac12(1-\beta)\log L+O_r(1)$. Subtracting gives
+\eqref{eq:hex}. Each plane needs only three dot products and
+their negatives, followed by a global maximum.
+\end{proof}
+
+\section{Angles outside the transition near zero}\label{sec:outside}
+
+In this section and the next, $\Delta$ and $S$ refer to either
+the cyclic code \eqref{eq:orbit} or the orthoplex.
+
+We first give the estimate that already settles the stated
+fixed-angle conjecture. Near $r=0$ it is important to retain
+the factor $1-\beta$ even in the error.
+
+\begin{lemma}\label{lem:smallr}
+For both codes, uniformly for $0<r\le1/2$,
+\[
+ L\Delta=(1-\beta)\big(\tfrac12\log L+O(1)\big).
+\]
+\end{lemma}
+\begin{proof}
+Let $B(u)=e^{u^2/2}\Q(u)$. In the density integral for $H_r(u)$,
+substitute $x=u+(1+r)v$, $y=u+(1+r)w$, with $v,w\ge0$. The
+constant and linear parts of the negative log density, apart
+from normalization, give $u^2/(1+r)+u(v+w)$. The quadratic
+part is at least $(v^2+w^2)/2$ by its smallest eigenvalue.
+Since $\int_0^\infty e^{-uv-v^2/2}\,dv=\sqrt{2\pi}B(u)$,
+\eqref{eq:borell} gives
+\[
+ S(r)\le mH_r(u)
+ \le m^{-\beta}\frac{(1+r)^2}{\sqrt{1-r^2}}B(u)^{1-\beta}.
+\]
+The logarithm of the prefactor before $B(u)^{1-\beta}$, excluding
+$m^{-\beta}$, is $O(r)=O(1-\beta)$. Also
+$-\log B(u)=\tfrac12\log L+O(1)$. This proves the lower bound
+on $\Delta$.
+
+For the other direction, the bilinear form $\E f(X)g(Y)$ is
+positive semidefinite by smoothing with $T_{\sqrt r}$. Apply
+Cauchy--Schwarz to a cell indicator $\ind_A$ and
+$g(x)=\exp(\lambda\ang{c}{x}-\lambda^2/2)$ for its site $c$.
+Write $d=\E[\ang{c}{X}\mid X\in A]$. Conditional expectation and
+Jensen's inequality give
+\[
+ \E\ind_A(X)g(Y)\ge m^{-1}\exp(\lambda rd-\lambda^2r^2/2),
+ \qquad \E g(X)g(Y)=e^{\lambda^2r}.
+\]
+Taking $\lambda=d/(1+r)$ yields
+\[
+ \Pr(X,Y\in A)\ge m^{-2}\exp\big(rd^2/(1+r)\big).
+\]
+By transitivity $d=\E\max_i W_i$. We claim that $d^2\ge u^2-O(1)$.
+
+Indeed, the pairwise correlations are bounded above by
+$\delta=o(1/L)$ with $\delta\ge0$. Comparing to independent
+standard normals $G_i$ with a common component added gives
+\[
+ d\ge\E\max_i\big(\sqrt{1-\delta}\,G_i+\sqrt\delta\,G_0\big)
+   =\sqrt{1-\delta}\,\E\max_{1\le i\le m}G_i .
+\]
+For completeness, interpolate the covariance linearly from that of
+$W$ to the comparison covariance. For the smooth maximum
+$t^{-1}\log\sum_i e^{t x_i}$, $t>0$, Gaussian integration by parts
+gives the derivative of its expectation as half the sum of
+covariance increments times expected second derivatives. Diagonal
+increments vanish and the mixed derivatives are nonpositive.
+One can add independent noise of variance $\eps$ at both ends and
+then let $\eps\downarrow0$, followed by $t\to\infty$.
+
+The expected deficit below $u$ of the independent maximum is
+$O(1/u)$. For $0\le z\le u^2$, translating the normal integral gives
+$\Q(u-z/u)\ge e^{z/2}\Q(u)$, so the probability of a deficit
+at least $z/u$ is at most $\exp(-e^{z/2})$. The integral below
+zero is bounded by $2^{1-m}\int_0^\infty\Q(x)\,dx$. This proves
+the claim since $\delta u^2=o(1)$. Summing over cells now gives
+\[
+ L\Delta\le(1-\beta)(L-d^2/2)
+          \le(1-\beta)(\tfrac12\log L+O(1)).
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+For both codes, uniformly for $1/2\le r<1$,
+\[
+ S(r)\asymp m^{-\beta}\frac{u^\beta}{1+u\sqrt\beta},
+ \qquad
+ L\Delta=\log(1+u\sqrt\beta)-\beta\log u+O(1).
+\]
+\end{lemma}
+\begin{proof}
+For $x\ge1$ we have, with absolute comparison constants,
+\begin{equation}\label{eq:twotails}
+ H_r(x)\asymp \Q(x)\Q(\sqrt\beta\, x).
+\end{equation}
+Conditioning on the first normal exceeding $x$ gives the lower
+bound. Using the independent standardized sum and difference
+gives the identity, with $G$ standard normal,
+\[
+ H_r(x)=\E\Q\big(\sqrt{1+\beta}\,x+\sqrt\beta\,|G|\big).
+\]
+The inequality $\Q(x+b)\le\Q(x)e^{-xb-b^2/2}$ for $b\ge0$
+bounds this by $\Q(x)e^{-\beta x^2/2}\E e^{-x\sqrt\beta |G|}$,
+which gives the upper bound. Hence $S\le mH_r(u)\lesssim
+\Q(\sqrt\beta\,u)$ by \eqref{eq:borell}.
+
+For a matching lower bound let $\Q(v)=\eta/m$ with $\eta=1/10$.
+For each site $i$ require both its scores to lie in $[v,2v]$.
+This has probability at least $H_r(v)-2\Q(2v)=(1-o(1))H_r(v)$,
+since $H_r(v)\ge\Q(v)^2$ and $v^2=u^2+O(1)$.
+Conditional on these two scores $x,y$, a competitor with
+inner product $b$ with site $i$ has marginal laws
+$N(bx,1-b^2)$ and $N(by,1-b^2)$. This follows by projecting
+off $c_i$ in the two Gaussian vectors. An antipodal competitor
+cannot win. For the others $|b|v^2=o(1)$ uniformly, so each
+conditional probability of exceeding $v$ is at most
+$(1+o(1))\eta/m$ by Mills' ratio. A union bound leaves conditional
+probability at least $1-3\eta$ that this site wins twice.
+The winning events are disjoint. Thus
+\[
+ S(r)\gtrsim mH_r(v)\asymp\Q(\sqrt\beta\,u).
+\]
+Finally $e^{-u^2/2}\asymp u/m$ and another use of Mills' estimate
+give the result.
+\end{proof}
+
+For fixed $r$, the two lemmas give the same leading term
+\begin{equation}\label{eq:fixed}
+ \Delta=\frac{1-\beta}{2}\frac{\log L}{L}+O_r(1/L).
+\end{equation}
+In particular the ratio in \eqref{eq:uniform} tends to $1/a$ at
+every fixed $r$. Write $L_0,u_0$ for the parameters of $\OO_k$,
+and $L_1,u_1$ for those of $\CC_k$. We have
+$L_1/L_0\to a$ and $u_1/u_0\to\sqrt a$. The same ratio limit for
+the excesses holds for any sequence $0<r\le1/2$ by
+Lemma~\ref{lem:smallr}. It also holds for $r\ge1/2$ whenever
+$\beta L_0\to\infty$. Indeed the main expression in
+Lemma~\ref{lem:tail} changes by $O_a(1)$ between the two codes
+and diverges, since it equals
+$(1-\beta)\log(u\sqrt\beta)+\tfrac12\beta\log\beta+o(1)$
+in this range and $\beta\le1/3$.
+
+\section{The transition and arbitrarily small angles}
+
+When $\theta$ has order $1/\sqrt{\log k}$ the spacing of the top
+scores and their perturbations have the same order. Bounded
+multiplicative errors for $S$ no longer suffice.
+
+\begin{lemma}\label{lem:concur}
+Let $s=-u^2\log r\to s_0\in(0,\infty)$ as $m\to\infty$.
+For either code, $S(r)\to F(s_0)$, where for independent standard
+normals $G,G'$,
+\[
+ F(s)=\E_G\left[\frac{1}
+   {\E_{G'}\exp\{\sqrt{2s}\,(G'-G)_+\}}\right].
+\]
+Also $1-F(s)\sim\sqrt{2s/\pi}$ as $s\downarrow0$.
+\end{lemma}
+\begin{proof}
+Set $V_i=\ang{c_i}{Z}$ independently of the array $(W_i)_i$ and
+consider the points
+\[
+  (x_i,z_i)=\big(u(W_i-u),V_i\big).
+\]
+On bounded rectangles they converge to a Poisson point process with
+intensity $e^{-x}\,dx\,\phi(z)\,dz$. Here are details accounting for
+the dependence. For each fixed $\ell$, a tuple of $\ell$ distinct
+indices containing no antipodes has score covariance
+$I+E$ with entries of $E$ uniformly $o(u^{-2})$. The corresponding
+marks form an independent copy. On bounded rectangles, the density
+of the tuple relative to independent points is $1+o(1)$ uniformly.
+Indeed the determinant tends to one and the error in the quadratic
+form is $o(u^{-2})O_\ell(u^2)=o(1)$. A tuple containing antipodes
+cannot place both scores in the window, and there are only
+$O_\ell(m^{\ell-1})$ such tuples. Since
+$m\phi(u+x/u)/u\to e^{-x}$ uniformly on compact sets, mixed
+factorial moments of counts in disjoint bounded rectangles tend to
+those of independent Poisson variables of the claimed means.
+These moments determine the joint law, giving the asserted local
+convergence.
+
+The two maximizers are tight in these coordinates. For the first
+maximum the same argument with the marks omitted gives the limit
+for scores in bounded windows, and the union bound above $B$ gives
+$\limsup_m\Pr(\max_i x_i>B)\le e^{-B}$. The probability there is
+no point in $[-B,B]$ tends to $\exp(-e^B+e^{-B})$. The mark at
+the maximizing index is an independent standard normal. For the
+second maximum apply this argument to
+\[
+ W'_i=rW_i+\sqrt{1-r^2}V_i,\qquad
+ V'_i=-\sqrt{1-r^2}W_i+rV_i .
+\]
+These two arrays have the original joint law. Inverting the
+rotation preserves tightness of the rescaled coordinates at this
+index since $u^2(1-r)$ and $u\sqrt{1-r^2}$ are bounded.
+
+On compact sets the transformed second score satisfies
+\[
+ u(W'_i-u)=rx_i-u^2(1-r)+u\sqrt{1-r^2}z_i
+       \longrightarrow x_i-s_0+\sqrt{2s_0}\,z_i .
+\]
+Thus we need the probability that a single Poisson point maximizes
+both $x$ and $x-s_0+\sqrt{2s_0}\,z$. Each score has intensity
+$e^{-x}\,dx$ in its own coordinate, so both maxima are finite
+and unique almost surely. Restriction to increasing compact
+rectangles and the tightness just proved justify passage to the
+limit for this event.
+
+Given a candidate $(x,z)$, the intensity of points beating it on at
+least one score is $e^{-x}A(z)$, where
+$A(z)=\E_{G'}\exp(\sqrt{2s_0}(G'-z)_+)$. Integrating the Poisson
+void probability against the candidate intensity gives
+\[
+ \int_{\R}\phi(z)\int_{\R}e^{-x}
+          \exp\{-e^{-x}A(z)\}\,dx\,dz
+    =\int_{\R}\frac{\phi(z)}{A(z)}\,dz .
+\]
+This candidate integration is the Poisson first moment formula,
+also obtained on finite windows by conditioning on the point count.
+For $t=\sqrt{2s}\downarrow0$, differentiate the reciprocal in
+expectation at zero. The difference quotients are dominated after
+averaging by the integrable variable
+$|G'-G|e^{|G'-G|}$ via conditional expectation. We obtain
+$(1-F(s))/t\to \E(G'-G)_+=1/\sqrt\pi$.
+\end{proof}
+
+Define
+\[
+ D(s)=-\log F(s)-s/4,\qquad D(0)=0.
+\]
+For $r=e^{-s/u^2}$ one has $\beta L\to s/4$. Thus $D$ is a
+pointwise limit of $-\log S(e^{-s/u^2})-s/4$, concave functions
+by \eqref{eq:H}. It is nonnegative by \eqref{eq:jensen} and
+$D(s)\sim\sqrt{2s/\pi}$ at zero. A nonnegative concave function
+on the entire half-line cannot decrease. Hence $D(s)>0$ for $s>0$.
+Moreover $D(s)/s$ is strictly decreasing. Equality at two positive
+arguments would force linearity on the whole segment from zero to
+the larger argument, contrary to the infinite slope at zero.
+
+For $-u_0^2\log r\to s_0\in(0,\infty)$ we therefore have
+\begin{equation}\label{eq:transition}
+ \frac{\Delta_{\CC_k}(r)}{\Delta_{\OO_k}(r)}
+ \longrightarrow \frac{D(a s_0)}{aD(s_0)}<1.
+\end{equation}
+
+\begin{lemma}\label{lem:smallangle}
+For either code, along every sequence with $0<\theta u\to0$,
+\[
+  1-S(\cos\theta)\sim\theta u/\sqrt\pi .
+\]
+\end{lemma}
+\begin{proof}
+Let $\sigma_{ij}$ be the integral of the standard $k$-dimensional
+Gaussian density over the common facet of the cones for $i$ and $j$,
+using $(k-1)$-dimensional area, and zero if absent. Gaussian
+integration by parts on each cone gives
+\begin{equation}\label{eq:facets}
+ \E\max_i W_i=\sum_{i<j}\|c_i-c_j\|\,\sigma_{ij}.
+\end{equation}
+Indeed, writing $x$ times the density as minus its gradient and
+dotting with $c_i$ gives the inward normal contribution. Combining
+the two sides gives exactly the distance in \eqref{eq:facets}.
+The boundary at infinity vanishes by Gaussian decay.
+All distances are at least $\sqrt2-o(1)$ and the exponential
+moment bound $\E\max_i W_i\le\inf_{t>0}(L/t+t/2)=\sqrt{2L}$
+implies $\sum_{i<j}\sigma_{ij}\le(1+o(1))u/\sqrt2$.
+
+Along $X\cos t+Z\sin t$, $0\le t\le\theta$, the normal component
+for each facet crosses zero with probability $\theta/\pi$, by
+circular symmetry. At the crossing time, determined by the two
+normal components, the tangential location is independently
+standard Gaussian on the hyperplane. Its probability of belonging
+to the facet is $\sqrt{2\pi}\,\sigma_{ij}$. Lower-dimensional
+faces are hit with probability zero. A change of label requires
+a crossing, so
+\[
+ 1-S(\cos\theta)\le\theta\sqrt{2/\pi}\sum_{i<j}\sigma_{ij}
+           \le(1+o(1))\theta u/\sqrt\pi .
+\]
+
+Conversely, fix $y>0$ and let $q=\lfloor y/(\theta u)\rfloor$.
+A union bound for changes of label along $q$ successive steps of
+angle $\theta$ gives
+$1-S(\cos(q\theta))\le q(1-S(\cos\theta))$. The successive
+pairs have the same law by rotational invariance in $(X,Z)$.
+Since $q\theta u\to y$, Lemma~\ref{lem:concur} gives
+\[
+ \liminf\frac{1-S(\cos\theta)}{\theta u}
+       \ge\frac{1-F(y^2/2)}{y}.
+\]
+Letting $y\downarrow0$ proves the matching bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:uniform}]
+The fixed-angle claim follows from \eqref{eq:fixed}. If
+$-u_0^2\log r\to0$, then $\theta u_0\to0$ and similarly for $u_1$.
+For either code $\beta L=O((\theta u)^2)=o(\theta u)$.
+Lemma~\ref{lem:smallangle} gives $L\Delta\sim\theta u/\sqrt\pi$,
+so the ratio tends to $1/\sqrt a$. The positive finite limits
+of $-u_0^2\log r$ were handled in \eqref{eq:transition}.
+If it tends to infinity, pass to a subsequence with $r\le1/2$
+or with $r\ge1/2$. In the latter range $\beta L_0\to\infty$.
+Section~\ref{sec:outside} gives the limit $1/a$ in both cases. If
+\eqref{eq:uniform} failed, we could choose a sequence with ratios
+at least $1-o(1)$ and extract a subsequence on which
+$-u_0^2\log r$ converges in $[0,\infty]$. Each possible limit
+yields a contradiction.
+\end{proof}
+
+\section{Spherical caps at a prescribed collision probability}
+
+We turn to Theorem~\ref{th:sharp}. Fix $0<r<1$ throughout the
+remaining sections. Constants may depend on $r$. Write $n=k-1$
+and take $n\ge4$. For a spherical cap of mass $p$ let $J(p)$ be
+the probability that the directions of $X,Y$ both belong to it,
+and put $j(p)=J(p)/p$.
+
+For any cell of mass $p$ the probability that it contains both
+directions is at most $J(p)$. To see this, integrate the joint
+Gaussian density along two rays. Apart from a positive constant
+the kernel at inner product $t$ is
+\[
+ \int_0^\infty\!\int_0^\infty
+    (ab)^{k-1}\exp\left(-\frac{a^2+b^2-2rabt}{2(1-r^2)}\right)
+    \,da\,db .
+\]
+It is increasing in $t$, so the spherical rearrangement inequality
+of Baernstein and Taylor \cite{BT} applies to the two copies of
+the cell. This is the cap comparison used in \cite{Laarhoven}.
+
+\begin{lemma}[One and two directions]\label{lem:cap}
+For $0<p\le1/2$ parametrize the cap by
+$X_1\ge\sqrt v\,\|(X_2,\ldots,X_k)\|$, where $v\ge0$. Put
+$w=nv/(1+v)$. Uniformly in $n$ and $v$,
+\begin{align}
+ p&\asymp \frac{(1+v)^{-n/2}}{\sqrt{1+w}},\label{eq:p}\\
+ J(p)&\asymp
+    \frac{[(1+v)(1+\beta v)]^{-n/2}}{1+w}.\label{eq:J}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $R,U$ for the lengths of the last $n$ coordinates of $X,Y$.
+For one direction Mills' estimate gives
+\[
+ p=\E\Q(\sqrt v R)\asymp
+       \E\frac{e^{-vR^2/2}}{1+\sqrt v R}.
+\]
+Absorbing the exponential into the Gaussian density gives the
+factor $(1+v)^{-n/2}$ and replaces $R$ by
+$\chi_n/\sqrt{1+v}$, where $\chi_n$ is the length of a standard
+$n$-dimensional Gaussian. For $b\ge0$ and $d=1,2$,
+\begin{equation}\label{eq:chi}
+ \E(1+b\chi_n)^{-d}\asymp(1+b\sqrt n)^{-d}.
+\end{equation}
+The lower bound follows from $\Pr(\chi_n\le2\sqrt n)\ge3/4$.
+For the upper bound use the trivial bound one and
+$\E\chi_n^{-2}=1/(n-2)$ from the chi-square density, with
+Cauchy--Schwarz for $d=1$. This proves \eqref{eq:p}.
+
+Let $B_r(x,y)$ be the upper tail at $x,y\ge0$ of a standard
+bivariate normal pair of correlation $r$. We use
+\begin{equation}\label{eq:joint}
+ \frac{c\,e^{-C(x-y)^2}}{(1+x)(1+y)}
+ \le e^{(x^2+y^2)/(2(1+r))} B_r(x,y)
+ \le \frac{C}{(1+x)(1+y)}.
+\end{equation}
+In fact the quadratic form in the negative log density at $a,b$ is
+\[
+  \frac{a^2+b^2}{2(1+r)}+\frac{r(a-b)^2}{2(1-r^2)} .
+\]
+Dropping the second term and integrating gives the upper bound.
+For the lower bound integrate over the rectangle starting at $(x,y)$
+with side lengths $1/(1+x)$ and $1/(1+y)$. The first term
+increases by a bounded amount and the second is at most
+$C(1+(x-y)^2)$ there.
+
+Apply \eqref{eq:joint} at $x=\sqrt v R$, $y=\sqrt v U$. Multiplying
+the density of the remaining coordinates by
+$\exp(-v(R^2+U^2)/(2(1+r)))$ and normalizing gives the factor
+$[(1+v)(1+\beta v)]^{-n/2}$. Indeed, in each coordinate pair the
+sum and difference eigenvalues $1+r,1-r$ become
+\[
+   \frac{1+r}{1+v},\qquad \frac{1-r}{1+\beta v}
+\]
+under this change of measure. The common marginal variance
+$\sigma^2$ is their average and satisfies
+$\sigma^2\asymp(1+v)^{-1}$. In the new law both lengths have
+marginal distribution $\sigma\chi_n$. By Cauchy--Schwarz and
+\eqref{eq:chi} the expected reciprocal denominator in
+\eqref{eq:joint} is $O((1+w)^{-1})$.
+
+For a matching lower bound restrict both lengths to within
+$4\sigma$ of $\sigma\sqrt n$. This event has probability at least
+$3/4$ since $\E(\chi_n-\sqrt n)^2\le
+\E(\chi_n^2-n)^2/n=2$. There $v(R-U)^2\le64v\sigma^2=O(1)$
+and the denominator is $O(1+w)$. This proves \eqref{eq:J}.
+\end{proof}
+
+\begin{proposition}[Comparison at the effective number of cells]
+\label{prop:transfer}
+Every finite partition satisfies
+\begin{equation}\label{eq:all}
+ S_\PP(r)\le C_r j(P_\PP).
+\end{equation}
+Conversely, a code of $M$ independent uniform sites satisfies
+\begin{equation}\label{eq:random}
+ 1/M\le P_\CC\le3/M,\qquad S_\CC(r)\ge c_r j(1/M)
+\end{equation}
+with probability $1-O(M^{-1/2})$ as $M\to\infty$, uniformly in $k\ge5$.
+\end{proposition}
+\begin{proof}
+For $0<p\le q\le1$ we use the uniform comparisons
+\begin{equation}\label{eq:mono}
+ j(p)\lesssim j(q),\qquad j(q)/q\lesssim j(p)/p .
+\end{equation}
+For $p\le1/2$, Lemma~\ref{lem:cap} gives
+\[
+ j(p)\asymp \frac{(1+\beta v)^{-n/2}}{\sqrt{1+w}},
+ \qquad
+ \frac{j(p)}p\asymp
+    \left(\frac{1+v}{1+\beta v}\right)^{n/2}.
+\]
+Since $v$ decreases with $p$, these formulas give both comparisons
+below $1/2$. Above $1/2$ use $p^2\le J(p)\le p$ by
+\eqref{eq:H} applied to a single indicator. Splitting at $1/2$
+gives the mixed case. Thus, writing $P=P_\PP$, rearrangement gives
+\[
+  S_\PP(r)\le\sum_i p_i j(p_i)
+    \lesssim j(P)\sum_i p_i\max(1,p_i/P)\le2j(P)
+\]
+after ignoring zero masses.
+
+For the converse draw $M$ independent uniform sites on $S^{k-1}$.
+For site $i$ let $A_i$ be the cap of mass $p=1/(4M)$ about it.
+Write $\Pr_{X,Y}$ for probability at fixed sites, using cap
+membership for directions. The sum of the probabilities that both
+directions lie in $A_i$ is exactly $M J(p)$. Subtract
+\[
+ B=\sum_i\sum_{\ell\ne i}
+  \Pr_{X,Y}\big(X,Y\in A_i,\ \{X\in A_\ell\}\cup\{Y\in A_\ell\}\big).
+\]
+On the retained events no rival can beat site $i$ on either
+direction, so $S_\CC(r)\ge M J(p)-B$. Independence of site $\ell$
+gives $\E B\le 2p(M-1)M J(p)\le M J(p)/2$.
+Denote the summands by $B_{i\ell}$. Two of them with disjoint
+index sets are independent. If the index sets share just one site,
+the summands are conditionally independent given that site and
+each conditional expectation is constant by rotational invariance.
+Their covariance thus vanishes too. Each remaining product is
+at most $J(p)$ times its first factor, so
+\[
+  \operatorname{Var} B\le 2J(p)\E B\le M J(p)^2 .
+\]
+Chebyshev's inequality gives $B\le3M J(p)/4$ except with
+probability $O(1/M)$. On this event
+$S_\CC(r)\ge M J(p)/4=j(p)/16\gtrsim j(1/M)$ by \eqref{eq:mono}.
+
+To bound $P_\CC$, take two fresh independent uniform directions.
+Conditionally on site $i$, the masses of the two caps of competitors
+beating it are independent uniforms on $[0,1]$ by the probability
+integral transform. Given the directions and site $i$, the union
+has mass at least the larger of these two numbers. Therefore
+\[
+ \E P_\CC\le M\int_0^1 2t(1-t)^{M-1}\,dt=\frac{2}{M+1}.
+\]
+The same argument for four independent directions gives
+\[
+ \E p_i^4\le \int_0^1 4t^3(1-t)^{M-1}\,dt=O(M^{-4}),
+ \qquad \E p_{\max}^4\le\sum_i\E p_i^4=O(M^{-3}),
+\]
+where $p_i$ are the random Voronoi masses and $p_{\max}=\max_i p_i$.
+Resample site $i$ independently and use primes for the new
+partition. Only directions in the old or the new cell $i$ can
+change label. Hence
+\[
+ |P_\CC-P_{\CC'}|\le
+ (p_{\max}+p'_{\max})\sum_j|p_j-p'_j|
+ \le 2(p_{\max}+p'_{\max})(p_i+p'_i).
+\]
+Cauchy--Schwarz bounds the expected square by $O(M^{-7/2})$.
+Summing these bounds over $i$ gives
+$\operatorname{Var}P_\CC=O(M^{-5/2})$. Indeed, expose the sites
+in order. The $i$th difference in the conditional expectation
+martingale is the conditional expectation of $P_\CC-P_{\CC'}$
+given the first $i$ sites. Apply Jensen's inequality and sum the
+orthogonal squared differences. Thus $P_\CC\le3/M$ except with
+probability $O(M^{-1/2})$, and $P_\CC\ge1/M$ by Cauchy--Schwarz.
+Combining the two probability bounds proves \eqref{eq:random}.
+\end{proof}
+
+\section{Optimizing the number of cells}
+
+\begin{proof}[Proof of Theorem~\ref{th:sharp}]
+For $T\ge\log 2$ let $v,w$ be the cap parameters in
+Lemma~\ref{lem:cap} at mass $e^{-T}$ and define
+\[
+ h(v)=\log(1+\beta v)-\beta\log(1+v),\qquad
+ A_n(T)=\frac n2 h(v)+\frac{1-\beta}{2}\log(1+w).
+\]
+The cap estimates give, uniformly in $T$,
+\begin{align}
+ T&=\tfrac n2\log(1+v)+\tfrac12\log(1+w)+O(1),
+                   \label{eq:T}\\
+ -\log j(e^{-T})&=\beta T+A_n(T)+O_r(1). \label{eq:A}
+\end{align}
+By Proposition~\ref{prop:transfer} every partition with
+$T=\log(1/P_\PP)\ge\log 2$ satisfies
+\begin{equation}\label{eq:trade}
+ \Delta_\PP(r)\ge\frac{A_n(T)-O_r(1)}{T}.
+\end{equation}
+For $T=\log M\to\infty$, random codes of size $M$ satisfy
+$\Delta_\CC(r)\le(A_n(T)+O_r(1))/T$ with probability tending
+to one. Indeed, on the event in \eqref{eq:random} their log inverse
+far probability is at least $T-\log 3$, and replacing this by
+$T$ costs $O_r(1/T)$ in the ratio since $j(e^{-T})\ge e^{-T}$.
+
+\paragraph{The candidate range.}
+Set $T_0=\tfrac12\sqrt{n\log n/\beta}$. Uniformly for $T\asymp T_0$,
+\eqref{eq:T} implies $v=2T/n+O_r(\log n/n)$, since
+$w\le n$ and $v=O_r(T/n)$. Hence $nv^3=o(1)$,
+$nv^2=4T^2/n+o(1)$ and $w\sim2T$. Taylor expansion gives
+\[
+ h(v)=\tfrac12\beta(1-\beta)v^2+O_r(v^3).
+\]
+Consequently in this range
+\begin{equation}\label{eq:balance}
+ \frac{A_n(T)}{(1-\beta)T}
+    =\frac{\beta T}{n}
+       +\frac{\log n+\log\log n+O_r(1)}{4T}.
+\end{equation}
+Here and below constants for a comparable range may also depend
+on its two fixed comparison factors. For
+$M=\lceil e^{T_*}\rceil$, we have $\log M=T_0+o(1)$, since
+$k=n+1$. Substitution gives the upper bound in \eqref{eq:dim}.
+In detail, if $l=\log n$, the sum of the two terms at $T_0$ is
+\[
+  \sqrt{\frac{\beta l}{n}}
+  \left(1+\frac{\log l+O_r(1)}{2l}\right)
+   =\sqrt{\frac{\beta}{n}\big(l+\log l+O_r(1)\big)} .
+\]
+
+\paragraph{Localization.}
+It remains to show that any sequence competitive with this bound
+falls in the range of \eqref{eq:balance}. Suppose
+$\Delta_\PP(r)=O_r(\sqrt{\log n/n})$. First $P=P_\PP\to0$.
+Otherwise take a subsequence with a positive limit for $P$,
+and let $p_{\max}\ge P$ be the largest mass. If the limit is
+less than one, $p_{\max}\le\sqrt P$ stays bounded away from one
+as well. In \eqref{eq:jensen} there is then a fixed positive
+loss from this cell alone, by \eqref{eq:borell}, continuity and
+the strict inequality in \eqref{eq:hc} for a half-space.
+This contradicts $\Delta_\PP\to0$. If $P\to1$, put
+$p_{\max}=1-\eps$. The event that both directions receive the
+same label requires both to be in this cell or both outside.
+By \eqref{eq:hc} applied to its complement,
+\[
+ S_\PP(r)\le1-2\eps+2\eps^{1+\beta},\qquad
+ P=1-2\eps+O(\eps^2).
+\]
+Since $S_\PP(r)\ge P$, we obtain $\rho_\PP\to1$, also impossible.
+
+Thus $T\to\infty$. We must have $v\to0$, because $h(v)>0$
+for $v>0$ by strict concavity of the logarithm and
+$h(v)/\log(1+v)\to1-\beta$ at infinity. On $v\ge v_0>0$,
+\eqref{eq:T} and \eqref{eq:trade} would bound $\Delta_\PP$
+away from zero. It follows that $nv\to\infty$, $w\sim nv\sim2T$,
+and
+\[
+ \frac{\Delta_\PP}{1-\beta}
+ \ \ge\ (1-o(1))\left(\frac{\beta T}{n}
+                              +\frac{\log T}{2T}\right).
+\]
+The first term forces $T=O_r(T_0)$. The second forces
+$T=\Omega_r(T_0)$, since $(\log T)/T$ decreases for $T>e$
+and evaluating it at any sufficiently small fixed multiple
+of $T_0$ would exceed the allowed bound. This proves localization.
+
+\paragraph{The lower bound and rigidity of the scale.}
+For a lower bound on the infimum we may restrict attention to
+partitions with excess at most twice the leading upper bound.
+The localization argument places them in a common comparable
+range, by taking a contradicting sequence otherwise. Now
+\eqref{eq:trade}, \eqref{eq:balance} and the arithmetic-geometric
+mean inequality give
+\[
+ \frac{\Delta_\PP}{1-\beta}
+ \ge \frac{\beta T}{n}+
+          \frac{\log n+\log\log n-C_r}{4T}
+ \ge \sqrt{\frac{\beta}{n}(\log n+\log\log n-C_r)}.
+\]
+Replacing $n$ by $k$ changes only the bounded remainder inside
+the parentheses. Finally, along a sequence attaining the leading
+term, any subsequential limit $x$ of $T/T_0$ is positive and
+finite. Dividing the first bound by $\sqrt{\beta\log n/n}$
+gives $1\ge(x+x^{-1})/2$, whence $x=1$.
+This proves \eqref{eq:size} and completes the proof.
+\end{proof}
+
+\section{Scope and further questions}
+
+The uniform comparison uses a code chosen independently of the
+angle. The optimized size in Theorem~\ref{th:sharp} depends on
+the angle. The scale rigidity in \eqref{eq:size} rules out
+simultaneously attaining the optimal leading excess at two
+distinct fixed angles with a single sequence of partitions.
+
+The bounded term in \eqref{eq:dim} is left open. Determining it
+would require tighter control of the loss in passing from one
+ideal cap to an entire partition. A separate algorithmic question
+is whether linear decoding with linear storage can remove a fixed fraction
+of the orthoplex excess. Theorem~\ref{th:linear} gives a vanishing
+fraction. The cyclic construction removes a fixed fraction at
+a higher decoding cost.
+
+\begingroup
+\small
+\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{Andoni}
+A. Andoni, P. Indyk, T. Laarhoven, I. Razenshteyn and L. Schmidt.
+Practical and optimal LSH for angular distance.
+\emph{Advances in Neural Information Processing Systems} 28 (2015).
+\href{https://arxiv.org/abs/1509.02897}{arXiv:1509.02897}.
+
+\bibitem{BT}
+A. Baernstein II and B. A. Taylor.
+Spherical rearrangements, subharmonic functions, and $*$-functions
+in $n$-space.
+\emph{Duke Math. J.} 43 (1976), 245--268.
+\href{https://doi.org/10.1215/S0012-7094-76-04322-2}{doi:10.1215/S0012-7094-76-04322-2}.
+
+\bibitem{DRS}
+C. Dombry, M. Ribatet and S. Stoev.
+Probabilities of concurrent extremes.
+\href{https://arxiv.org/abs/1503.05748}{arXiv:1503.05748}.
+
+\bibitem{Laarhoven}
+T. Laarhoven.
+Polytopes, lattices, and spherical codes for the nearest neighbor problem.
+\emph{ICALP 2020}, LIPIcs 168, 76:1--76:14.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2020.76}{doi:10.4230/LIPIcs.ICALP.2020.76}.
+Full version \href{https://arxiv.org/abs/1907.04628}{arXiv:1907.04628}.
+
+\bibitem{Lu}
+Z. Lu.
+Symmetry breaking and phase transitions in Gaussian noise stability.
+\href{https://arxiv.org/abs/2612.31389}{arXiv:2612.31389}.
+
+\bibitem{MN}
+E. Mossel and J. Neeman.
+Robust optimality of Gaussian noise stability.
+\emph{J. Eur. Math. Soc.} 17 (2015), 433--482.
+\href{https://doi.org/10.4171/JEMS/507}{doi:10.4171/JEMS/507}.
+
+\bibitem{OD}
+R. O'Donnell.
+\emph{Analysis of Boolean Functions}.
+Cambridge University Press, 2014.
+\href{https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf}{Author's edition}.
+
+\bibitem{ZY}
+Y. Zhang and Y. Yang.
+A counterexample to Plurality is Stablest for many candidates.
+\href{https://hexagonmath.org/pdf/2612.05022v2}{Hexagon 2612.05022v2}.
+\end{thebibliography}
+\endgroup
+
+\medskip
+\noindent\small\textit{Provenance.} AI-generated research manuscript.
+The proofs have received an internal review. Independent review
+and formal verification are pending.
+\end{document}

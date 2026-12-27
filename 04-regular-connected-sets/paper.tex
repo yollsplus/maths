@@ -1,0 +1,653 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdftitle={Connected sets in dense regular graphs two vertices beyond a multiple}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Connected sets in regular graphs}
+\fancyhead[R]{\small\color{ink}Extremal graph theory}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\Om}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\e}{\varepsilon}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Connected sets in dense regular graphs\\[2pt]
+two vertices beyond a multiple\par}
+\vspace{7pt}
+{\small Research manuscript \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+\begin{abstract}
+Let $m=n-d$. We disprove the connected-set assertion in Conjecture 1
+of Cambie, Goedgebeur and Jooken by infinite families of both parities.
+For every $q\ge2$ and all sufficiently large $m$, uniformly in $q$, we
+determine the unique $d$-regular graph on $n=qm+2$ vertices maximizing
+the number of connected vertex sets. Its complement has $q-2$ complete
+components of order $m$. The remaining vertices split into two blocks
+of order $m+1$ with exactly one edge between them for even $m$ and
+none for odd $m$. For node reliability at fixed retention probabilities up to
+one half, the even case has a transition at a probability tending to
+$1-1/\sqrt2$. Below it the conjectured block sizes return. The proof
+counts sets with a universal vertex in the complement and classifies
+nearly equal closed neighborhoods.
+\end{abstract}
+
+\section{The conjecture and the extremal graphs}
+
+All graphs are finite and simple. Let $N(G)$ count the nonempty vertex
+sets of $G$ inducing a connected graph. Cambie, Goedgebeur and Jooken
+\cite[Conjecture 1]{CGJ} considered the following assertion for
+$d+1\le n\le2d$. With $m=n-d$, a $d$-regular maximizer of $N(G)$
+should have complement consisting of copies of $K_m$ and a remainder
+of order less than $2m$. Their conjecture treats three separate
+statistics. Here we study the assertion about $N(G)$.
+
+\paragraph{Prior counterexample for a different statistic.}
+Gaiser's example, recorded in the Left to Solve project \cite{Gaiser},
+refutes the connected \emph{dominating} set assertion at $(n,d)=(12,7)$.
+It joins two six-vertex matchings. The formalized conjunction is
+therefore already false. That example is the first odd case of the
+construction below. Our focus is the ordinary connected-set assertion,
+the even construction, and the sharp extremal theorem. We make no
+claim about the independent-set assertion. The Moore graph question
+in \cite[Conjecture 2]{CGJ} concerns another range and is separate
+from the present problem.
+
+Fix $q\ge2$ and $m\ge5$, and put
+\[
+ n=qm+2,\qquad d=n-m=(q-1)m+2 .
+\]
+Each complementary graph $F=\overline G$ is $(m-1)$-regular. A block
+will mean a part of a vertex partition. Define $G^*_{q,m}$ as follows.
+Take $q-2$ independent blocks of order $m$ and two special blocks of
+order $m+1$. Include all edges between distinct blocks, with one
+exception in the even case.
+\begin{itemize}
+\item For odd $m$, place a perfect matching inside each special block.
+\item For even $m$, place a three-vertex path and a perfect matching on
+the remaining $m-2$ vertices inside each special block. Delete the
+single edge between the two path centers.
+\end{itemize}
+These graphs are $d$-regular. In particular the centers each gain
+one internal edge and lose one external edge compared with a vertex
+of internal degree one.
+
+\begin{theorem}[Counterexamples]\label{th:negative}
+For every $q\ge2$, if $m$ is odd and $m\ge5$, or even and $m\ge8$,
+then $N(G^*_{q,m})$ exceeds the largest value permitted by the
+conjectured form. The exact differences are
+\[
+ \begin{cases}
+ 2^m-m(m+1),&m\text{ odd},\\
+ 2^{m-1}-m^2-m+4,&m\text{ even}.
+ \end{cases}
+\]
+In particular the connected-set assertion fails even if it is only
+required that \emph{some} maximizer have the proposed form.
+\end{theorem}
+
+\begin{theorem}[Exact maximum and gap]\label{th:main}
+There are absolute constants $m_0$ and $\e>0$ such that, for every
+$m\ge m_0$ and every $q\ge2$, the maximum of $N(G)$ is
+\begin{equation}\label{eq:max}
+ 2^n-1+n-q(2^m-1)-
+ \begin{cases}
+ 2^{m+1}-m-1,&m\text{ odd},\\
+ 5\cdot2^{m-1}-m-5,&m\text{ even}.
+ \end{cases}
+\end{equation}
+Only $G^*_{q,m}$ attains it up to isomorphism. Every other graph in
+the class falls short by at least $\e 2^m$.
+\end{theorem}
+
+The value of $q$ may grow arbitrarily quickly with $m$. The proof
+first reduces to bounded $q$ by an additive estimate. We then find
+large groups of vertices whose closed neighborhoods in $F$ agree
+up to a bounded number of entries. Their incidence pattern is forced
+by a count of the groups. An additional argument rules out even a
+single exceptional vertex.
+
+\section{Weighted counting and the counterexamples}
+
+For node reliability, each vertex survives independently with
+probability $p$. Success means that the surviving set is nonempty
+and connected \cite{BM}. Define
+\[
+ z=\frac{p}{1-p},\qquad L=1+z,\qquad
+ \Om(\mathcal S)=\sum_{S\in\mathcal S}z^{|S|},\qquad
+ C_G(z)=\sum_{\substack{\varnothing\ne S\subseteq V(G)\\G[S]\ {\rm connected}}}
+ z^{|S|}.
+\]
+Reliability is $(1-p)^n C_G(z)$ and $C_G(1)=N(G)$.
+For $F=\overline G$ let $\bad(F)$ consist of all singletons and all
+nonempty sets inducing a disconnected graph in $G$. Set
+\begin{equation}\label{eq:def}
+ Q(F)=\Om(\bad(F))=L^n-1+nz-C_G(z).
+\end{equation}
+A set meeting distinct components of $F$ is connected in $G$, so
+$Q$ is additive over components of $F$. In particular $Q(K_m)=L^m-1$.
+
+Let $\mathcal H_{q,m}$ denote all graphs $G$ of the conjectured
+form, so $\overline G$ has $q-1$ complete components of order $m$
+and a remaining block of order $m+2$ on which $G$ is 2-regular.
+Let $G^\circ_{q,m}$ be the member with a single cycle on that block.
+Write $F^*=\overline{G^*_{q,m}}$.
+
+\begin{theorem}[Structure and gap]\label{th:weighted}
+Fix $0<p_0\le1/2$. For all sufficiently large $m$, every $q\ge2$
+and all $p\in[p_0,1/2]$, there is a uniform bound
+\[
+ Q(F)\ge Q(F^*)+\e L^m
+\]
+for some $\e>0$ depending only on $p_0$, except when $G$ is isomorphic
+to $G^*_{q,m}$ or, for even $m$, belongs to $\mathcal H_{q,m}$.
+\end{theorem}
+
+\begin{theorem}[Reliability transition]\label{th:switch}
+For every fixed $0<p_0<1/2$, all sufficiently large $m$ and all
+$q\ge2$, the following holds on $[p_0,1/2]$. If $m$ is odd, the
+unique maximizer of node reliability is $G^*_{q,m}$. For even $m$
+there is a threshold
+\[
+ p_m=1-\frac1{\sqrt2}+(1+o(1))\frac{m}{4\cdot 2^{m/2}}
+\]
+independent of $q$. Below $p_m$ the unique maximizer is
+$G^\circ_{q,m}$, above $p_m$ it is $G^*_{q,m}$, and at $p_m$ these
+are exactly the two maximizers. Uniqueness is up to isomorphism.
+\end{theorem}
+
+\begin{lemma}\label{lem:counts}
+For the stated construction,
+\begin{equation}\label{eq:cost}
+ Q(F^*)=q(L^m-1)+
+ \begin{cases}
+ 2zL^m-(m+1)z^2,&m\text{ odd},\\
+ (2z+2p^2)L^m-(m+3)z^2-2z^3,&m\text{ even}.
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Begin with the weights of all nonempty sets lying in individual blocks.
+These total $q(L^m-1)+2zL^m$. For odd $m$ the internal connected sets
+of size at least two are the $m+1$ matching edges. For even $m$ there
+are $m+2$ internal edges and two connected triples.
+
+In the even case, write $u,v$ for the path centers. A disconnected
+set meeting more than one block must contain $u,v$ and must otherwise
+lie on just one side of the missing edge. Indeed any additional vertex
+on each side reconnects both centers. On the side of $u$ there are
+$m-2$ optional vertices, since neither neighbor of $u$ on its path
+may be included. The two sides together contribute
+$2z^2L^{m-2}-z^2$, subtracting the pair counted twice. This gives
+\eqref{eq:cost}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:negative}]
+The proposed complement must have $q-1$ copies of $K_m$ and a
+remainder on $m+2$ vertices, since a nonempty regular remainder needs
+at least $m$ vertices. In $G$ this remainder is 2-regular. A cycle of
+length $h$ has exactly $(h-1)^2$ connected sets of size at least two:
+there are $h$ for each size from $2$ through $h-1$, and one full cycle.
+Combining two cycles into one strictly increases the sum of these
+counts. Thus the best proposed graph has a single cycle and, at $z=1$,
+\[
+ Q_{\rm proposed}=q(2^m-1)+3\cdot2^m-(m+1)^2.
+\]
+Subtract \eqref{eq:cost} at $z=1$. Both differences in the theorem are
+positive at the indicated initial values and remain positive thereafter.
+\end{proof}
+
+For example, at $m=8$, $q=2$ the two candidate graphs are
+10-regular on 18 vertices. The proposed form gives at most $260\,964$
+connected sets, while the two paths with their centers nonadjacent,
+together with the internal matchings and all other cross edges, give
+$261\,024$. An independent count appears in the appendix.
+
+
+\section{Removing complete components}\label{sec:gap}
+
+Write $A_v=N_F[v]$, so that $|A_v|=m$. Every set
+$S\subseteq A_v$ containing $v$ belongs to $\bad(F)$, since $v$ is
+isolated in $G[S]$. We call $v$ a center of this set. Let $u(S)$
+be the number of its centers. Two vertices are twins if they have
+identical closed neighborhoods in $F$.
+
+\begin{lemma}[Cost per vertex]\label{lem:gap}
+If $F$ has $r$ vertices and none of its components is $K_m$, then
+\[
+ Q(F)\ \ge\ \frac{r}{m}(L^m-1)+\frac{p^3 r}{2m}L^m.
+\]
+\end{lemma}
+\begin{proof}
+Sum $z^{|S|}/u(S)$ over all centered sets at each center $v$.
+The resulting total counts each set with a center once and is at most
+$Q(F)$. Replacing $u(S)$ by $|S|$ gives the contribution
+$(L^m-1)/m$ per vertex by symmetry on $A_v$. We bound the surplus.
+
+For a vertex with twin class of size $s\le m/2$, there are $m-s$
+vertices $w\in A_v$ outside the class. For each such $w$, choose a
+vertex of $A_v\setminus A_w$. It differs from $v,w$, and any subset
+of $A_v$ containing these three vertices has $w$ as a noncenter.
+Their weight is $p^3L^m$. Since
+\[
+ \frac1{u(S)}-\frac1{|S|}\ge\frac{|S|-u(S)}{m^2},
+\]
+summing over $w$ gives a surplus of at least $p^3L^m/(2m)$ at $v$.
+
+For a class $C$ of size $s>m/2$ write its common neighborhood as
+$C\cup D$, where $h=|D|=m-s>0$. Each $v\in D$ has some neighbor
+$y$ outside $C\cup D$, since otherwise $A_v=C\cup D$. For sets
+centered at $v$ containing $y$, no vertex of $C$ can be a center.
+The weighted sum of $1/u(S)$ over these sets is at least $p^2L^m/h$
+since $A_v$ contains all of $C$. To bound the surplus explicitly, put
+$X=|S\setminus C|$, $Y=|S\cap C|$. Then
+\[
+ \frac1{u(S)}-\frac1{|S|}\ge\frac{Y}{X(X+Y)}
+ \ge\frac{Y}{hm}.
+\]
+Conditionally on including $v,y$ in a random $p$-subset of $A_v$,
+the expectation of $Y$ is $ps$. Thus the total surplus over the
+$h$ vertices of $D$ is at least $p^3 s L^m/m$.
+The sets $C\cup D$ for different large classes are disjoint, since
+a vertex cannot have two such classes in its neighborhood. The last
+bound pays for all $m$ vertices of $C\cup D$ at the desired rate.
+Use the small-class estimate for all remaining vertices.
+\end{proof}
+
+\paragraph{Set-up for the proof of Theorem~\ref{th:weighted}.}
+If the theorem fails, there is a sequence $m\to\infty$ with graphs
+outside the exceptions in the theorem, $q\ge2$, and $p\in[p_0,1/2]$, satisfying
+$Q(F)\le Q(F^*)+o(L^m)$. Pass to a subsequence of fixed parity with
+$p\to p_*$, and write $z_*=p_* /(1-p_*)$, $L_*=1+z_*$. Let $\eta$
+be one for even $m$ and zero otherwise.
+
+Remove all $K_m$ components from $F$, and write $b$ for $q$ minus
+their number. The remaining graph, still denoted by $F$, has $bm+2$
+vertices, with $b\ge1$. By additivity and \eqref{eq:cost},
+\begin{equation}\label{eq:budget}
+ Q(F)\le b(L^m-1)+(2z+2\eta p^2+o(1))L^m .
+\end{equation}
+Lemma~\ref{lem:gap} makes $b$ bounded in terms of $p_0$. Pass to a
+subsequence with $b$ fixed. In particular
+\begin{equation}\label{eq:target}
+ \limsup Q(F)/L^m\le b+2z_*+2\eta p_*^2\le b+5/2 .
+\end{equation}
+All subsequent extractions are along this sequence.
+
+\section{Grouping the closed neighborhoods}\label{sec:group}
+
+\begin{lemma}\label{lem:classes}
+After passing to a subsequence, the vertices split into a bounded
+set $E$ and $k$ classes $C_1,\ldots,C_k$ of sizes tending to infinity.
+Within a class the symmetric differences of the $A_v$ have bounded
+size. Between distinct classes, and between $E$ and any class, their
+sizes tend uniformly to infinity. Moreover $k\le b+2$.
+\end{lemma}
+
+\begin{proof}
+Take a fixed integer $K$ with $Kp_0>b+4$ and a sufficiently large
+constant $D$. There cannot be $K$ rows $A_v$ with pairwise symmetric
+differences greater than $2D$. Their centered families have individual
+weight $pL^m$ and pairwise intersections of weight at most $L^{m-D}$.
+The two-term inclusion--exclusion bound contradicts
+\eqref{eq:target} once
+$\binom K2(1-p_0)^{-D}<1$.
+
+Choose a maximal such separated collection and assign each row to a
+representative within distance $2D$. Fix the number of representatives
+by extraction. For each pair, arrange by further extraction that its
+distance stays bounded or tends to infinity. Bounded distance is an
+equivalence relation by the triangle inequality. Merge the corresponding
+classes. Keep those with sizes tending to infinity and put all bounded
+ones into $E$, after a further extraction if needed.
+
+We show that each growing class contributes at least $(1-o(1))L^m$
+in weight. Let $r_i=|C_i|$. Each $v\in C_i$ contributes $pL^m$ before
+multiplicities. Discard its sets with more than
+$(p+r_i^{-1/4})r_i$ elements of $C_i$. The lost fraction is $o(1)$
+by Chebyshev's inequality, since conditioned on $v$, the count is
+bounded in distribution by $1+\operatorname{Bin}(r_i-1,p)$.
+
+Also discard sets contained in any row of any other growing class.
+For a representative $A_w$ of another class, a set of this kind
+contains only a bounded number of elements of $A_v\setminus A_w$,
+by bounded within-class distances. This difference has size tending
+to infinity because both rows have size $m$. The probability of
+selecting only a bounded number tends to zero uniformly, even
+conditional on $v$ being present. There are boundedly many classes.
+The surviving families of different classes are disjoint. Within
+$C_i$ the multiplicity is at most $(p+r_i^{-1/4})r_i$.
+Dividing by this bound proves the contribution claimed above.
+Hence $k\le b+2$ by \eqref{eq:target} and integrality.
+\end{proof}
+
+\begin{lemma}\label{lem:blocks}
+In fact $k=b$. Writing $n_i=|C_i|$, we have $n_i=m+O(1)$, and
+\begin{equation}\label{eq:close}
+                |A_v\mathbin{\triangle}C_i|=O(1)\qquad(v\in C_i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider the symmetric zero-one matrix with row $v$ the indicator of
+$A_v$, including the diagonal. In any rectangle $C_i\times C_j$,
+all rows differ in at most a constant $D'$ positions and so do all
+columns. The rectangle is either almost empty or almost full, with
+$O(1)$ exceptions in \emph{each} row and column. Indeed, relative
+to a fixed row the total number of disagreements is at most $D'n_i$.
+Some column has at most $D'n_i/n_j$ disagreements, so its fraction
+of ones tends to zero or one along a subsequence. All columns have
+the same limit since they differ in at most $D'$ entries. In the
+zero case every column eventually has at most $n_i/2$ ones.
+A fixed row with $r$ ones then forces at least $rn_i/2$ disagreements,
+so $r\le2D'$. The column estimate follows by transposition, and the
+one case follows by complementation.
+
+Let $P$ be the resulting symmetric pattern of zeros and ones on the
+$k$ classes, fixed by extraction. For every $i$ we have
+\begin{equation}\label{eq:pattern}
+                  \sum_{j:P_{ij}=1} n_j=m+O(1).
+\end{equation}
+Distinct rows of $P$ have distinct supports by Lemma~\ref{lem:classes},
+since $E$ is bounded. No support properly contains another by
+\eqref{eq:pattern}, since each $n_j$ tends to infinity.
+
+We claim that $P_{ii}=1$. Otherwise a representative row $A_v$ of
+$C_i$ omits all but a bounded number of its class. Choose $h$ distinct
+vertices of $C_i$ outside $A_v$, for any fixed $h$. For each nonempty
+subset $I$ of them, intersect $A_v$ with all rows indexed by $I$.
+This leaves at least $m-D'|I|$ choices of vertices, increasing $D'$
+if needed. Every nonempty subset of that intersection, together with
+$I$, is disconnected in $G$ since all cross pairs are edges of $F$.
+The chosen $I$ is recoverable. Their total weight divided by $L^m$
+is at least
+\[
+ (1+z L^{-D'})^h-1-L^{-m}\big((1+z)^h-1\big).
+\]
+Taking $h$ large and fixed contradicts \eqref{eq:target}.
+
+View $P$ as a graph on the classes with a loop at every vertex.
+Each nontrivial component has all row supports of size at least three.
+In fact, a support $\{i,j\}$ would be contained in the support of $j$.
+A nontrivial component therefore has at least four classes, since
+three would have identical supports. If there are $h$ classes in
+nontrivial components in total, summing \eqref{eq:pattern} over them
+bounds their total size by $hm/3+O(1)$. Each remaining class has size
+$m+O(1)$. Thus $b\le k-2h/3$. For $h\ge4$ this contradicts $k\le b+2$.
+Only the diagonal remains. This proves \eqref{eq:close} and $k=b$.
+\end{proof}
+
+
+\section{Exceptional vertices and crossing edges}\label{sec:exception}
+
+Fix $e=|E|$ by extraction and label the exceptional vertices consistently.
+Write $n_i=m+t_i$ with fixed integers $t_i$, so that
+$\sum_i t_i=2-e$. We use an elementary consequence of \eqref{eq:close}.
+
+\begin{lemma}\label{lem:typical}
+Let $W\subset C_i$ have size $\Omega(m)$. With probability $1-o(1)$
+a random $p$-subset of $C_i$ contains a vertex $v\in W$ whose row
+contains the entire selected subset.
+\end{lemma}
+\begin{proof}
+For each $v\in W$ require that $v$ be selected and every vertex of
+$C_i\setminus A_v$ be omitted. This has probability bounded below by
+a positive constant. The event involves $O(1)$ vertices. By symmetry
+and \eqref{eq:close}, each vertex occurs in only $O(1)$ such events.
+A greedy selection therefore finds $\Omega(m)$ events with pairwise
+disjoint sets of variables, which are independent. The probability
+that all of them fail tends to zero.
+\end{proof}
+
+\begin{lemma}\label{lem:outlier}
+There are no exceptional vertices.
+\end{lemma}
+\begin{proof}
+For $v\in C_i$ its pattern on the exceptional set is $A_v\cap E$.
+Take a subsequence so that the proportion of each pattern in each
+class converges. Let $\cP_i$ consist of patterns with positive limiting
+proportion, $h_i=\max_{P\in\cP_i}|P|$, and let $\cF_i$ consist of
+all subsets of members of $\cP_i$. Counting incidences between $E$
+and the growing classes gives
+\begin{equation}\label{eq:exceptionmass}
+ \sum_i h_i\ge e .
+\end{equation}
+Indeed, the $e$ rows from $E$ contain $em-O(1)$ entries in those
+classes, and at most $h_i n_i+o(m)$ incidences come from $C_i$.
+
+For each $S\in\cF_i$, consider sets consisting of exactly $S$ outside
+$C_i$ and a random $p$-subset inside $C_i$. Apply
+Lemma~\ref{lem:typical} to the positive proportion whose pattern
+contains $S$. We count weight at least $(1-o(1))z^{|S|} L^{n_i}$
+in $\bad(F)$, always using a nonempty part inside the class. These
+families are disjoint over $i,S$. Their combined weight divided by
+$L^m$ has limit inferior at least
+\begin{equation}\label{eq:down}
+ \sum_i L_*^{t_i}\sum_{S\in\cF_i} z_*^{|S|}
+ \ \ge\ \sum_i L_*^{t_i+h_i}
+ \ \ge\ b+2z_*.
+\end{equation}
+The first inequality uses a largest pattern and all its subsets.
+The second uses $L_*^r\ge1+r z_*$ for every integer $r$,
+with equality only for $r=0,1$, and \eqref{eq:exceptionmass}.
+
+Suppose $e>0$ and choose $w\in E$. Its centered sets have weight
+$p L^m$. Their intersection with the families just counted has
+weight $o(L^m)$: for every $i$, $|A_w\setminus(C_i\cup E)|\to\infty$
+by Lemma~\ref{lem:classes} and \eqref{eq:close}. This gives an extra
+$p_*$ in \eqref{eq:down}, which contradicts \eqref{eq:target} unless
+$\eta=1$ and $p_*=1/2$, because $p_*\ge2p_*^2$.
+
+In the equality case $e=1$. Indeed the centered sets of a second
+exceptional vertex avoiding $w$ add at least $p(1-p)L^m$ up to
+negligible intersections. For $E=\{w\}$ equality also forces
+$\sum_i h_i=1$ by \eqref{eq:down}. Hence only one class, say $C_1$,
+has a positive limiting proportion adjacent to $w$ in $F$.
+Nevertheless $A_w$ has unboundedly many elements outside $C_1$
+by the separation property. Thus for large $m$ there is some
+$v\in C_j$, $j\ne1$, adjacent to $w$ in $F$. Sets containing $v,w$
+with all other vertices selected from $(A_v\cap C_j)\setminus\{v\}$
+have weight $z^2L^{m-O(1)}$. They were excluded from
+\eqref{eq:down} because $\{w\}\notin\cF_j$, and their overlap with
+the sets centered at $w$ is negligible by separation. This strictly
+exceeds the available bound, proving the lemma.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:weighted}]
+We now have $\sum_i t_i=2$ and no exceptions. By
+Lemma~\ref{lem:typical}, sets inside individual classes contribute at
+least
+\[
+ \left(\sum_i L_*^{t_i}-o(1)\right)L^m
+ \ \ge\ (b+2z_*-o(1))L^m.
+\]
+An edge $uv$ of $F$ between two different classes supplies two
+families of mixed sets. Take all subsets of $A_u$ containing $u,v$,
+and likewise for $A_v$. Each family has weight $p^2 L^m$.
+Their intersection is negligible by \eqref{eq:close}.
+
+If there are no crossing edges, every $t_i\ge0$ by regularity.
+Hence the sizes either include one increment of two or two increments
+of one. The former gives $\sum_i L_*^{t_i}=b+2z_*+z_*^2$.
+For odd $m$ this exceeds the budget. For even $m$ the two increments
+of one are impossible without a crossing edge, by the handshaking
+lemma. One increment of two in the even case would put the original
+graph in $\mathcal H_{q,m}$ after restoring the removed components.
+This was excluded in the choice of the sequence.
+
+If a crossing edge exists, the budget forces $\eta=1$ and
+$\sum_i L_*^{t_i}=b+2z_*$. Thus exactly two $t_i$ equal one and the
+others vanish. There can be only one crossing edge. A distinct second
+edge has an endpoint $w$ other than $u,v$. Its centered family
+containing both endpoints of that edge has weight $p^2L^m$. Its
+overlap with at least one of the first two families is negligible
+by separation of classes. Its overlap with the other is at most
+$p^3L^m$, since at least three specified vertices must be present.
+This adds a positive fraction of $L^m$, a contradiction.
+
+With no crossing edge and odd $m$, each of the two larger blocks
+induces a perfect matching in $G$. With one crossing edge and even
+$m$, it joins the two larger blocks by parity. Inside each, the
+induced graph in $G$ has one vertex of degree two and all others of
+degree one, giving exactly a three-vertex path and a matching.
+Every block of size $m$ is a complete component of $F$. Restoring
+the removed complete components now gives $F^*$, a contradiction.
+This proves the gap by the sequence argument of Section~\ref{sec:gap}.
+\end{proof}
+
+To obtain Theorem~\ref{th:main}, take $p=1/2$ and apply
+\eqref{eq:def} and \eqref{eq:cost}. In the even case the family
+$\mathcal H_{q,m}$ also falls short by at least $2^{m-2}$ for
+sufficiently large $m$ by Theorem~\ref{th:negative}.
+
+
+\section{The reliability transition}\label{sec:transition}
+
+\begin{proof}[Proof of Theorem~\ref{th:switch}]
+By Theorem~\ref{th:weighted} the odd case is settled. In the even
+case it remains to compare $G^*_{q,m}$ to graphs in $\mathcal H_{q,m}$.
+The weight of connected sets of size at least two in a cycle of
+length $h$ is
+\[
+ P_h(z)=h\sum_{j=2}^{h-1}z^j+z^h.
+\]
+Combining two cycles into one strictly improves the weight for every
+$z>0$. Indeed at each size smaller than the combined length the new
+coefficient is the combined length, at least the sum of the old
+coefficients. The full size contributes a new term. Thus
+$G^\circ_{q,m}$ is the unique best member of the family.
+
+Writing $F^\circ=\overline{G^\circ_{q,m}}$, we have
+\[
+ Q(F^\circ)=q(L^m-1)+(L^2-1)L^m-P_{m+2}(z).
+\]
+Subtracting \eqref{eq:cost} and using $p=z/L$ gives
+\begin{align}
+ \frac{Q(F^\circ)-Q(F^*)}{z^2L^{m-2}}
+   &= L^2-2-\frac{\Psi_m(z)}{L^{m-2}},\label{eq:switch}\\
+ \Psi_m(z)&=-1+m z+(m+2)\sum_{j=2}^{m-1}z^j+z^m.\notag
+\end{align}
+Thus the sign is independent of $q$. On every fixed interval
+$[c,1]$ with $0<c<1$, the last quotient on the right of
+\eqref{eq:switch} tends to zero together with its first derivative:
+the polynomial and its derivative are $O(m^2)$ and $O(m^3)$ there,
+while $L\ge1+c$. The right side is strictly increasing for large $m$.
+Choose $c<\min(p_0/(1-p_0),\sqrt2-1)$. There is a unique zero on
+$[c,1]$, tending to $z_c=\sqrt2-1$. Denote its corresponding
+probability by $p_m$. A negative sign selects $G^\circ_{q,m}$ and a
+positive sign selects $G^*_{q,m}$.
+
+At $z_c$ the polynomial is $m z_c/(1-z_c)+O(1)=m/\sqrt2+O(1)$.
+The derivative of the right side of \eqref{eq:switch} with respect
+to $p$ tends uniformly near $p_c=1-1/\sqrt2$ to $2/(1-p)^3$.
+By the mean value theorem,
+\[
+ p_m-p_c
+ =\frac{m/\sqrt2+O(1)}{(\sqrt2)^{m-2}(4\sqrt2+o(1))}
+ =(1+o(1))\frac{m}{4\cdot2^{m/2}} .
+\]
+This proves the stated transition.
+\end{proof}
+
+\paragraph{Scope.}
+The counterexamples in Theorem~\ref{th:negative} are explicit at every
+stated parameter. The gap proof uses subsequences and gives no numerical
+starting value for the exact optimization theorems. Other residues of
+$n$ modulo $n-d$ and retention probabilities tending to zero are
+outside these theorems.
+
+\medskip
+\noindent\textbf{Provenance.} An AI assistant generated the manuscript
+and performed the internal review. The results have not undergone
+independent peer review or formal verification.
+
+\clearpage
+\section*{Appendix. The 18-vertex example by direct counting}
+
+The two boxes show the internal edges of two nine-vertex blocks.
+Include every cross edge except the pair $uv$ shown by the dashed
+line. Each path center has two internal and eight external neighbors.
+Every other vertex has one internal and nine external neighbors.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(360,103)
+\color{ink}
+\put(2,5){\framebox(138,92){}}
+\put(220,5){\framebox(138,92){}}
+\linethickness{1pt}
+\multiput(23,23)(0,28){3}{\line(1,0){34}}
+\multiput(303,23)(0,28){3}{\line(1,0){34}}
+\put(85,26){\line(1,1){25}}
+\put(85,76){\line(1,-1){25}}
+\put(250,51){\line(1,1){25}}
+\put(250,51){\line(1,-1){25}}
+\multiput(23,23)(0,28){3}{\circle*{6}}
+\multiput(57,23)(0,28){3}{\circle*{6}}
+\multiput(303,23)(0,28){3}{\circle*{6}}
+\multiput(337,23)(0,28){3}{\circle*{6}}
+\multiput(85,26)(0,50){2}{\circle*{6}}
+\multiput(275,26)(0,50){2}{\circle*{6}}
+\color{accent}
+\multiput(110,51)(8,0){18}{\line(1,0){4}}
+\put(110,51){\circle*{8}}
+\put(250,51){\circle*{8}}
+\put(110,61){\makebox(0,0){$u$}}
+\put(250,61){\makebox(0,0){$v$}}
+\put(180,63){\makebox(0,0){\small missing}}
+\end{picture}
+\end{center}
+
+There are $511^2$ sets meeting both boxes. A disconnected one
+contains $u$ and $v$, and may use vertices from the three isolated
+edges on just one side. This gives $2\cdot 2^6-1=127$ exclusions.
+Inside either box the path contributes six connected sets and each
+edge contributes three. The total is
+\[
+                511^2-127+2(6+3\cdot3)=261\,024 .
+\]
+The conjectured form at this order has an independent block of size
+eight joined to a 2-regular graph on ten vertices. The best choice
+there is a ten-cycle by the cycle count in Section 2. Thus its maximum is
+\[
+               255\cdot1023+8+(10\cdot9+1)=260\,964 .
+\]
+
+\begin{thebibliography}{9}
+
+\bibitem{BM}
+J. Brown and L. Mol,
+\href{https://arxiv.org/abs/1703.10573}{The shape of node reliability},
+arXiv:1703.10573.
+
+\bibitem{CGJ}
+S. Cambie, J. Goedgebeur and J. Jooken,
+\href{https://doi.org/10.37236/12625}{The maximum number of connected
+sets in regular graphs}, \emph{Electron. J. Combin.} \textbf{32}(1)
+(2025), P1.20. Conjecture 1 in the journal version is Conjecture 1.1
+in \href{https://arxiv.org/abs/2311.00075}{arXiv:2311.00075v2}.
+
+\bibitem{Gaiser}
+M. Gaiser (example), Left to Solve project,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/85765e4530e873730bf19542dcf8a051899dca12/proofs/arxiv-2311.00075.lean}{A counterexample to the connected-dominating-set part
+of Conjecture 1.1 of Cambie, Goedgebeur and Jooken},
+public proof file, accessed 27 December 2026.
+See also the
+\href{https://github.com/oneski/left-to-solve-dossiers/blob/de2ed6084d41cd1f4c9ffbef023472f196b83e83/dossiers/arxiv-2311.00075.md}{problem dossier}.
+
+\end{thebibliography}
+\end{document}

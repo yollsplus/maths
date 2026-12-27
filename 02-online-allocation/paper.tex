@@ -1,0 +1,631 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.13in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdftitle={A two-pool adversary for online budgeted allocation}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A two-pool adversary}
+\fancyhead[R]{\small\color{ink}Online budgeted allocation}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\ALG}{\mathrm{ALG}}
+\newcommand{\Rev}{\mathrm{Rev}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A two-pool adversary for online\\[4pt] budgeted allocation\par}
+\vspace{9pt}
+{\small Research manuscript \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+
+\begin{abstract}
+We give an oblivious input distribution proving a randomized competitive
+ratio upper bound strictly below $0.631373$ for online budgeted allocation
+with truncated payments. Budgets are one and each item has a common
+positive bid on its eligible set. A pair of complementary bids first
+targets a group and then a hidden subset. We remove one advertiser
+from the subset and run separate random-deletion processes on the two
+resulting populations. This preserves a difference in residual budgets
+that pooling would erase. We derive the exact limiting value of the
+distribution under explicit inequalities, including the probability that
+a small group contains no untouched advertiser. For the main example
+the limit lies between $0.63137291$ and $0.63137293$. A finite instance
+with $12{,}500$ advertisers gives a bound below $0.63147$.
+\end{abstract}
+
+\section{Model and result}
+
+There are $N$ advertisers of budget one. Items arrive sequentially with
+nonnegative bids. An algorithm may discard an item or irrevocably assign
+it to one advertiser. A bid $v$ at residual budget $r$ earns
+$\min(v,r)$ and reduces the budget by the same amount.
+The benchmark $\OPT$ is the maximum revenue of an integral offline
+allocation. The input is fixed independently of the algorithm's random
+bits. We study the worst-case ratio of expected revenue to $\OPT$.
+
+\begin{theorem}\label{th:main}
+Every randomized online algorithm has competitive ratio strictly below
+$0.631373$, even when the positive bids lie in
+$\{0.46089,0.53911,0.68532,1\}$ and all positive bids on each
+item are equal. With only the three positive bids $\{1/2,3/4,1\}$,
+the ratio is strictly below $0.631506$.
+\end{theorem}
+
+The shrinking eligible sets of Karp, Vazirani, and Vazirani~\cite{kvv}
+give the classical $1-1/e$ obstruction. The small-bid regime was studied
+by Mehta et al.~\cite{msvv}. For general bids, Panigrahi and Zhang
+\cite{pz} showed that the randomized ratio is strictly smaller than
+$1-1/e$. Their middle stage uses a unit bid and two half bids per group,
+with a random choice between two halves, one deletion in each half,
+and a common final pool. Correia~\cite{cor} obtained a bound below
+$0.631896$ with that structure and a three-slope potential.
+
+We retain the initial and final random-deletion processes. The middle
+stage here has just two items, one deletion and a freely chosen size
+of the hidden subset. Two different price functions will account for
+the two final pools. We also give an online policy attaining the limiting
+bound against this particular distribution. This distinguishes the
+value of the distribution from the still unknown worst-case optimum.
+
+\section{The input distribution}\label{sec:model}
+
+Fix integers $m>b\ge2$ and parameters
+\[
+ 0<a<x\le\tfrac12,\qquad y=1-x,\qquad
+ 0<\alpha<1,\qquad h=\log(1/\alpha).
+\]
+Assume $M=\alpha N$ is integral and divisible by $m$. All limiting
+statements take $N$ through such multiples, for fixed rational $\alpha$.
+Use the abbreviations
+\[
+ q=b/m,\qquad \lambda=1-1/b,\qquad
+ u=1-q,\qquad w=q\lambda=(b-1)/m .
+\]
+An active advertiser can be eligible even if its residual budget is zero.
+Deletion concerns future eligibility alone.
+
+\paragraph{Prefix.}
+Start with all advertisers active. While more than $M$ are active,
+issue one item of bid $1-a$ on the entire active set and then delete a
+uniformly random active advertiser.
+
+\paragraph{Pairs.}
+Partition the $M$ survivors uniformly at random into groups of $m$.
+In each group $G$ issue an item of bid $x$ on $G$, followed by an item
+of bid $y$ on a uniform $b$-subset $T\subset G$. This subset is hidden
+until the second item. Delete one uniformly random member of $T$ after
+the second decision. The subset draws are independent across groups,
+and each deletion is uniform conditional on its subset. Put the members
+of $G\setminus T$ into pool $U$ and the survivors of $T$ into pool $V$.
+
+\paragraph{Tails.}
+Process $U$ and $V$ separately, in that order. In each pool issue a
+unit bid on every active member of the pool, delete a uniformly random
+active member, and repeat until the pool is empty. There is one item
+per step. The initial pool sizes are $uM$ and $wM$.
+
+All other bids are zero and zero payments count as discards. All draws
+can be sampled in advance. Even disclosing the partition at the start
+of the pairs and both pool memberships at the start of the tails is
+allowed in the upper bound. An offline allocator sends each prefix and
+tail item to the advertiser about to be deleted, and both items of each
+pair to the corresponding deletion in $T$. Since $x+y=1$, this collects
+the largest bid on every item. Thus on every realization
+\begin{equation}\label{eq:opt}
+ \OPT=N\omega,\qquad \omega=1-a(1-\alpha).
+\end{equation}
+
+\section{Prices and the value formula}
+
+For a residual budget $r$, call level $t$ present if $0<t\le r$.
+The fraction of a population with level $t$ present will be called its
+profile at $t$. To calculate reference profiles, start each member of
+a group independently with budget $a$ with probability $h$ and budget
+one otherwise. Assume $0<h<1$. A full-budget member is called fresh.
+
+Use the following policy on each pair. The first item goes to a fresh
+member if one exists, otherwise to a member of budget $a$. If the first
+recipient was fresh and belongs to $T$, send the second item to it as
+well. In all other cases use a fresh member of $T$ if possible, otherwise
+a member of budget $a$. Such a fallback exists since $b\ge2$.
+Fix any consistent order for breaking ties.
+
+The expected profiles $Q_U,Q_V$ are constant on the following
+successive intervals, open on the left and closed on the right.
+\begin{equation}\label{eq:profiles}
+\begin{array}{c@{\quad}c@{\quad}ccc}
+\toprule
+ i&\text{endpoints}& \text{first}&\text{second}&\text{third}\\
+\midrule
+ U&(0,a,y,1)&1-h^m/m&1-h&1-h-(1-h^m)/m\\[2pt]
+ V&(0,a,x,1)&1-1/m-h^b/b&1-h-(1-h^m)/m&1-h-(1-h^b)/b\\
+\bottomrule
+\end{array}
+\end{equation}
+
+To see this for $U$, only the first recipient can lose budget, and it
+is outside $T$ with probability $u$. Its payment is $x$ with probability
+$1-h^m$ and $a$ otherwise, independently of this membership.
+For $V$, compute the profile in $T$ before deletion, since uniform
+deletion preserves the mean. A fresh first recipient in $T$ spends
+one in total with probability $q(1-h^m)$. This accounts for the
+loss on $(a,x]$. On $(x,1]$ one fresh member incurs a loss whenever
+$T$ has a fresh member, an event of probability $1-h^b$.
+On $(0,a]$ the expected count lost is
+\[
+ q(1-h^m)+q h^m+h^b=q+h^b .
+\]
+The three terms count a completed pair, a first fallback in $T$, and
+a second fallback. In the last two events the charges may occur in
+the same group but fall on different members.
+
+Define prices, their cumulative functions, and the price before a
+group is split by
+\begin{equation}\label{eq:prices}
+ p_i(t)=e^{-Q_i(t)},\qquad W_i(r)=\int_0^r p_i(t)\dd t,\qquad
+ P(r)=u W_U(r)+w W_V(r).
+\end{equation}
+Both $W_i$ are convex, since the profiles are nonincreasing.
+The coefficient of $W_V$ incorporates the survival probability $\lambda$.
+The reference expected payment of a pair is
+\begin{equation}\label{eq:paid}
+ B_*=1-(x-a)h^m-(y-a)h^b .
+\end{equation}
+
+We use five net gains. A net gain is the current payment less the
+decrease of the relevant continuation price. For the first item, the
+two gains correspond to a fresh member and a member with budget $a$.
+For the second, the third option completes the first payment.
+\begin{align}
+ A&=x-P(1)+P(y), & B&=a-P(a),\notag\\
+ C&=y-\lambda(W_V(1)-W_V(x)),&
+ D&=a-\lambda W_V(a),\qquad
+ E=y-\lambda W_V(y). \label{eq:gains}
+\end{align}
+In particular $E\ge C$ by convexity. Define
+\begin{align}
+ d_1&=1-2a-P(1)+2P(a),\notag\\
+ d_2&=C-D,\qquad d_3=A-B+q(E-C),\label{eq:slacks}\\
+ \eta&=d_3h^{m-1}+q d_2h^{b-1}.\notag
+\end{align}
+The term $q(E-C)$ accounts for the chance to complete a pair.
+Comparing $A$ and $B$ alone would give a different decision.
+
+\begin{theorem}[Value of the distribution]\label{th:value}
+Suppose $0<h<1$ and
+\begin{equation}\label{eq:cond}
+ d_2\ge0,\qquad d_3\ge0,\qquad d_1\ge\eta .
+\end{equation}
+Let $R_N$ be the supremum of $\E[\ALG]/(N\omega)$ over all online
+policies for this input distribution. Then
+\begin{equation}\label{eq:rho}
+ \lim_{N\to\infty}R_N=\rho
+ =1-\frac{\alpha}{\omega}
+ \left(P(1)+\frac{(x-a)h^m+(y-a)h^b}{m}\right).
+\end{equation}
+For each admissible $N$ we have $R_N\le\rho+K/(N\omega)$, where
+\begin{align}
+ K={}&2-W_U(1)-W_V(1)+(1-\alpha)(P(1)-P(a))\notag\\
+ &\quad +m d_3 h^{m-1}+bq d_2 h^{b-1} .\label{eq:finite}
+\end{align}
+\end{theorem}
+
+The value of separating the pools can be seen directly in the tail
+payoff. At a fixed level the limiting reward per advertiser is
+$f(z)=1-e^{-z}$ when the initial fraction is $z$, as proved next.
+Since $f$ is strictly concave, pooling the two populations increases
+this payoff whenever their profiles differ. Keeping them separate
+therefore lowers the continuation value for a given profile pair.
+
+\section{A random-deletion tail}\label{sec:tail}
+
+\begin{lemma}\label{lem:tail}
+Start a unit-bid tail with $L$ members of residual budgets $r_j\in[0,1]$.
+For any measurable price $p(t)\in(0,1]$ with
+$W(r)=\int_0^r p(t)\dd t$ the expected revenue is at most
+\begin{equation}\label{eq:tail}
+ \sum_{j=1}^L W(r_j)+L\int_0^1 (1-p+p\log p)\dd t +1-W(1).
+\end{equation}
+For a fixed finite set of possible residuals, if the initial profiles
+converge in probability to $Q$ at each level, serving a member of
+largest residual budget each time earns limiting expected revenue per
+member $\int_0^1(1-e^{-Q(t)})\dd t$.
+\end{lemma}
+
+\begin{proof}
+With $s$ active members, add $(L/s)\sum W(r_j)$ to revenue so far.
+A deletion preserves this extra term in expectation when $s>1$,
+by uniform sampling. Dropping it at the last deletion cannot increase
+the potential. An assignment of a unit bid empties its recipient and
+increases the potential by at most
+$\int_0^1\pplus{1-Lp(t)/s}\dd t$. For $0<p\le1$,
+\[
+ \sum_{s=1}^L\pplus{1-Lp/s}
+ \le L\int_0^1\pplus{1-p/z}\dd z +1-p
+ =L(1-p+p\log p)+1-p .
+\]
+This follows from the difference between the right and left sums of
+an increasing function extended by zero at the origin. Integration
+over $t$ proves \eqref{eq:tail}.
+
+For attainment fix $t$ and follow the fraction of active members with
+level $t$ present. Under the largest-residual policy each step removes
+that level from one member as long as it is present anywhere.
+At $s$ active members this decreases the fraction by $1/s$ before
+deletion. The deletion adds a martingale difference of magnitude at
+most $1/(s-1)$ for $s>1$. Up to $s\ge\epsilon L$ the maximal absolute
+partial sum is $o_{\Prob}(1)$ by the $L^2$ maximal inequality, since
+the sum of squared bounds is $O(1/(\epsilon L))$.
+Before exhaustion the fraction thus equals
+\[
+ Q(t)-\sum_{j=s+1}^L 1/j +o_{\Prob}(1)
+ =Q(t)+\log(s/L)+o_{\Prob}(1)
+\]
+uniformly on this range, including the first state at exhaustion.
+The fraction stays zero thereafter. Taking $\epsilon<e^{-1}$ and
+bracketing the zero of the displayed expression shows that the
+fraction of steps collecting this level tends to $1-e^{-Q(t)}$.
+For $Q(t)=0$, the initial count already bounds this fraction by
+$o_{\Prob}(1)$. Sum over the finitely many level intervals and use
+boundedness to pass to expectations.
+\end{proof}
+
+\section{Upper bound for all online policies}\label{sec:upper}
+
+We prove the finite part of Theorem~\ref{th:value}. Fix the algorithm's
+random tape. At the end of the pairs use $W_U$ and $W_V$ for the
+surviving budgets. At the end of the prefix use $P$ for each survivor.
+All conditional expectations below allow the policy to use the entire
+revealed history.
+
+\subsection{The cost of saving fresh advertisers}
+
+During the prefix, with $s$ active advertisers, add $(M/s)\sum P(r_j)$
+to the revenue. Uniform deletion preserves this term in expectation.
+A payment to a fresh advertiser increases the potential by
+\[
+ 1-a-(M/s)\big(P(1)-P(a)\big).
+\]
+The only residuals are $1,a,0$, since $1-a>a$. The advantage of
+using a fresh advertiser over using budget $a$ is
+$(1-M/s)(1-2a)+(M/s)d_1\ge (M/s)d_1$.
+A payment from budget $a$ has nonnegative net gain, so the same
+penalty applies to discards and zero payments.
+
+Let $F_s$ indicate assignment to a fresh advertiser at that step and set
+\[
+ H=\sum_{s=M+1}^N\frac1s,\qquad
+ \delta=\sum_{s=M+1}^N\frac{1-\E F_s}{s}.
+\]
+Let $Z$ be the number of nonfresh survivors of the prefix.
+The nonfresh fraction increases by $F_s/s$ before deletion and is
+preserved in expectation by deletion. Thus $\E Z/M=H-\delta$.
+Writing $\Rev_1$ for prefix revenue, telescoping yields
+\begin{align}
+ \E\left[\Rev_1+\sum_{j\ {\rm surviving}}P(r_j)\right]
+ &\le (N-M)(1-a)+M\big[P(1)-h(P(1)-P(a))\big]\notag\\
+ &\quad +(1-\alpha)(P(1)-P(a))-M d_1\delta .\label{eq:prefix}
+\end{align}
+Here the initial potential is $MP(1)$ and
+$0\le h-H\le1/M-1/N=(1-\alpha)/M$, by integral comparison.
+
+\subsection{One hidden subset}
+
+In a group let $L_G$ and $L_T$ denote the indicators that $G$ and $T$,
+respectively, contain no fresh member \emph{before} the first decision.
+Let $\Delta$ be the pair revenue plus the sum of pool prices after
+deletion minus the starting sum of $P$ in the group. We claim
+\begin{equation}\label{eq:pair}
+ \E\Delta\le A+C+q(E-C)-d_3\E L_G-d_2\E L_T .
+\end{equation}
+
+Indeed, a member outside $T$ has continuation price $W_U$. For a
+member inside $T$ it is $\lambda W_V$ before the uniform deletion.
+Before revealing $T$ the expected price of an unchanged residual $r$
+is precisely $P(r)$. Thus the first assignment has expected net gain
+$A$ if fresh and at most $B$ otherwise. This accounts for the first
+payment even if its recipient later receives the second item, by
+telescoping the two changes at the realized pool price.
+
+Let $F$ indicate a fresh first assignment. Its recipient lies in $T$
+with probability $q$ conditional on the first decision when $F=1$.
+On that event the second item can complete the pair with gain $E$.
+In all other cases it can earn at most $C$, or at most $D$ when
+$L_T=1$. The completion event and $L_T=1$ are disjoint.
+These bounds use $E\ge C\ge D\ge0$. Consequently the total expected
+gain is at most
+\[
+ B+C +\E F\big(A-B+q(E-C)\big)-d_2\E L_T .
+\]
+Apply $F\le1-L_G$ and $d_3\ge0$ to obtain \eqref{eq:pair}.
+For the reference experiment of Section~3 with the stated policy all
+inequalities are equalities. Its net gain is
+\begin{equation}\label{eq:star}
+ \Delta_*=A+C+q(E-C)-d_3h^m-d_2h^b .
+\end{equation}
+
+\subsection{Accounting for empty groups}
+
+Conditionally on the prefix, each group and each hidden subset is a
+uniform sample from the $M$ survivors, of size $j=m$ or $b$.
+For either sample the probability $\pi_j$ of no fresh member satisfies
+\[
+ \pi_j
+ \ge \E\left[\left(\frac{(Z-j+1)_+}{M}\right)^j\right]
+ \ge h^j-jh^{j-1}(\delta+j/M).
+\]
+The first bound follows by exposing draws without replacement.
+For the second, apply the tangent line of $z^j$ at $h$ on the
+nonnegative axis, use $\E Z/M=H-\delta$ and $h-H\le1/M$.
+The expectation here averages over the prefix, without conditioning
+on the outcomes of earlier pairs.
+
+Summing \eqref{eq:pair} over the $M/m$ groups now gives
+\begin{equation}\label{eq:middle}
+ \sum_G\E\Delta
+ \le (M/m)\Delta_*+M\eta\delta
+       +m d_3 h^{m-1}+bq d_2 h^{b-1}.
+\end{equation}
+The prefix penalty in \eqref{eq:prefix} absorbs $M\eta\delta$ by
+\eqref{eq:cond}. In particular a policy cannot profit in this bound by
+skipping prefix payments to reduce the frequency of empty groups.
+
+\subsection{Combining the three stages}
+
+Use $u_U=u$, $u_V=w$. The reference experiment gives the identity
+\begin{equation}\label{eq:identity}
+ P(1)-h(P(1)-P(a))+\frac{\Delta_*}{m}
+ =\frac{B_*}{m}+\sum_{i=U,V} u_i\int_0^1 Q_i(t)p_i(t)\dd t .
+\end{equation}
+The first two terms on the left are the expected starting price per
+member. Adding the expected net gain leaves the payment and the
+surviving prices. The latter are the integrals on the right, since
+a level contributes its price exactly when present.
+
+Combine \eqref{eq:prefix}, \eqref{eq:middle} and the tail bound
+\eqref{eq:tail} for each pool. The price sums at both stage boundaries
+cancel. Inserting \eqref{eq:identity} and using $\log p_i=-Q_i$ gives
+\[
+ \E\ALG\le (N-M)(1-a)+M B_*/m+
+ M\sum_{i=U,V}u_i\int_0^1(1-p_i(t))\dd t+K.
+\]
+Since $u+w=1-1/m$, this is $N\omega\rho+K$.
+Averaging over the private tape proves the finite bound for randomized
+policies as well.
+
+\section{Attainment on the distribution}\label{sec:attain}
+
+In the prefix use a fresh advertiser if one exists. If none exists,
+discard. In each group follow the policy in Section~3, and in each
+tail always take an advertiser of largest remaining budget. The policy
+uses only current and past eligibility and budgets. In particular it
+does not require the partition in advance.
+
+Until fresh advertisers are exhausted, the nonfresh fraction has
+predictable increments $1/s$, plus the centered deletion errors from
+Lemma~\ref{lem:tail}. The sum of their squared bounds is $O(1/M)$.
+By the maximal inequality, the nonfresh fraction follows the partial
+harmonic sums up to $o_{\Prob}(1)$, uniformly until exhaustion or the
+end of the prefix. Since $H\le h<1$, exhaustion has probability $o(1)$.
+Thus the expected prefix revenue divided by $N$ tends to
+$(1-\alpha)(1-a)$ and the nonfresh fraction tends to $h$ in probability.
+All nonfresh members have budget $a$ under this policy.
+
+A uniform random ordering followed by consecutive groups of size $m$
+implements the partition. Conditional on the counts at the end of
+the prefix, the types in any fixed number of positions form a sample
+without replacement. For $k$ fixed positions, coupling with draws
+with replacement fails with probability at most $\binom{k}{2}/M$.
+Thus the types in one group tend in law to the independent reference
+types. Two distinct groups jointly tend to independent copies.
+The policy may break ties by independent uniform choices within
+each group. With independent
+subset draws and deletions the same joint convergence holds for group
+payments and counts of surviving levels. Each variable is bounded for
+fixed $m$, so the variance of its group average tends to zero by the
+two-group covariance formula.
+
+It follows that pair revenue per group tends to $B_*$ and the two
+empirical profiles tend to \eqref{eq:profiles}. By the attainment
+part of Lemma~\ref{lem:tail}, expected revenue divided by $N$ tends to
+\[
+ (1-\alpha)(1-a)+\alpha B_*/m+
+ \alpha\sum_{i=U,V}u_i\int_0^1(1-e^{-Q_i(t)})\dd t
+ =\omega\rho .
+\]
+This completes the proof of Theorem~\ref{th:value}.
+
+\section{Parameters and numerical bounds}\label{sec:params}
+
+For fixed $m,b,\alpha$ the prices in \eqref{eq:profiles} depend on the
+interval index alone. Write $p_{ij}$ for the price in interval $j$
+of pool $i$. Since $x\le y$, expansion of \eqref{eq:gains} gives
+\begin{align*}
+ d_2&=y(1-\lambda p_{V3})-a(1-\lambda p_{V1}),\\
+ d_3&=x(1-u p_{U3}-w p_{V2})-a(1-u p_{U1}-w p_{V2}).
+\end{align*}
+Both are affine in $x,a$. This gives a way to select bids.
+For the first row below, the intersection $d_2=d_3=0$ is near
+$(x,a)=(0.460892,0.3146855)$. We choose nearby rational values
+on the feasible side. The other rows keep the two bids equal.
+
+\begin{center}
+\begin{tabular}{@{}crrccccc@{}}
+\toprule
+ & $m$ & $b$ & $\alpha$ & $x$ & $a$ & $\omega$ & interval for $\rho$\\
+\midrule
+I &25&9&.594&.46089&.31468&.87223992&$(.63137291,.63137293)$\\
+II&26&8&.609&.5&.30&.8827&$(.63145911,.63145913)$\\
+III&27&8&.546&.5&.25&.8865&$(.63150500,.63150502)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The following bounds use the same rows. All input decimals are exact.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+ & lower $d_1$ & lower $d_2$ & lower $d_3$ & upper $\eta$ & upper $K$\\
+\midrule
+I & .054 & .00000425 & .00000243 & .00000001 & 1.04\\
+II& .080 & .00106 & .02530 & .000003 & 1.04\\
+III& .080 & .00042 & .02338 & .000004 & .98\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are details for obtaining the displayed intervals with rational
+arithmetic. Put $z=(1-\alpha)/(1+\alpha)$. For $h$ use the bounds
+\[
+ L=2\sum_{j=0}^{12}\frac{z^{2j+1}}{2j+1}
+ \le h\le L+\frac{2z^{27}}{27(1-z^2)} .
+\]
+They follow by summing the remaining geometric majorant.
+The lower endpoints for $h$ rounded down to ten decimal places are
+$.5208759596$, $.4959370112$ and $.6051363032$, respectively,
+and adding $10^{-10}$ gives upper endpoints. Substitute these intervals
+in \eqref{eq:profiles}. For each resulting $Q\in[l,r]\subset[0,1]$ use
+\[
+ \sum_{j=0}^{15}\frac{(-r)^j}{j!}\ \le\ e^{-Q}\ \le\
+ \sum_{j=0}^{16}\frac{(-l)^j}{j!}.
+\]
+For example, row I gives, to within $10^{-8}$ in each coordinate,
+\begin{align*}
+ (p_{U1},p_{U2},p_{U3})&=(.3678794424,.6193256585,.6446008160),\\
+ (p_{V1},p_{V2},p_{V3})&=(.3830129773,.6446008160,.6918912269).
+\end{align*}
+Using the unrounded bounds, multiply by the three interval lengths
+for each pool and sum to obtain $W_i(1)$. Then use
+$P(a)=a(up_{U1}+wp_{V1})$, \eqref{eq:slacks}, \eqref{eq:rho}
+and \eqref{eq:finite}. For row I one obtains
+$.541273070<P(1)<.541273074$.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+All three rows satisfy \eqref{eq:cond}. Each distribution has
+constant offline value. For any randomized algorithm there is an input
+in the support with expected ratio at most the distributional average,
+which is at most $R_N$. Take arbitrarily large admissible $N$ in
+Theorem~\ref{th:value} and apply rows I and III. The same argument
+allows an additive constant in the competitive guarantee, since
+$\OPT=N\omega$ diverges. Row II additionally gives a ratio below
+$0.63146$ for bids in $\{1/2,7/10,1\}$.
+\end{proof}
+
+For the finite statement take row I with $N=12{,}500$. Then $M=7425$
+and there are $297$ groups. The finite bound gives
+\[
+ R_N < .63137293+\frac{1.04}{12{,}500\cdot .87223992}<.63147.
+\]
+
+\section{How large should the hidden subset be?}
+
+The subset size controls two competing effects. A larger subset makes
+the first payment easier to complete. A smaller subset concentrates
+the deletion risk faced by the second recipient. We can separate the
+two effects in the value formula.
+
+\begin{corollary}\label{cor:size}
+Fix $a,x,\alpha$ satisfying the assumptions of Section~2,
+$0<h<1$, and
+\[
+ x\big(1-1/(e\alpha)\big)>a(1-1/e).
+\]
+Let $m\to\infty$ with $b=b(m)\to\infty$ and $b<m$, taking the
+limit in $N$ first. Write $c=a(1-\alpha)>0$.
+Then \eqref{eq:cond} holds eventually, and
+\begin{equation}\label{eq:size}
+ e\omega m\,(1-1/e-\rho)
+ =c-\frac{cb}{m}-\frac{y}{2b}
+   +O\big(m^{-1}+b^{-2}\big).
+\end{equation}
+Among these growing subset sizes the smallest loss from $c$ to first
+order is $\sqrt{2cy/m}$. It is attained when
+$b\sim\sqrt{ym/(2c)}$.
+\end{corollary}
+
+\begin{proof}
+Put $p=1/(e\alpha)$. Both second and third prices of either pool
+tend to $p$, and the first prices tend to $1/e$. Consequently
+$d_1\to (1-a)(1-p)-a(1-1/e)$ and
+$d_2\to y(1-p)-a(1-1/e)$. The formula for $d_3$ in Section~7
+gives $\liminf d_3\ge x(1-p)-a(1-1/e)$, since $p>1/e$.
+These bounds are positive while $\eta\to0$.
+
+Let $\widetilde\rho$ denote \eqref{eq:rho} with the terms $h^m,h^b$
+replaced by zero everywhere, retaining $h$ itself.
+By \eqref{eq:profiles} the changes in the two profiles are bounded
+by $h^m/m$ and $h^b/b$, respectively. Exponentiation with a minus
+sign is one-Lipschitz on nonnegative arguments. Since $w\le b/m$,
+$m|\rho-\widetilde\rho|=O(h^b)$.
+With $r_j=e^{1/j}$ the simplified expression reads
+\[
+ e\omega(1-\widetilde\rho)
+ =u\big(\omega+x(r_m-1)\big)
+  +w\big(\omega r_m+y(r_b-r_m)\big).
+\]
+Set $L_j=1-(j-1)(r_j-1)$. Substituting $\omega=1-c$ and $x+y=1$
+and collecting terms gives
+\[
+ e\omega m\,(1-1/e-\widetilde\rho)
+ =c\big(1-(b-1)(r_m-1)\big)-xL_m-yL_b .
+\]
+Now $L_j=1/(2j)+O(j^{-2})$ and $(b-1)(r_m-1)=b/m+O(1/m)$
+uniformly for $b<m$. This proves \eqref{eq:size}. The remainder
+is $o(b/m+1/b)$. Apply the arithmetic-geometric mean inequality to
+$cb/m+y/(2b)$ and round the balancing choice to an integer.
+\end{proof}
+
+\paragraph{Scope.}
+The matching online policy is tailored to the input distribution.
+The analysis does not determine the competitive ratio of the general
+problem or prove optimality within all choices of group sizes and bids.
+A natural next question is whether more than two nested offers in a
+group can lower the bound while retaining a tractable limiting policy.
+
+\medskip
+\noindent\textit{Preparation note.}
+This manuscript and the proposed proofs were generated by an OpenAI
+model. They have not undergone independent human peer review.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{cor}
+T. Correia.
+\href{https://doi.org/10.5281/zenodo.25277037}{Structural ceilings for
+correlated-score online matching and a 0.631896 upper bound for
+general-bid AdWords}. Preprint, 2026.
+\href{https://github.com/Toolbloxindex/solved-problems/blob/1f43f2f56d7e04782698f1c5e02177b4b6489d57/research/online-allocation-barriers-adwords/paper.tex}{Manuscript source}.
+
+\bibitem{kvv}
+R. M. Karp, U. V. Vazirani, and V. V. Vazirani.
+\href{https://ics.uci.edu/~vazirani/KVV.pdf}{An optimal algorithm for
+on-line bipartite matching}. In \emph{STOC}, 352--358, 1990.
+
+\bibitem{msvv}
+A. Mehta, A. Saberi, U. Vazirani, and V. Vazirani.
+\href{https://research.google/pubs/adwords-and-generalized-online-matching/}{AdWords and generalized online matching}.
+\emph{Journal of the ACM}, 54(5), 2007.
+
+\bibitem{pz}
+D. Panigrahi and I. Zhang.
+\href{https://arxiv.org/abs/2610.41136}{The competitive ratio of online
+budgeted allocation is strictly smaller than $1-1/e$}.
+arXiv:2610.41136, 2026.
+\end{thebibliography}
+\end{document}
+

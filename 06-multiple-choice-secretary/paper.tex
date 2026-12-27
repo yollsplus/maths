@@ -1,0 +1,1071 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.09in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdftitle={The value of scores in the multiple-choice secretary problem}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The multiple-choice secretary problem}
+\fancyhead[R]{\small\color{ink}Scores and ranks}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\card}{\mathrm{val}}
+\newcommand{\ord}{\mathrm{rank}}
+\newcommand{\C}{C_{\card}}
+\newcommand{\K}{C_{\ord}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\reg}{\mathcal L}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}The value of scores in the\\[2pt]
+multiple-choice secretary problem\par}
+\vspace{7pt}
+{\small Research manuscript \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+\begin{abstract}
+A player selects at most $k$ items from a uniformly permuted list,
+competing for the sum of its $k$ largest values. We characterize
+the leading constants in the optimal competitive loss for players
+who observe values and for players who observe only relative ranks.
+Both losses are asymptotic to a positive constant times $k^{-1/2}$.
+The value constant is strictly smaller, by at least $1/200$.
+We express it as a minimax risk for observing a Brownian bridge
+with unknown endpoint, with a truncation bound and finite
+approximations. The rank constant is given by a scalar differential
+equation and equals the first positive zero of $J_0$ divided by
+$\sqrt{2\pi}$. The reduction to the bridge experiment learns the local
+value profile from an initial sample while continuing to make
+selections. A random choice of reference rank controls selection
+bias, and a separate reserve protects arbitrarily large values.
+\end{abstract}
+
+\section{Results}
+
+Fix $n\ge k$. An adversary chooses a list of nonnegative real
+numbers with positive sum. In a uniformly random permutation a
+player accepts or rejects each observation on arrival. Decisions
+are irrevocable and at most $k$ acceptances are allowed. The
+benchmark $\mathrm{OPT}$ is the sum of the $k$ largest numbers.
+The player knows $n,k$ and may randomize. A value player observes
+the current number. A rank player observes only its rank among
+the numbers so far. We break ties by independent continuous marks,
+or equivalently by a uniform order within each tied class.
+
+For $b\in\{\card,\ord\}$ write
+\[
+ R_b(k)=\inf_{n\ge k}\ \sup_{\pi\text{ of type }b}\
+              \inf_{\text{lists}}\frac{\E_\pi[\mathrm{reward}]}{\mathrm{OPT}} .
+\]
+Ties cause no issue for the value player, who can attach the marks.
+The worst-case rank analysis also holds on strictly ordered inputs.
+For either model we may work at arbitrarily large $n$. To run
+a longer-horizon rule on a shorter list, interleave fictitious
+zeros uniformly, ranking them below genuine items and consuming
+a slot if the simulated rule selects one. A rank player can maintain
+these comparisons. This proves monotonicity in the horizon.
+
+\begin{theorem}\label{main}
+There are constants $\C,\K$ such that
+\[
+  R_b(k)=1-\frac{C_b+o(1)}{\sqrt k},
+  \qquad 0<\C\le\K-\frac1{200}.
+\]
+Put $\sigma(t)=\sqrt{(1-t)/t}$ and let $q$ solve
+\begin{equation}\label{ode}
+ q'(t)=-\sigma(t)-\frac1{2q(t)},\qquad q(1)=0,\quad q(t)>0\quad(t<1).
+\end{equation}
+Then $\K=q(0)/\sqrt{2\pi}=j_{0,1}/\sqrt{2\pi}$, where $j_{0,1}$
+is the first positive zero of the Bessel function $J_0$.
+The value constant is given by
+\eqref{cardconstant} below.
+\end{theorem}
+
+Here is the experiment defining the second constant. For an integer
+$B\ge1$, let $\G_B$ consist of nondecreasing concave $1$-Lipschitz
+functions $G:[0,B]\to\R$ with $G(0)=0$. The player knows $G$.
+An unknown $d\in[0,B]$ specifies a process
+\[
+ Y_t=td+\mathbb B_t,\qquad 0\le t\le1,
+\]
+where $\mathbb B$ is a standard Brownian bridge, with covariance
+$\min(s,t)-st$. A randomized progressively measurable rate
+$a_t\in[0,B]$ uses the observations through $t$ and independent
+randomness. Its loss is
+\begin{equation}\label{loss}
+ \reg_G(d,a)=G(d)-\int_0^1G(a_t)\,dt+
+                  \pos{\int_0^1a_t\,dt-d}.
+\end{equation}
+This lies in $[0,B]$ by concavity, monotonicity and the slope bounds.
+Set
+\begin{equation}\label{cardconstant}
+ C(B)=\sup_{G\in\G_B}\ \inf_a\ \sup_{0\le d\le B}\E_d\reg_G(d,a),
+ \qquad \C=\sup_{B\ge1}C(B).
+\end{equation}
+Extending $G$ constantly to the right and clipping larger actions
+shows that $C(B)$ is nondecreasing.
+
+\begin{theorem}\label{approx}
+For all sufficiently large $B$,
+\[
+  C(B)\le\C\le C(B)+O(B^{-1/3}\sqrt{\log B}).
+\]
+Replacing continuous play by $m$ equal intervals, with actions
+chosen using the observations at their left endpoints, increases
+$C(B)$ by at most $B/m$. The resulting problem admits finite
+linear programming approximations of arbitrary accuracy.
+\end{theorem}
+
+The number $d\sqrt{k}$ represents the seats remaining if every
+item above a reference value is taken. In the next $B\sqrt k$
+ranks the rescaled value sum approaches $G$. On a time interval
+of length $h$, selecting the best $ha\sqrt k$ items in this
+part of the list yields about $h\sqrt k\,G(a)$. An excess seat
+costs at most one unit after normalization in the upper bound.
+On the lower-bound lists it costs exactly one.
+
+\paragraph{Background.}
+Kleinberg \cite{K} obtained the sharp order $1-\Theta(k^{-1/2})$
+in the value problem and applied the result to online auctions.
+Qiao and Zhang \cite{QZ} attain this order with logarithmic memory.
+For the relative-rank objective of counting selected top items,
+Chan, Chen and Jiang \cite{CCJ} analyze optimal thresholds at
+fixed selection and target counts in the long-horizon limit.
+We take both counts equal and diverging. The separation here is
+for a numerical sum objective. For objectives determined entirely
+by the order, see Gravin, Sun and Tang \cite{GST}. The adversarial
+list in our model carries no known sampling distribution.
+
+Sections~\ref{grid}--\ref{lift} establish the value formula.
+Section~\ref{ranks} identifies the rank constant. The same
+differential equation yields a feasible bridge policy in
+Section~\ref{gap}, where a modification using the observed
+profile proves a strict improvement.
+
+\section{Time discretization and the statistical experiment}\label{grid}
+
+Let $t_i=i/m$, $0\le i\le m$. In the left game, action $a_i$ on
+$(t_{i-1},t_i]$ uses the grid observations up to $t_{i-1}$. In the
+right game it may use observations up to $t_i$. Denote the two
+values for a fixed profile by $V^-_m(G),V^+_m(G)$, respectively,
+and the continuous value by $V(G)$.
+
+\begin{lemma}\label{gridlemma}
+For every profile,
+\[
+ V^+_m(G)\le V(G)\le V^-_m(G)\le V^+_m(G)+B/m.
+\]
+\end{lemma}
+\begin{proof}
+Given consecutive endpoints, the intervening path is linear
+interpolation plus an independent rescaled bridge, regardless of
+$d$. A right player can simulate these paths as needed, run the
+continuous policy and use its interval averages. Jensen's inequality
+only increases the integrated reward at fixed total. Conversely
+a left player can play zero first and delay every right action
+by one interval, losing at most $B/m$ in reward and decreasing
+the overflow term.
+\end{proof}
+
+\paragraph{Finite approximation.}
+Only the left game needs discretization. At fixed $m\ge2$ its
+observation vector $(Y_{t_i})_{1\le i<m}$ is a nonsingular Gaussian
+with fixed covariance and a mean on a compact segment. On this
+segment its distribution is Lipschitz in $d$ in total variation
+(by integrating the directional derivative of the density).
+The loss at fixed actions changes by at most $2|\Delta d|$ and
+by at most $2\|\Delta G\|_\infty$ under profile changes.
+Consequently finite nets in $d,G$ suffice, uniformly in the
+strategy. A profile net can be made by interpolating on a uniform
+mesh and rounding the successive slopes down on a second mesh.
+Rounding actions by at most $\delta$ costs at most $2\delta$.
+
+Truncate the observation coordinates to a large box, with one
+overflow symbol per coordinate, and use small equal bins inside.
+Adding independent uniform jitter within each ordinary bin recovers
+the original joint law to arbitrarily small total variation error,
+uniformly in $d$. Indeed off the box the error is bounded by the
+Gaussian tail probability, while inside it is bounded by the box
+volume times the maximum density oscillation on a bin product.
+This simulation is sequential. A finite game remains for each
+profile, with mixed strategies over finite decision trees and an
+opponent choosing a grid point $d$. The minimax problem is a
+linear program using Gaussian bin probabilities. These arguments
+also give a finite family of left rules indexed by a profile net,
+with uniformly near-optimal worst-case loss. One may extend a
+rule to nearby profiles by mixing net rules with continuous weights
+supported within twice the net radius, for example normalized
+positive parts of twice the radius minus distance. These weights
+are uniformly continuous. This detail will allow estimated
+profiles in Section~\ref{lift}.
+
+\paragraph{Observation by counts.}
+Assign independent uniform times in $[0,1]$ to the items. In an
+actual stream these can be generated by assigning independent
+uniform order statistics to the successive positions. If there are
+$h=k-d\sqrt k$ distinguished items, let $H_t$ count them by time
+$t$. The observations of interest are
+\begin{equation}\label{obs}
+  Y^{(k)}_t=(kt-H_t)/\sqrt k .
+\end{equation}
+
+\begin{lemma}\label{clt}
+For fixed $m,B$, at the $m-1$ interior grid points, the vector
+in \eqref{obs} with independent uniform jitter in centered cells
+of width $1/\sqrt k$ converges in total variation to the grid law
+of $Y$, uniformly over $0\le d\le B$ with integral $h$.
+Rounding the Gaussian observations to the corresponding grid
+recovers the unjittered experiment up to $o(1)$ in total variation.
+\end{lemma}
+\begin{proof}
+The $m$ increments of $H$ have multinomial probabilities
+$h!m^{-h}/\prod_i l_i!$. On $|l_i-h/m|\le A\sqrt h$, Stirling's
+formula and expansion of $x\log x$ give, uniformly for fixed $A,m$,
+\[
+ \frac{m^{m/2}}{(2\pi h)^{(m-1)/2}}
+ \exp\left(-\frac m{2h}\sum_{i=1}^m(l_i-h/m)^2\right)(1+o(1)).
+\]
+Passing to the first $m-1$ cumulative counts has unit determinant.
+After rescaling, the density is the Gaussian density with mean
+$(t_i d)_i$ and covariance $h/k$ times the bridge covariance,
+up to uniform $o(1)$ on compact sets. The sign of the centered
+increments is immaterial. The complement costs $O_m(A^{-2})$
+by the second moments. Now $h/k\to1$ uniformly. The cells
+are centered at $(kt_i-\mathbb Z)/\sqrt k$, independently of
+$d$, so rounding is a coordinatewise operation.
+\end{proof}
+
+\section{Lists forcing the bridge risk}\label{hard}
+
+Write $D_b(k)=\sqrt k(1-R_b(k))$. We first show
+\begin{equation}\label{lower}
+ \liminf_k D_{\card}(k)\ge C(B)\qquad\text{for every fixed }B .
+\end{equation}
+Fix $G\in\G_B$, put $s=\sqrt k$, $b=\lfloor Bs\rfloor$,
+$n=k^4$ and let $d\in\{0,1/s,\ldots,b/s\}$. Use
+\begin{itemize}
+\item $h=k-ds$ items of value one,
+\item a band of $b$ items with values
+$w_i=s[G(i/s)-G((i-1)/s)]$, $1\le i\le b$,
+\item $n-h-b$ zeros.
+\end{itemize}
+The band values decrease weakly from at most one to at least zero.
+Even when some values coincide we can disclose the group and the
+index within the band to the player. The offline value is
+$h+sG(d)\le k$.
+
+Give a decision maker all arrivals in each of $m$ equal time
+intervals at the end of that interval, including their order, and
+allow decisions for that interval then. This information permits
+simulation of any ordinary policy. If $s A$ band items are taken
+in total, at most $h-s(A-d)_+$ ones outside the band can be taken.
+For interval $i$ let $a_i$ be $m/s$ times its band acceptances,
+clipped to $B$. Uniformly over policies, the total band reward
+divided by $s$ is at most
+\[
+  \frac1m\sum_{i=1}^m G(a_i)+o_{L^1}(1).
+\]
+Indeed for each interval, the number from each prefix of the band
+differs from its mean by at most $O_{L^1}(\sqrt b)$ simultaneously
+over prefixes, by the martingale maximal inequality in the band
+index. The weighted sums have the same bound by summation by parts.
+The best given count is a prefix within that interval. Both rounding
+and any clipped excess thus cost $o_{L^1}(s)$ in unscaled reward.
+Since $A\ge m^{-1}\sum_i a_i$, scaled regret relative to $k$ is
+bounded below by the expected right-game loss up to $o(1)$.
+
+We give the information comparison explicitly. A right player
+in the Gaussian game rounds the interior observations using
+Lemma~\ref{clt}. At the final time it knows $d=Y_1$, so it can
+complete the counts. It generates all band times independently.
+Interior cumulative zero counts can be simulated as if there were
+$n-k-b$ zeros. Changing their total by at most $Bs$ changes the
+interior count law by $o(1)$ in total variation. To see this,
+apply the multinomial estimate in Lemma~\ref{clt} with scale
+$\sqrt{n-k-b}$ and common centering. The change in mean on this
+scale is $o(1)$ and the covariance ratio tends to one.
+Complete the zero counts using the true total at the last step.
+Invalid rounded counts may be sent to arbitrary actions, as their
+probability is $o(1)$. Given counts, the within-interval times
+and order are generated independently with the conditional uniform
+law. In particular no future endpoint is needed to simulate the
+first $m-1$ intervals. The bounded loss makes the simulation
+error $o(1)$ uniform over the policy and the parameter grid.
+
+Thus any value policy produces a right rule with grid risk at
+most its worst-case scaled competitive loss plus $o(1)$.
+Delaying this rule one step discards its last action, the only
+one observing the endpoint. The resulting left rule extends
+from the parameter grid to $[0,B]$ with $o(1)$ extra loss by
+the uniform continuity estimate of Section~\ref{grid}.
+It follows that $\liminf_k D_{\card}(k)\ge V(G)-B/m$.
+Take $m\to\infty$ and then the supremum over $G$.
+
+\section{An online implementation on arbitrary lists}\label{lift}
+
+Here we establish the reverse comparison. We keep $B$ large and
+fixed as $k\to\infty$, and again put $s=\sqrt k$. By padding take
+$n\ge k^4$. For analysis only, scale the list to
+$v_1\ge\cdots\ge v_n\ge0$, $\sum_{i\le k}v_i=k$, with indices
+the true ranks after tie breaking. In particular $v_i\le k/i$
+for $i\le k$ and $v_i\le1$ thereafter. The algorithm uses
+ratios of observed scores and does not require the scale.
+Use independent uniform arrival times $U_i$.
+
+\subsection{The initial sample and a random anchor}
+
+Use an initial time interval of length $\eps=B^{-4/3}$. Make no selections before $1/k$. At an
+arrival at time $1/k\le t\le\eps$, provisionally take it if its relative
+rank is at most $\lceil kt\rceil$. Stop these selections at
+$\lfloor k/2\rfloor$. Write $P$ for the resulting set.
+Let $T$ consist of the true top $k$ arriving in this interval.
+For a set $A$ put $v(A)=\sum_{i\in A}v_i$.
+
+\begin{lemma}\label{pilot}
+With absolute constants,
+\[
+ \E[|P\triangle T|+v(T\setminus P)]\le C(1+\sqrt{\eps k}).
+\]
+\end{lemma}
+\begin{proof}
+First ignore the cap. For a fixed $t$, include all items whose
+times are at most $t$. Among them the number of discrepancies
+between top $k$ membership and the first $\lceil kt\rceil$ ranks
+is bounded by $|H_t-\lceil kt\rceil|$, where $H_t$ counts the
+top $k$. The expected number of erroneous arrivals in $dt$ is
+the expected discrepancy count times $dt/t$. This follows item
+by item since conditional on inclusion its time is uniform on
+$[0,t]$, and the comparison uses only the included set.
+For $t\ge1/k$ integration of $(\sqrt{kt}+1)/t$ costs
+$O(1+\sqrt{\eps k})$. Skipping arrivals before $1/k$ costs at most one in each of expected
+count and value. This avoids a dependence on $n$ from early records.
+
+For $i\le k/2$, rejection after $1/k$ conditional on time $t$
+requires $\mathrm{Bin}(i-1,t)\ge\lceil kt\rceil$, of probability
+at most $e^{-c kt}$ by a Chernoff bound. The integrated rejection
+probability is $O(1/k)$, so these items cost $O(1)$ in expected
+lost value. All other top items have value at most two.
+Finally the cap can bind only if $|T|>k/4$ or the uncapped
+discrepancies number at least $k/4-1$. The first event has
+exponentially small probability, the second is covered by Markov's
+inequality, and the extra count and value lost are each at most $k$.
+\end{proof}
+
+Independently choose an integer $J$ uniformly among those in
+\[
+ I=[\eps(k-2Bs/3),\ \eps(k-Bs/3)].
+\]
+Use the $J$th best item of the sample as an anchor. Its unknown
+true rank is $j$. Later items better than this anchor are called
+high. Put $h=j-1$, $d=(k-h)/s$. Define the central set of
+possible anchor ranks by
+\begin{equation}\label{central}
+ \mathcal J=\{j:B/3-B^{5/6}\le (k-j+1)/s\le
+                                 2B/3+B^{5/6}\}.
+\end{equation}
+It is contained in $0\le d\le B$ for sufficiently large $B$.
+For missing sample ranks we may stop accepting. Such events have
+exponentially small probability.
+
+\begin{lemma}[Removing the sampling bias]\label{anchor}
+For any nonnegative random costs $Z_j$ defined for fixed anchors,
+\begin{equation}\label{domination}
+ \E[\ind_{\{j\in\mathcal J\}}Z_j]\le
+ (1+6B^{-1/6}+o_k(1))
+ \sup_{i\in\mathcal J}\E[Z_i\mid U_i\le\eps].
+\end{equation}
+Moreover, extending the list by zeros if needed,
+\begin{equation}\label{tails}
+ \limsup_k \E[(B+|d|)\ind_{\{j\notin\mathcal J\}}]
+ \le C B e^{-cB^{1/3}}
+\end{equation}
+for absolute constants $C,c>0$.
+\end{lemma}
+\begin{proof}
+In \eqref{domination} each $Z_i$ uses the rule for anchor $i$,
+with its actual sample rank as $J$, and no independent choice
+of $J$ remains in it. Conditional on the sample, each included
+anchor has weight at most $1/|I\cap\mathbb Z|$. Summing gives
+the factor $\eps|\mathcal J|/|I\cap\mathbb Z|$.
+For \eqref{tails}, conditional on $J$, the index $j$ is a sum
+of $J$ independent geometric waiting times with success probability
+$\eps$. Its mean is $J/\eps$ and its variance is
+$J(1-\eps)/\eps^2$. For fixed $B$, the centered variable divided
+by $s$ converges to $N(0,(1-\eps)/\eps)$ uniformly over choices
+of $J$ by the ordinary central limit theorem, since $J/(\eps k)\to1$.
+Its second moments are uniformly bounded for fixed $B$.
+The distance from the possible mean range to either outer edge
+in \eqref{central} is at least $B^{5/6}-o(1)$ on this scale.
+The normal tail bound and Cauchy--Schwarz give \eqref{tails}.
+We also use $\Pr(j\notin[3k/4,5k/4])\le e^{-c_B k}$, directly
+from the binomial tail bound.
+\end{proof}
+
+\subsection{Protecting large scores and estimating the profile}
+
+Let $\ell=\lceil k^{1/3}\rceil$. A second reference item is the
+$\lfloor\eps\ell/2\rfloor$th best in the initial sample. Write
+$r$ for its true rank. Reserve $\ell$ slots for later items
+above this second reference. These priority items are all taken
+until that reserve is full. All remaining selections, including
+the initial ones, use the other $k-\ell$ slots. With probability
+$1-O_B(e^{-c_B\ell})$ we have $\ell/4\le r\le\ell$ by binomial
+tails. Then the reserve suffices. Every later high item is proposed
+for acceptance. Additional proposals below the anchor will use
+only comparisons with sample items. The nonpriority proposals are
+taken in order until their budget is exhausted. For analysis we
+continue the proposal process even after that time.
+
+For a fixed central $j$, let $r_0=\lfloor\ell/2\rfloor$ and define
+\[
+ c_j=\frac{\sum_{r_0<i<j}v_i}{j-1-r_0},\qquad
+ G_j(a)=\frac{1}{s c_j}\sum_{l=1}^{as}v_{j+l},\quad 0\le a\le B .
+\]
+Sums with fractional limits use linear interpolation from integer
+limits, and $G_j=0$ if $c_j=0$. We have $v_{j+l}\le c_j\le1+o(1)$
+and $G_j\in\G_B$. Estimate $c_j$ by $\widehat c$ averaging the
+sample values strictly between the two references. Estimate $G_j$
+by
+\[
+ \widehat G(a)=\frac{1}{\eps s\,\widehat c}
+                 \sum_{l=1}^{\eps as}\widehat v_l ,
+\]
+where $\widehat v_l$ are the successive sample values below the
+anchor, with the same zero convention and zero padding. This
+profile too belongs to $\G_B$. In a degenerate sample with
+insufficient reference items, inconsistent order or empty averaging
+range, use no further proposals.
+
+\begin{lemma}\label{learn}
+For fixed $B$ and a fixed central anchor conditioned only on
+$U_j\le\eps$, uniformly over lists and anchors,
+\[
+ \widehat c-c_j=o_{\Pr}(1),\qquad
+ c_j\|\widehat G-G_j\|_\infty=o_{\Pr}(1).
+\]
+The conditional mean value $c'$ of the unseen nonpriority high
+items given the sample also satisfies $c'-c_j=o_{\Pr}(1)$.
+Here an empty mean can be set to zero.
+\end{lemma}
+\begin{proof}
+For ranks above the anchor the inclusion indicators are still
+independent Bernoulli variables of mean $\eps$. For the deterministic
+range $r_0<i<j$, the variance of the sampled value sum is at most
+$\sum v_i^2=O(k^2/\ell)$ on that range, by $v_i\le k/r_0$ and
+the normalized sum. Changing $r_0$ to $r$ costs $o_{\Pr}(k)$
+since $r-r_0=O_{\Pr,B}(\sqrt\ell)$ and $r\ge\ell/4$ with high
+probability. Counts concentrate about their means by the same
+argument. The sampled and complementary averages thus differ
+from $c_j$ by $o_{\Pr}(1)$.
+
+For ranks $j+1$ through $j+\lceil 2Bs\rceil$, the maximum
+deviation over prefixes of their sampled count from $\eps$ times
+length is $O_{\Pr,B}(\sqrt s)$ by the martingale maximal inequality.
+The analogous weighted discrepancy has the same order since
+these values are bounded by two. Inverting the count estimate
+changes each desired prefix length by $O_{\Pr,B}(\sqrt s+1)$.
+Hence $\|\widehat c\widehat G-c_j G_j\|_\infty=o_{\Pr}(1)$,
+which implies the claim since $\|\widehat G\|_\infty\le B$.
+\end{proof}
+
+\subsection{Implementing the bridge decisions}
+
+Fix $m$ and $\eta>0$. Use the finite mixture of left rules from
+Section~\ref{grid}, with continuous mixing weights, chosen for
+$\widehat G$. At the true profile $G_j$ this mixture has worst-case
+Gaussian risk at most $C(B)+B/m+\eta$. Use the jittered high
+counts \eqref{obs} at the interior grid times. Counts before
+$\eps$ can be recovered from the saved sample after the anchor
+has been chosen. Generate the actions for earlier intervals
+retroactively and use only the parts of the intervals after
+$\eps$ for new proposals.
+
+For action $a_i$, propose every arriving item below the anchor
+and above the $\lceil\eps s a_i\rceil$th sampled item below the
+anchor. Use no band proposals for zero action or a missing
+threshold. Cap these proposals separately in each interval at
+$\lceil Bs/m\rceil$ to bound their total even on rare samples.
+Write $N$ and $W$ for their total number and value before applying
+the overall budget. For fixed central $j$ conditional on its
+inclusion, for fixed $B,m$,
+\begin{equation}\label{band}
+ N/s\le \bar a+o_{\Pr}(1),\qquad
+ W/s\ge c_j\left(\frac1m\sum_{i=1}^m G_j(a_i)-\eps B\right)
+                    -o_{\Pr}(1),\qquad
+ \bar a=\frac1m\sum_i a_i.
+\end{equation}
+Indeed, use the uniform prefix estimates in Lemma~\ref{learn}
+also for the arrivals in each interval intersected with
+$[\eps,1]$, replacing $\eps$ there by the length of that
+intersection. The chosen sample threshold has population offset
+$a_i s+o_{\Pr}(s)$ uniformly over positive actions. Each cap
+therefore removes at most $o_{\Pr}(s)$ items. The total omitted
+length is $\eps$. These estimates are uniform over actions
+chosen using the sample and grid observations. The errors in
+\eqref{band} can be taken in $L^1$, since the capped counts
+divided by $s$ and the values per item are bounded for fixed $B$.
+
+Put $Z_j=\reg_{G_j}(d,a)$, interpreting the vector as interval
+rates. For central anchors we have
+\begin{equation}\label{play}
+ \E[c_j Z_j\mid U_j\le\eps]
+       \le (1+o(1))(C(B)+B/m+\eta)+o(1).
+\end{equation}
+To verify this without conditioning the high counts on the fitted
+profile, couple the choice of finite rule to the mixture at the
+deterministic $G_j$ using the same uniform seed and cumulative
+weights. If $c_j$ stays bounded below, the probability of a
+different choice tends to zero by Lemma~\ref{learn} and uniform
+continuity. If $c_j\to0$, the weighted loss is at most $c_j B$.
+These alternatives give the uniform conclusion by subsequences.
+For the deterministic mixture, the high counts under the single
+inclusion conditioning have exactly the law in Lemma~\ref{clt}.
+The left rule never uses the endpoint. This proves \eqref{play}.
+
+\subsection{Charging the rejected proposals}
+
+We give details of the budget comparison since the largest value
+can be as large as $k$. Work first on the sample event
+\[
+ 3k/4\le j\le5k/4,\quad \ell/4\le r\le\ell,\quad J\le k/4 .
+\]
+Its complement costs $o(s)$ in expected regret, even with the
+trivial bound $k$. For actual anchors in this event, $c'$ is
+bounded by an absolute constant, since there are at least
+$3k/4-\ell-J-1$ unseen nonpriority high items and the total of
+the first $5k/4$ values is at most $5k/4$ up to rounding.
+
+Let $T_j$ be the sampled high items, and put $e=|P\triangle T_j|$.
+The total number of nonpriority proposals including $P$ is at
+most $h+e+N$. At most
+\[
+          (N-ds)_+ + e+\ell
+\]
+are discarded. Conditional on the sample, the pooled times of
+unseen nonpriority high items, the other arrivals and the rule
+randomness, the identities at these pooled times remain uniformly
+permuted. The proposals use only the high counts and the initial
+sample thresholds. Thus each discarded high item has conditional
+expected value $c'$. Each discarded band item has value at most
+$c'$. There is no discard from $P$ or from the priority stream.
+The conditional expected discard cost is at most $c'$ times the
+displayed count. This conditioning also fixes the anchor and
+all sample events being used.
+
+For $j\in\mathcal J$ the offline value is at most the high sum
+plus $s c_j G_j(d)+v_j$, where the final term allows for the
+anchor itself. Before discards, the proposals have value at least
+the high sum minus $v(T_j\setminus P)$ plus $W$.
+Thus, charging $v(T_j\setminus P)+O(e+\ell+1)$ in unscaled
+units, the remaining expected regret divided by $s$ is bounded
+by the expectation of
+\[
+   c_j G_j(d)-W/s+c'(N/s-d)_+ .
+\]
+By \eqref{band} and Lemma~\ref{learn} this is at most
+$c_j Z_j+c_j\eps B$ plus errors vanishing in expectation.
+More precisely one uses the positive parts of the two errors
+in \eqref{band} and the absolute error of $c'$ clipped at an
+absolute bound valid on the sample event. Their expectations
+vanish under fixed-anchor inclusion. Since these bounds and
+$Z_j$ are nonnegative, \eqref{domination} transfers them to the
+actual central anchors. No signed error is multiplied by an
+upper bound on a sampling density.
+
+For a noncentral $j$ in the sample event, the offline excess over
+the high sum is at most $2s|d|+2$ and $N\le Bs+m$.
+Using the same discard estimate and dropping the band reward gives
+an extra charge $O(s(B+|d|)+m+1)$ beyond the sample errors.
+Equation~\eqref{tails} controls its expectation.
+
+Finally, $T_j$ and $T$ are nested, $|T_j|=J-1$, and their
+difference consists of items of value at most two on the sample
+event. Since $|T|\sim\mathrm{Bin}(k,\eps)$ and
+$|J-\eps k|\le\eps Bs+1$, Lemma~\ref{pilot} gives
+\[
+ \E\big[\ind_{\text{sample event}}(e+v(T_j\setminus P))\big]
+       =O(1+s\sqrt\eps+\eps Bs).
+\]
+Combining the bounds, first sending $k\to\infty$ at fixed
+$B,m,\eta$, then $m\to\infty$ and $\eta\downarrow0$, gives
+\begin{equation}\label{upper}
+ \limsup_k D_{\card}(k)
+ \le(1+6B^{-1/6})C(B)+
+       O(\sqrt\eps+\eps B+B e^{-cB^{1/3}}).
+\end{equation}
+For a uniform bound on $C(B)$ use $a_t=Y_t/t$ clipped to
+$[0,B]$. Its expected absolute deviation from $d$ is at most
+$\sigma(t)\E|Z|$ for a standard normal $Z$. The loss is at most
+twice the integral of the absolute deviations, which is integrable
+uniformly in $B$. Equations \eqref{lower} and \eqref{upper} prove
+the value formula. We give an effective bound for the sharper
+rate of Theorem~\ref{approx} below.
+
+\paragraph{A positive lower bound.}
+For $B=2$, $G(a)=a/2$ and an equal prior on $d=0,2$ the loss
+is half the absolute error of the integrated rate. At either
+endpoint this is the integral of the pointwise half-errors.
+Conditional on $Y_t$ the earlier bridge is independent of $d$,
+so the best binary decision has error $\Phi(-1/\sigma(t))$.
+Thus
+\begin{equation}\label{positive}
+ \C\ge\int_0^1\Phi\big(-\sqrt{t/(1-t)}\big)\,dt>0,
+\end{equation}
+where $\Phi$ denotes the standard normal distribution function.
+
+\subsection{An explicit truncation error}
+
+For completeness one can bound the error without any unknown
+constant from the secretary reduction. For $0<\tau<1$ and
+$0<r<B/3$ we claim
+\begin{align}
+ \C\le (1+6r/B) C(B)&+\tau B+2\sqrt\tau \notag\\
+ &+2B e^{-r^2\tau/2}+2\tau^{-1/2}\phi(r\sqrt\tau).
+ \label{explicit}
+\end{align}
+Here $\phi$ is the standard normal density. This yields the rate
+in Theorem~\ref{approx} with $\tau=B^{-4/3}$,
+$r=B^{2/3}\sqrt{8\log B}$ for large $B$.
+
+Consider a game on $[0,H]$ with $H>B$, extending its profile
+with slope one on the left and zero on the right. Compute real
+rates, clipping to $[0,H]$ at the end. This can only improve loss
+by the slope bounds. Play $Y_t/t$ up to time $\tau$. At $\tau$
+choose a reference $z=Y_\tau/\tau-U$, where $U$ is independently
+uniform on $[B/3,2B/3]$. Use the local profile
+$G_z(x)=G(z+x)-G(z)$ on $[0,B]$ and observations $Y_t-tz$.
+Run a near-optimal left rule for this profile on the saved past
+and the incoming observations, using its rate plus $z$ from
+$\tau$ onward. By Section~\ref{grid}, rules for all profiles
+can be chosen measurably with risk at most $C(B)+\eta$ for
+arbitrarily small $\eta>0$.
+
+Write $e=Y_\tau/\tau-d$. When $|e|\le r$ the reference lies in
+$[d-2B/3-r,d-B/3+r]$ and $0\le d-z\le B$. For fixed $z$ there,
+using the shifted rule throughout would give exactly the local
+loss at parameter $d-z$. Its expectation before any conditioning
+is at most $C(B)+\eta$. The conditional density of $z$ given
+the path is bounded by $3/B$. Integrating the nonnegative local
+loss over the displayed interval bounds its good-event contribution
+by $(1+6r/B)(C(B)+\eta)$. Replacing the first $\tau$ units of
+play costs at most $\tau B+\int_0^\tau|Y_t/t-d|\,dt$. Indeed
+changing rates changes loss by at most their $L^1$ distance,
+by monotonicity and the slope bounds applied separately to
+increases and decreases.
+
+On the complementary event, bound loss by the distance to
+constant play $d$, at most
+$\int_0^\tau|Y_t/t-d|\,dt+B+|e|$.
+The initial integral has expectation at most $2\sqrt\tau$ and
+$e$ is normal with variance at most $1/\tau$.
+The normal tail bound and truncated first moment, followed by
+$\eta\downarrow0$, prove \eqref{explicit} uniformly in $H$.
+
+\section{The rank constant}\label{ranks}
+
+\subsection{An exact scalar state}
+
+We recall the standard reduction of Buchbinder, Jain and Singh
+\cite[Observation~1]{BJS}, also proved in \cite[Lemma~B.1]{ABHM}.
+For a rank policy, the largest guaranteed ratio is exactly the
+optimal expected number of top-$k$ hits divided by $k$. One
+direction follows from a list with $k$ ones and the rest zero
+(or its strict perturbations). For the converse, relative ranks
+at successive times are independent uniforms on $\{1,\ldots,i\}$.
+Their history up to $i$ is independent of the unordered set of the
+first $i$ items. Given relative rank $r$ at step $i$ the posterior
+hit probability is $\Pr(H_i\ge r)$, with $H_i$ hypergeometric,
+counting top items among the first $i$ positions. Expected hits
+can be optimized using these conditional rewards and the remaining
+budget. Dynamic programming therefore gives a relative-rank
+cutoff at each state. For such a rule, the acceptance probability
+decreases weakly with absolute rank. Indeed, condition a specified
+item to appear at a fixed position. The earlier relative permutation
+is independent of the unordered earlier set, and the specified
+item's relative rank increases stochastically with its absolute
+rank by sampling the same subset of positions in the ordered
+list of the other items. Hence the mean acceptance probability
+on each of the first $j\le k$ ranks is at least the mean on the
+first $k$. For $j>k$ use the first $k$ alone. Decomposing
+nonnegative decreasing scores into prefix indicators proves
+the converse.
+
+Relax the budget by charging one lost hit for every acceptance
+over $k$. This gives exactly the same minimal expected number of
+misses plus overflows, since truncating a relaxed policy to its
+first $k$ choices loses at most the charge. Cutoffs may be
+restricted to $[0,\min(k,i)]$ since larger ranks never hit.
+For a real cutoff $a$ randomize between adjacent integers with
+mean $a$. Conditional on the past, the acceptance indicator $I_i$
+has mean $a/i$ and the expected misses at step $i$ are
+$\E(H_i-a)_+/i$. The latter identity uses the piecewise linear
+interpolation of the integer rewards.
+
+Let $\delta=1/n$, $t=i/n$, $s=\sqrt k$ and let $x$ before a
+step denote previous acceptances minus $k(t-\delta)$, divided
+by $s$. With $a=kt+st u$ the state increment and scaled expected
+running cost are
+\begin{equation}\label{step}
+ \Delta x=\frac{I_i-k\delta}{s},\quad
+ \E[\Delta x\mid\text{past}]=\delta u,\quad
+ \delta\,g_{k,t}(u)=\delta\,\E\pos{\frac{H_i-kt}{st}-u}.
+\end{equation}
+The terminal cost is $x_+$. The infimum of this scaled cost
+is the finite-horizon version of $D_{\ord}(k)$.
+
+\subsection{The limiting equation}
+
+For $n\ge k^4$ and $t$ in a fixed compact subinterval of $(0,1)$,
+\begin{equation}\label{gconv}
+ g_{k,t}(u)=g_t(u)+o(1),\qquad
+ g_t(u)=\E(\sigma(t)Z-u)_+,
+\end{equation}
+uniformly in $u,t,n$. Indeed the $k$ distinguished positions
+can be coupled to sampling with replacement with error probability
+$O(k^2/n)$. For the resulting binomial, the central limit theorem
+along every convergent subsequence of times, together with bounded
+second moments on the scaled level, gives convergence in mean
+absolute distance under quantile coupling. The positive part is
+$1$-Lipschitz. At all steps $g_{k,t}(0)\le\sigma(t)$ by the
+hypergeometric variance bound, and
+$g_{k,t}(u)\ge(-u)_+$ by Jensen's inequality.
+
+The solution of \eqref{ode} exists and is unique. In reverse
+time $z=1-t$ set $p(z)=q(1-z)^2$. It satisfies
+\[
+  p(0)=0,\qquad p'=1+2\sqrt{z/(1-z)}\sqrt p.
+\]
+Existence on compact intervals follows from continuity (extending
+the square root by zero for negative arguments), and $p(z)\ge z$.
+The difference of two solutions satisfies a linear equation
+with coefficient bounded by $1/\sqrt{1-z}$, giving uniqueness.
+The same integrable bound applied to the growth of $1+p$
+gives a finite limit at one. Thus $q(t)\ge\sqrt{1-t}$.
+
+Let $\phi$ denote the standard normal density and put
+\[
+ v(t,x)=\E(x+q(t)Z)_+ .
+\]
+Then $v_x=\Phi(x/q)$, $v_{xx}=\phi(x/q)/q$ and
+$v_t=q'\phi(x/q)$. Direct minimization yields
+\begin{align}
+ 0&=v_t+\tfrac12 v_{xx}
+      +\inf_{u\in\R}\{g_t(u)+u v_x\},\label{hjb}\\
+ u^*(t,x)&=-\sigma(t)x/q(t),\qquad
+ \inf_{u\in\R}\{g_t(u)+u v_x\}=\sigma(t)\phi(x/q).
+ \nonumber
+\end{align}
+The terminal data are $v(1,x)=x_+$.
+
+\subsection{Verification in the discrete problem}
+
+We justify using \eqref{hjb} without assuming convergence of
+optimal controls. Write $x_i$ for the state after step $i$.
+On a fixed interior interval all derivatives needed for Taylor
+expansion of $v$ through second order in time and third order in
+space are bounded uniformly in $x$. Conditional on the past,
+\[
+ \E[(\Delta x)^2\mid\text{past}]
+   =\delta(1+u/s)+O(k\delta^2(1+|u|/s)),\qquad
+ |\Delta x|\le 2/s .
+\]
+For policies with $\sum_i\delta\,\E|u_i|=O(1)$ on the interval,
+Taylor expansion about $(t,x_{i-1})$, using \eqref{gconv}, gives
+\begin{align}
+ &\sum_i\E\left[\delta g_{k,t}(u_i)
+               +v(t,x_i)-v(t-\delta,x_{i-1})\right]\notag\\
+ &\qquad=\sum_i\delta\,\E\left[
+   g_t(u_i)+v_t+u_i v_x+\tfrac12 v_{xx}\right]+o(1)
+      \ \ge -o(1),\label{verification}
+\end{align}
+where the derivatives are evaluated at $(t,x_{i-1})$.
+The sum of the third moment errors is $O(1/s)$ times the sum
+of second moments. The latter is bounded by the displayed estimate.
+
+The policy $u=0$ throughout has bounded cost, by integrability of
+$\sigma$ and the variance of the acceptance count. Hence a
+near-optimal policy has bounded cost. Its integrated expected
+negative drift is bounded by running cost, and its integrated
+expected positive drift is bounded by that negative part plus
+terminal cost, using $\E x_n=\sum_i\delta\,\E u_i$. Thus
+\eqref{verification} applies. Take grid points $t_0,t_1$ tending
+to $\alpha,1-\alpha$ for $0<\alpha<1/2$. Up to $t_0$, the
+expected running cost is at least $(-\E x_{nt_0})_+$.
+Adding $\E v(t_0,x_{nt_0})$ gives at least $v(t_0,0)$ by
+convexity and the slope bounds. After $t_1$, remaining running
+cost plus terminal cost is in conditional expectation at least
+$(x_{nt_1})_+$ by the same drift bounds. This differs from
+$v(t_1,x_{nt_1})$ by at most $q(t_1)\phi(0)$. Telescoping
+\eqref{verification} yields the required lower bound on sending
+$\alpha\downarrow0$.
+
+For the converse use zero drift on the outer intervals and in
+the middle project $u^*(t,x)$ onto the feasible drift interval.
+The latter contains zero and contains $[-c_\alpha s,c_\alpha s]$
+in the middle for some $c_\alpha>0$. Thus $xu\le0$ and
+$|u|\le C_\alpha |x|$. By the conditional second moment estimate,
+\[
+  \E x_i^2\le (1+C_\alpha\delta)\E x_{i-1}^2+C_\alpha\delta ,
+\]
+so the second moments are uniformly bounded for fixed $\alpha$.
+Clipping therefore costs $o(1)$ in the integrated Hamiltonian
+by its Lipschitz bound in $u$ and the second moment tail estimate
+for $\E[|x|\ind_{\{|x|>c'_\alpha s\}}]$. Equality up to $o(1)$
+holds in \eqref{verification}. The outer running costs are
+$O(\sqrt\alpha)+o(1)$ by summing $\delta\sigma(t)$, and each
+outer state increment has mean absolute size at most
+$\sqrt{\alpha+o(1)}$ over that whole interval by its variance.
+Using the slope bound for $v$ and $x_+\le v(t,x)$ now gives
+the upper bound $v(0,0)$ on passing to the two limits.
+All errors were uniform for $n\ge k^4$. This proves
+$\lim_k D_{\ord}(k)=q(0)\phi(0)$.
+
+\subsection{The Bessel zero}\label{bessel}
+
+We evaluate $q(0)$ explicitly. Set $t=\cos^2\theta$,
+$Q(\theta)=q(\cos^2\theta)$ and
+$z=Q(\theta)+\sin\theta\cos\theta$ for $0\le\theta\le\pi/2$.
+Equation \eqref{ode} becomes
+\[
+  Q'=2\sin^2\theta+\frac{\sin\theta\cos\theta}{Q},
+  \qquad
+  \frac{dz}{d\theta}=1+\frac{\sin\theta\cos\theta}{Q}
+                     =\frac{z}{Q}.
+\]
+Thus $z$ increases from zero to $q(0)$ and the inverse satisfies
+\[
+ \frac{d\theta}{dz}=1-\frac{\sin\theta\cos\theta}{z}.
+\]
+The function $f(z)=\tan\theta(z)$ therefore solves
+$f'=1+f^2-f/z$ with $f(0)=0$. Write
+$J_0(z)=\sum_{j\ge0}(-z^2/4)^j/(j!)^2$.
+Since $J_0''+J_0'/z+J_0=0$, the function $-J_0'/J_0$ solves
+the same equation up to its first pole and is zero at the origin.
+For two such solutions $f_1,f_2$,
+$[z(f_1-f_2)]'=(f_1+f_2)z(f_1-f_2)$, proving uniqueness
+from zero. A positive zero of $J_0$ is simple by uniqueness at
+an ordinary point of its linear equation. As $f$ first diverges
+at $z=q(0)$, this endpoint is exactly the first positive zero
+$j_{0,1}$ of $J_0$. In particular
+\begin{equation}\label{rankvalue}
+  \K=\frac{j_{0,1}}{\sqrt{2\pi}}\simeq 0.95938659 .
+\end{equation}
+The decimal is included only for orientation.
+
+\begin{corollary}[Top-$k$ hits]
+For any sequence $n\ge k^4$, the maximum expected number of
+global top-$k$ items selected with $k$ choices and relative
+ranks is
+\[
+  k-\frac{j_{0,1}}{\sqrt{2\pi}}\sqrt{k}+o(\sqrt k).
+\]
+\end{corollary}
+\begin{proof}
+Use the finite-horizon reduction of Section~5.1 and the
+uniform error bounds in Section~5.3. The condition $n\ge k^4$
+is a convenient sufficient condition for the coupling there.
+\end{proof}
+
+\section{A strict advantage from scores}\label{gap}
+
+We finish by constructing a rate for every $G$ at risk strictly
+below $\K$, uniformly in $B$. Extend $G$ with slope one to the
+left and slope zero to the right. Every such profile has the form
+\begin{equation}\label{kinks}
+ G(x)=\int_{[0,B]}\min(x,z)\,\mu(dz)
+\end{equation}
+for a probability measure $\mu$, obtained from the decreases
+of the slope including the endpoints. We may design real-valued
+rates and clip at the very end. Raising a negative rate to zero
+gains its full increment in reward and costs at most that much
+in overflow. Reducing a rate above $B$ has no reward cost.
+
+\subsection{A profile-independent rate}
+
+Let $h(t)=\sigma(t)/q(t)\le 1/\sqrt t$. Define
+\begin{equation}\label{innov}
+ M_t=Y_t-\int_0^t Y_v/v\,dv,\qquad
+ X_t=-\int_0^t\exp\left(-\int_v^t h(u)\,du\right)dM_v,
+ \qquad a_t=Y_t/t-h(t)X_t .
+\end{equation}
+All are observable without $d$. Here and below endpoint rates
+can be defined arbitrarily. The integral of $|Y_v|/v$ is finite
+almost surely by its expectation. The process $M$ is standard
+Brownian motion in its own filtration. For a direct check,
+represent $\mathbb B_t=W_t-tW_1$ using standard Brownian motion
+$W$. Then
+\[
+ M_t=W_t-\int_0^t W_v/v\,dv
+     =\int_0^t(1-\log(t/v))\,dW_v .
+\]
+The covariance at $s\le t$ is $s$, since on $(0,s)$ the kernel
+for $t$ differs from that for $s$ by a constant and the latter
+has integral zero and squared integral $s$. All integrals
+against $M$ use deterministic kernels. In particular, integrating
+$d(Y_t/t)=dM_t/t$ from $t$ to $1$ yields
+\[
+ Y_t/t-d=-\int_t^1 dM_v/v .
+\]
+This identity also follows by ordinary integration by parts on
+$[t,1]$. Thus $Y_t/t-d$ and $X_t$ are independent.
+Since $dX_t=-h(t)X_t\,dt-dM_t$,
+\begin{equation}\label{state}
+  X_t=\int_0^t a_v\,dv-Y_t,\quad
+  w(t):=\E X_t^2,\quad w'=1-2hw,\quad w(0)=0 .
+\end{equation}
+Consequently $a_t-d$ is centered normal with standard deviation
+\[
+  b(t)=\sigma(t)\sqrt{1+w(t)/q(t)^2},
+\]
+and $\int_0^1a_t\,dt-d=X_1$. These identities hold at the
+terminal time by continuity of the state and integrability of
+the rate, since $b(t)\le\sigma(t)+h(t)\sqrt{t}$.
+
+For $Z$ standard normal put $L_b(u)=\E(bZ-u)_+$ for $u\ge0$.
+Formula \eqref{kinks} gives the risk of \eqref{innov} as
+\begin{equation}\label{risk}
+ \phi(0)\sqrt{w(1)}+
+    \int_0^1\int L_{b(t)}(|d-z|)\,\mu(dz)\,dt .
+\end{equation}
+Indeed, for each hinge the linear part cancels in expectation
+and the remaining difference is the normal overshoot. Using
+$L_b(u)\le b\phi(0)$ bounds \eqref{risk} by $\K$ exactly, since
+\[
+ \frac{d}{dt}\sqrt{q(t)^2+w(t)}
+   =-\sigma(t)\sqrt{1+w(t)/q(t)^2}=-b(t)
+\]
+by \eqref{ode} and \eqref{state}.
+
+\subsection{Using the profile}
+
+Let $z_*$ be a $4/5$-quantile of $\mu$, with mass at least $4/5$
+on its left including the point and at least $1/5$ on its right
+including the point. Change the rate on the first half by
+\[
+ \widetilde a_t=a_t-\tfrac14
+       \ind_{\{0<t\le1/2,\ a_t\ge z_*+1/4\}} .
+\]
+The state used to compute $a_t$ remains the one in \eqref{innov}.
+Write $D=\int_0^1(a_t-\widetilde a_t)\,dt\in[0,1/8]$.
+This decreases integrated reward by at most $D/5$ because the
+slope beyond $z_*$ is at most $1/5$. It saves at least
+$D\ind_{\{X_1\ge1/8\}}$ in overflow.
+
+For each $0<t\le1/2$ the normal variables $a_t-d$ and $X_1$ have
+nonnegative covariance. Both are integrals against $M$.
+The kernel for $X_1$ is negative. The kernel for $a_t-d$ is
+positive before $t$ and negative after $t$, so the sign requires
+a comparison. In detail let
+$K(t,v)=\exp(-\int_v^t h(u)\,du)$ for $v\le t$. Then
+\begin{equation}\label{cov}
+ \operatorname{Cov}(a_t-d,X_1)=
+   \int_t^1 K(1,v)\frac{dv}{v}-h(t)K(1,t)w(t).
+\end{equation}
+We need the sign only for $0<t\le1/2$. In that range,
+$K(1,v)\ge K(1,t)$ for $v\ge t$, and
+$w(t)\le t$. Using
+$q(t)^2=1-t+2\int_t^1 \sigma(v)q(v)\,dv$, we have
+$q(t)^2\ge 1-t+(1-t)^2$ by $q(v)\ge\sqrt{1-v}$.
+It follows that
+\[
+ h(t)w(t)\le\sqrt{\frac{t}{2-t}}\le1/\sqrt3
+           <\log 2\le\log(1/t).
+\]
+Thus \eqref{cov} is positive on the required interval.
+By conditioning a bivariate normal on one coordinate, upper
+tails are then positively correlated. Furthermore
+\[
+ w(1)=\int_0^1 K(1,v)^2\,dv
+ \ge\int_0^1 e^{-4(1-\sqrt v)}\,dv\ge 3/8 .
+\]
+Hence $\Pr(X_1\ge 1/8)>2/5$, using $\phi(0)<2/5$.
+Integrating the tail correlation proves that the net risk
+improvement is at least $\E D/5$ for every $d$.
+
+If $d\ge z_*-1/2$, then $b(t)\ge1$ throughout the first half,
+so $\Pr(a_t\ge z_*+1/4)\ge\Phi(-3/4)>1/5$ there. Consequently
+$\E D/5\ge1/200$. If $d<z_*-1/2$, use the slack already in
+\eqref{risk}. For $z\ge z_*$ and $t\le1/2$ it is at least
+\[
+ L_{b(t)}(0)-L_{b(t)}(|d-z|)\ge
+       \int_0^{1/2}\Phi(-u/b(t))\,du\ge 3/20 .
+\]
+Multiplying by the mass $1/5$ and length $1/2$ gives $3/200$.
+Clipping the modified rate preserves these improvements. This
+proves the separation in Theorem~\ref{main}.
+
+\section{Interpretation}
+
+The constants describe a worst-case comparison over arbitrary
+nonnegative lists in random order. In the rank problem the
+conditional uncertainty about top membership remains even when
+the budget is on track. The value player learns how much the
+marginal scores change within a band of order $\sqrt k$.
+The policy in Section~\ref{gap} uses only one quantile of this
+change to obtain a strict advantage in the limiting experiment.
+The full characterization permits the entire profile.
+
+The value constant is specified by a variational problem. A
+short scalar formula or a tight numerical evaluation would be
+useful. The approximation by decision trees is intended to
+identify the minimax limit and makes no efficiency claim. The
+results also leave open the finite-$k$ range in which the
+separation first occurs.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{ABHM}
+H. Abdi, K. Banihashem, M. Hajiaghayi and D. Mittal.
+On the strong matroid secretary conjecture and beyond.
+\href{https://arxiv.org/abs/2609.19118}{arXiv:2609.19118}.
+
+\bibitem{BJS}
+N. Buchbinder, K. Jain and M. Singh.
+Secretary problems via linear programming. IPCO 2010.
+\href{https://www2.isye.gatech.edu/~msingh94/publications/sec-ipco-final.pdf}{Author's copy}.
+
+\bibitem{CCJ}
+T.-H. H. Chan, F. Chen and S. H.-C. Jiang.
+Revealing optimal thresholds for generalized secretary problem via
+continuous LP: Impacts on online K-item auction and bipartite
+K-matching with random arrival order. SODA 2015.
+\href{https://www.shaofengjiang.cn/soda15.pdf}{Author's copy}.
+
+\bibitem{GST}
+N. Gravin, E. Sun and Z. G. Tang.
+Online ordinal problems: Optimality of comparison-based algorithms
+and their cardinal complexity.
+\href{https://arxiv.org/abs/2204.01418}{arXiv:2204.01418}.
+
+\bibitem{K}
+R. Kleinberg. A multiple-choice secretary algorithm with applications
+to online auctions. SODA 2005.
+\href{https://www.cs.cornell.edu/~rdk/papers/MultSec.pdf}{Author's copy}.
+
+\bibitem{QZ}
+M. Qiao and W. Zhang. Optimal $k$-secretary with logarithmic memory.
+ICALP 2026.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2026.150}{doi:10.4230/LIPIcs.ICALP.2026.150}.
+\end{thebibliography}
+
+\medskip
+\noindent\small\textit{Provenance.} AI-generated research manuscript.
+Internal mathematical review only. Independent review and formal
+verification remain outstanding.
+\end{document}

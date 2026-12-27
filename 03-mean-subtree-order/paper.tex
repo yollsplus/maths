@@ -1,0 +1,738 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdftitle={The maximum mean subtree order beyond the logarithmic term}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maximum mean subtree order}
+\fancyhead[R]{\small\color{ink}Extremal trees and their leaves}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lgx}{\log_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\e}{\varepsilon}
+\newcommand{\half}{\tfrac12}
+\newcommand{\err}{\mathcal R_n}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}The maximum mean subtree order\\[3pt]
+beyond the logarithmic term\par}
+\vspace{8pt}
+{\small Research manuscript \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+\begin{abstract}
+Let $M_n$ be the largest average size of a nonempty subtree of an $n$-vertex
+tree. We determine the bounded oscillation in $n-M_n-2\lgx n$ and give
+an expansion with error $O((\log n)^3n^{-3/2})$. The two constants from
+the caterpillar construction of Cambie, Wagner and Wang are sharp, with
+the parity of the number of leaves selecting the constant. We prove that
+every sufficiently large maximizer is a caterpillar. Each end of its
+spine carries $\frac32\lgx n+\frac12\lgx\lgx n+O(1)$ leaves. All other
+leaves have distinct supports, and we give two consecutive candidates
+for each support. This reduces exact maximization for all sufficiently
+large orders to a list of $O(n/\log n)$ trees. The argument counts
+subtrees that stop at individual cuts and measures the cost of branching
+outside a long path.
+\end{abstract}
+
+\section{The problem and the results}
+
+Choose uniformly among the nonempty connected vertex sets of a tree $T$.
+Write $\mu(T)$ for the expected size of this set and put
+\[
+ M_n=\max_{|T|=n}\mu(T),\qquad D(T)=|T|-\mu(T),\qquad D_n=n-M_n .
+\]
+Jamison initiated the study of this statistic \cite{Jamison}. His
+caterpillar conjecture asks if some maximizer at every order becomes a
+path when its leaves are deleted \cite{REGS}. Mol and Oellermann
+\cite{MO} obtained local restrictions on maximizers. Cambie, Wagner and
+Wang \cite{CWW} proved $D_n=2\lgx n+O(1)$ and constructed caterpillars
+that beat all double-brooms for large $n$. In Section 5 of \cite{CWW}
+they conjectured that the construction describes the shape of the
+large maximizers. Its interior supports have geometrically spaced odds
+for their relative positions.
+
+We prove the sharp value associated to that construction, determine the
+transition from interior to terminal leaves, and localize all supports
+to bounded precision. A separate public manuscript \cite{CGM} proposes
+a computer-assisted proof of the caterpillar assertion for \emph{all}
+orders. We use no part of that proposed proof. Our structural argument
+is asymptotic and uses two published results from \cite{MO,CWW}.
+Our conclusions about the value and the positions require further
+optimization even if the all-order assertion is assumed.
+
+For $\e=0,1$ put $\Lambda_\e=\Z-\e/2$ and set
+\begin{equation}\label{eq:phi}
+ \phi_\e(x)=\min_{u\in\Lambda_\e}
+ \{x2^{-u}+(1-x)2^u\},\quad 0<x<1,
+ \qquad C_\e=\int_0^1\phi_\e(x)\,dx .
+\end{equation}
+Set the endpoint values to zero. Write $C_L=C_{L\bmod 2}$ for integer
+$L$ and use the same convention for the other parity-dependent functions
+below. These constants are $C_0\approx0.80121355$ and
+$C_1\approx0.80121775$ to the displayed precision. We recover the series
+in \cite[proof of Theorem 18]{CWW} in Lemma~\ref{lem:envelope}.
+
+\begin{theorem}[Sharp oscillation and shape]\label{th:main}
+As $n\to\infty$,
+\begin{equation}\label{eq:main}
+ D_n=\min_{L\in\Z}\left\{\frac L2+C_L n^2 2^{-L/2}\right\}
+          +O\left(\frac{\log n}{n}\right).
+\end{equation}
+Every sufficiently large maximizing tree is a caterpillar with
+$L=4\lgx n+O(1)$ leaves. Number the $s=n-L$ vertices of the remaining
+path from $1$ to $s$. Each end supports
+\begin{equation}\label{eq:ends}
+ \frac32\lgx n+\frac12\lgx\lgx n+O(1)
+\end{equation}
+leaves. Each interior vertex supports at most one. If $p_j$ is the support
+of the $j$th leaf in nondecreasing order, put
+\[
+ \theta_j=2^{2j-1-L},\qquad x_j=\frac{\theta_j}{1+\theta_j},
+ \qquad m=n-L/2.
+\]
+Uniformly for $1<p_j<s$ we have
+\begin{equation}\label{eq:position}
+ p_j= m x_j-\frac j2+O(1).
+\end{equation}
+\end{theorem}
+
+In particular there are $\lgx n-\lgx\lgx n+O(1)$ interior leaves.
+The bounded term in \eqref{eq:main} is an explicit periodic function
+of $t=2\lgx n$, namely
+\[
+ \min_{L\in\Z}\{L/2-t+C_L2^{t-L/2}\}.
+\]
+It has period one by translation of $L$ by two. It is nonconstant since
+only finitely many strictly convex branches can be active on a compact
+interval. Theorem~\ref{th:round} reduces \eqref{eq:position} to two
+possible integers. Theorem~\ref{th:fine} gives the correction through
+order $1/n$.
+
+For a concrete scale, if $L$ is even the two middle ranks $L/2$ and
+$L/2+1$ have limiting support fractions $1/3$ and $2/3$. For odd $L$
+there is a central rank at $1/2$, flanked by ranks at $1/5$ and $4/5$.
+The factor four in the odds comes from balancing the two ways in which
+a subtree can stop at an edge.
+
+\section{Weights and cuts}\label{sec:weights}
+
+We work with $n\ge 4$. Delete all $L$ leaves to form the skeleton $S$.
+Write $k_v$ for the number of leaves attached to $v\in S$, and give $v$
+mass $1+k_v/2$. For $U\subset S$ let $m(U)$ be its total mass, so
+$m(S)=m$. If a subtree meets the skeleton in the nonempty connected
+set $U$, it has $2^{\sum_{v\in U}k_v}$ possible leaf sets. Dividing all
+counts by $2^L$ gives weight
+\[
+ \wt(U)=2^{-\sum_{v\notin U} k_v}.
+\]
+Its conditional mean number of missing vertices is $L/2+m(S\setminus U)$.
+Each singleton leaf has weight $2^{-L}$ and excess loss $m-1$. Thus,
+with $N$ the number of subtrees, define
+\begin{align}
+ Z&=N2^{-L}=\sum_U\wt(U)+L2^{-L},\label{eq:Z}\\
+ E&=D(T)-L/2,\qquad
+ ZE=\sum_U\wt(U)m(S\setminus U)+L2^{-L}(m-1).
+ \label{eq:E}
+\end{align}
+In particular $E\ge0$, and $Z\ge1$ from the full skeleton.
+
+For a caterpillar write $\ell_i=\sum_{v\le i} k_v$ for a cut after $i$
+and use
+\[
+ m_i=i+\ell_i/2,\qquad q_i=2^{-\ell_i},\qquad r_i=2^{\ell_i-L}
+ \qquad(1\le i<s).
+\]
+Here $q_i$ is the weight of the interval missing precisely the prefix
+ending at $i$, and $r_i$ that of the complementary interval. Missing a
+prefix and a suffix gives weight $q_i r_h$ with $i<h$. We will use the
+exact identities
+\begin{align}
+ Z&=1+\sum_i(q_i+r_i)+\sum_{i<h}q_i r_h+L2^{-L},\label{eq:pathZ}\\
+ ZE&=\sum_i\{m_i q_i+(m-m_i)r_i\}
+   +\sum_{i<h}(m_i+m-m_h)q_i r_h+L2^{-L}(m-1).
+ \label{eq:pathE}
+\end{align}
+
+\begin{lemma}[The envelope]\label{lem:envelope}
+The lower envelope in \eqref{eq:phi} has the expansion
+\[
+ C_\e=\sum_{u\in\Lambda_\e}\frac{2^u}{2(1+2^{2u+1})},
+ \qquad \frac{\pi}{4}\le C_\e<0.81.
+\]
+For $s=n-L$ and $L=4\lgx n+O(1)$ there is a reference caterpillar
+$T_L^0$ satisfying
+\[
+ D(T_L^0)=L/2+H_L+O((\log n)/n),\qquad H_L=C_L n^2 2^{-L/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+The lines indexed by $u,u+1$ cross at $b_u=2^{2u+1}/(1+2^{2u+1})$.
+These crossings increase and the slope drops by $d_u=2^{-u-1}+2^u$.
+Hence the integral is $\sum_u d_u b_u(1-b_u)/2$, by integrating the
+piecewise linear tents of unit slope drop at $b_u$ and zero endpoint
+values. Equivalently one can integrate by parts on consecutive pieces,
+since the endpoint terms $x(1-x)\phi_\e'(x)$ tend to zero.
+The lower bound follows by integrating $2\sqrt{x(1-x)}$. For the upper
+bound one can sum $|u|\le 10$ and bound each tail by a geometric series
+using $\min(2^{u-1},2^{-u-2})$.
+
+Put $w=2^{-L/2}$. At cut $i$ choose the largest minimizing integer
+$\ell_i$ for $i q_i+(s-i)r_i$. This means
+$\ell_i=L/2+u(i/s)$ with $u(x)$ the largest minimizing index in
+\eqref{eq:phi}. The indices increase weakly and are strictly between
+$0$ and $L$ for large $n$. Their successive differences, including the
+two ends, define $T_L^0$. Equivalently its supports are
+\begin{equation}\label{eq:ref}
+ p_j^0=\max(1,\lceil s x_j\rceil),\qquad 1\le j\le L.
+\end{equation}
+Indeed, comparing $j$ to $j-1$ gives $i/(s-i)\ge\theta_j$.
+
+The index $u(x)$ is within $1/2$ of $\frac12\lgx(x/(1-x))$.
+Consequently
+\begin{equation}\label{eq:qbound}
+ q_i=O(w\sqrt{n/i}),\qquad r_i=O(w\sqrt{n/(s-i)}),\qquad
+ \sum_i(q_i+r_i)=O(1/n).
+\end{equation}
+In \eqref{eq:pathE} the double sum is $O(1/n)$, and replacing $m_i,m-m_i$
+by $i,s-i$ costs $O(L/n)$. The resulting sum is
+$sw\sum_i\phi_L(i/s)=s^2 w C_L+O(1/n)$ by bounded variation.
+Equation \eqref{eq:pathZ} finishes the proof.
+\end{proof}
+
+
+\section{Forcing almost every subtree to cover the skeleton}
+
+Fix a maximizing tree. By Lemma~\ref{lem:envelope} we have
+$D_n\le 2\lgx n+O(1)$ and $L\le 2D_n$. We use the following inputs.
+By \cite[Theorem 16 and Section 6]{CWW} the diameter is
+$n-O(\sqrt n)$. By \cite[Theorem 3.9]{MO} every leaf has a neighbor
+of degree at least three. In particular every end of $S$ carries at
+least two leaves.
+
+Trim $\lceil n^{2/3}\rceil$ vertices from each end of a diameter path,
+leaving a path $P$ of $d=n-O(n^{2/3})$ vertices in $S$. Let $W$ count
+the subtrees containing $P$, and put $F=W/2^L$ and $f=\ln F\ge0$.
+A connected set missing a vertex of $P$ omits at least
+$\lceil n^{2/3}\rceil$ vertices. Markov's inequality gives
+\begin{equation}\label{eq:cover}
+ W/N=1-O(n^{-2/3}\log n).
+\end{equation}
+Let $E_0$ be the expected missing skeleton mass conditional on covering
+$P$. The number $f$ measures how many extra choices remain after the
+path is fixed, compared with fixing the entire skeleton.
+
+\begin{lemma}\label{lem:branch}
+We have
+\[
+ E_0\ge c f,\qquad c=\frac1{5\ln(5/4)},\qquad
+ E_0\ge 2(1-e^{-f}).
+\]
+\end{lemma}
+\begin{proof}
+Orient $S$ away from $P$. For $v\notin P$ let $R_v$ count subtrees on
+the descendant side containing $v$, allowing all available original
+leaves. Then
+\[
+ R_v=2^{k_v}\prod_{z\text{ child of }v}(1+R_z),\qquad
+ F=\prod_{v\notin P}(1+1/R_v).
+\]
+The product follows by expanding the recursion starting on $P$.
+Each descendant side contains an end of $S$, so $R_v\ge4$. Given
+presence of its parent, $v$ is missing with probability $1/(1+R_v)$.
+If its parent is missing then so is $v$. Now
+$(1+R)\ln(1+1/R)$ decreases for $R>0$, so summing the omission
+probabilities proves the first bound. If any skeleton vertex is
+missing, an entire descendant side, of mass at least two, is missing.
+The full skeleton has conditional probability $1/F$.
+\end{proof}
+
+\begin{lemma}[Two cut bounds]\label{lem:cuts}
+With $y=n^2/\sqrt W$ and $q=\pi/4$ we have
+\[
+ E\ge E_0+q y-o(1),\qquad E\ge E_0+H_L/F-o(1).
+\]
+\end{lemma}
+\begin{proof}
+For cut $i$ of $P$, $1\le i<d$, let $A_i,B_i$ count subtrees in the
+left and right components respectively containing the incident vertex.
+The product $A_i B_i$ counts subtrees crossing the cut, so it is at
+least $W$. Every subtree counted by $B_i$ misses at least $i$ skeleton
+vertices and every one counted by $A_i$ misses at least $d-i$.
+A subtree meeting $P$ has at most two such boundary cuts. If both are
+present they charge disjoint missing segments. Subtrees covering $P$
+incur neither charge. Therefore
+\begin{equation}\label{eq:charge}
+ NE\ge WE_0+\sum_{i=1}^{d-1}\{i B_i+(d-i)A_i\}.
+\end{equation}
+The summand is at least $2\sqrt{i(d-i)W}$. Alternatively, if the left
+component contains $\ell$ original leaves, taking the entire skeleton
+on either side shows $A_i\ge2^\ell$, $B_i\ge2^{L-\ell}$. The summand
+is then at least $2^{L/2}d\phi_L(i/d)$.
+
+After division by $W$, the two lower bounds for the sum are respectively
+$(q+O(1/d))d^2/\sqrt W$ and $(C_L+O(1/d))d^2 2^{L/2}/W$, by bounded
+variation. Both are $O(\log n)$ by \eqref{eq:charge} and
+\eqref{eq:cover}. Thus replacement of $d$ by $n$ and $N/W$ by one
+costs $o(1)$ in the resulting inequalities.
+\end{proof}
+
+\begin{proposition}\label{prop:concentration}
+For maximizing trees,
+\[
+ L=4\lgx n+O(1),\qquad Z=1+o(1),\qquad
+ E=H_L+o(1),\qquad H_L<1.9
+\]
+for all sufficiently large $n$.
+\end{proposition}
+\begin{proof}
+We first bound $f$ on a continuous scale, then compare adjacent leaf
+counts. Put $a=1/\ln 2$ and $b=a(1+\ln(q/a))$, the minimum of
+$-\lgx y+qy$ for $y>0$. Since $L/2=2\lgx n-\lgx y-af/2$,
+Lemma~\ref{lem:cuts} gives
+\begin{equation}\label{eq:budget}
+ D_n-2\lgx n\ge -\lgx y+qy+E_0-af/2-o(1).
+\end{equation}
+For an upper bound take the integer nearest to
+$2\lgx(0.81n^2/a)$ in Lemma~\ref{lem:envelope}. The resulting excess
+over $b$ is at most
+\[
+ a\ln(0.81/q)+a\big(2^{1/4}-1-(\ln2)/4\big)+o(1)<0.068
+\]
+for large $n$. Indeed the logarithmic rounding error has absolute value
+at most $(\ln2)/4$, and $e^z-1-z$ is largest at the positive endpoint
+of this interval.
+
+By Lemma~\ref{lem:branch}, $c-a/2>0.174$, so $f<0.4$ eventually.
+Also $y$ stays in a compact subinterval of $(0,\infty)$ by
+\eqref{eq:budget}, giving the assertion about $L$. For $0\le f\le0.4$
+we have $2(1-e^{-f})\ge1.6 f$. Applying the second branch bound in
+\eqref{eq:budget} now gives $f<0.08$ and $F<1.1$.
+
+Write $H=H_L$. The discrete cut bound gives
+\begin{equation}\label{eq:discrete}
+ E\ge 2(1-1/F)+H/F-o(1).
+\end{equation}
+The competitor with $L+1$ leaves gives
+$E\le 1/2+\rho H+o(1)$ with $\rho=0.81/(q\sqrt2)$.
+For $H\ge1.9$ the lower bound minus this upper bound, ignoring $o(1)$,
+is at least $1.9(1-\rho)-1/2>0.014$. Here the difference is increasing
+in $H$ since $1/F>\rho$, and at $H=1.9$ it is minimized at $F=1$.
+Thus $H<1.9$. The competitor with $L$ leaves gives $E\le H+o(1)$,
+whereas \eqref{eq:discrete} gives
+$E\ge H+0.1(1-1/F)-o(1)$. We obtain $F=1+o(1)$ and then $Z=1+o(1)$
+by \eqref{eq:cover}.
+\end{proof}
+
+\section{Eliminating a third end}\label{sec:flatten}
+
+\begin{proposition}\label{prop:path}
+Every sufficiently large maximizing tree has a path as its skeleton.
+\end{proposition}
+\begin{proof}
+From \eqref{eq:charge} and Proposition~\ref{prop:concentration}, some
+cut in the middle third of $P$ has both $A_i,B_i=O(n^2)$.
+Indeed $NE=O(n^4)$ and there are $\Theta(n)$ cuts there, each with
+both coefficients of order $n$. Each side therefore has at most
+$2\lgx n+O(1)$ leaves. If $S$ is not a path, at least two of its
+ends lie on one side of the cut. Choose one such end $u$ with
+\[
+ 2\le k=k_u\le\lgx n+O(1)
+\]
+and write $v$ for its neighbor in $S$.
+
+Delete $u$ and attach its $k$ leaves directly to $v$, forming $T^-$
+of order $n-1$ with the same $L$. Denote its statistics by $Z^-,E^-$
+and by $V$ the total normalized weight in $T^-$ of sets containing $v$.
+In particular $V\ge1$. With $\eta=2^{-k}$, each such set corresponds,
+after grouping by skeleton, to extensions of equal total weight using
+$u$ and additional weight $\eta$ times as large omitting $u$.
+Omitting $u$ costs an extra $1+k/2$ in missing mass. Sets avoiding
+$v$ on the retained skeleton cost one more in $T$. The deleted
+skeleton singleton $\{u\}$ with its leaf choices has weight
+$B=2^{k-L}$ and cost $m-1-k/2$. Consequently
+\[
+ Z=Z^-+\eta V+B,\qquad
+ ZE\ge Z^-E^-+\eta V(1+k/2)+B(m-1-k/2).
+\]
+The original singleton leaves also cost one more, so the inequality
+includes them. Since $m-1-k/2>E$, rearrangement gives
+\begin{equation}\label{eq:gain}
+ E-E^-\ge\frac{\eta V}{Z^-}(1+k/2-E).
+\end{equation}
+By Proposition~\ref{prop:concentration}, $E<1.95$ eventually and
+$1\le Z^-\le Z=1+o(1)$. The right side is at least a positive
+constant times $k2^{-k}$, hence $\Omega((\log n)/n)$.
+
+Restore the order by subdividing the chosen middle edge with a new
+vertex. Both incident rooted counts in $T^-$ are still $O(n^2)$:
+a set on the changed side containing $v$ can be lifted by adding $u$,
+preserving its leaf choices, and other sets lift unchanged. Each
+subtree crossing the edge now includes the new vertex with unchanged
+missing mass. Retain every other old subtree without the new vertex.
+These gain one unit of cost, but their total normalized weight is
+$O(1/n)$ because they miss a linear number of skeleton vertices and
+$Z^-E^-=O(1)$. The remaining subtrees consist of the new singleton
+or use the new vertex and exactly one incident side. Their total weight
+is $O(n^2 2^{-L})=O(n^{-2})$, and each costs at most $n$. Since the
+denominator can only increase, the new excess is at most $E^-+O(1/n)$.
+This contradicts \eqref{eq:gain}.
+\end{proof}
+
+
+\section{Locating the leaves}\label{sec:leaf}
+
+For the rest of the proof take $T$ to be a maximizing caterpillar.
+At cut $i$ define
+\begin{equation}\label{eq:fields}
+ \alpha_i=1+\sum_{h<i}q_h,\quad \beta_i=1+\sum_{h>i}r_h,\qquad
+ X_i=\frac{\sum_{h<i}m_h q_h}{\alpha_i},\quad
+ Y_i=\frac{\sum_{h>i}(m-m_h)r_h}{\beta_i}.
+\end{equation}
+The intervals ending at $i$ have weight $r_i\alpha_i$ and mean excess
+$m-m_i+X_i$. Those starting at $i+1$ have weight $q_i\beta_i$ and
+mean excess $m_i+Y_i$. From \eqref{eq:pathZ}--\eqref{eq:pathE} and
+Proposition~\ref{prop:concentration}, $\alpha_i,\beta_i=1+o(1)$ and
+$X_i,Y_i=O(1)$ uniformly. Both terminal leaf counts tend to infinity,
+since $q_1,r_{s-1}=o(1)$.
+
+\begin{lemma}[One-step moves]\label{lem:moves}
+If vertex $i$ supports a leaf, then
+\begin{equation}\label{eq:right}
+ m_i-1+Y_i-E\ \ge\
+ \theta_{\ell_i}\frac{\alpha_i}{\beta_i}
+ (m-m_i-\half+X_i-E).
+\end{equation}
+If vertex $i+1$ supports a leaf, then
+\begin{equation}\label{eq:left}
+ m_i-\half+Y_i-E\ \le\
+ \theta_{\ell_i+1}\frac{\alpha_i}{\beta_i}
+ (m-m_i-1+X_i-E).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Move a leaf from $i$ to $i+1$. Only intervals ending at $i$ or starting
+at $i+1$ change. The first class halves its weight and gains $1/2$ in
+loss. The second doubles its weight and saves $1/2$. Subtract $E$
+from every loss before taking weighted sums. The new sum must be
+nonnegative, which gives
+\[
+ q_i\beta_i(m_i+Y_i-E-1)
+ -\half r_i\alpha_i(m-m_i+X_i-E-\half)\ge0 .
+\]
+This is \eqref{eq:right}. Moving in the other direction interchanges
+the roles of the two classes and gives \eqref{eq:left}. Each terminal
+vertex retains a leaf if used as the source.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $t_i=m_i/(m-m_i)$. For any cut $i$, apply \eqref{eq:right} at
+the last support on the left and \eqref{eq:left} just before the first
+support on the right. Since $t_i$ increases and the smallest mass on
+either side tends to infinity, this yields uniformly
+\begin{equation}\label{eq:bracket}
+ \theta_{\ell_i}\le(1+o(1))t_i,\qquad
+ \theta_{\ell_i+1}\ge(1-o(1))t_i .
+\end{equation}
+In particular $q_i=2^{-L/2}/\sqrt{2\theta_{\ell_i}}$ and the analogous
+formula for $r_i$ give \eqref{eq:qbound} also for $T$. Thus
+$\alpha_i,\beta_i=1+O(1/n)$.
+
+Write $a_1=k_1$ and $a_2=k_s$. At the first cut, \eqref{eq:bracket}
+gives $2^{2a_1-L}=\Theta(a_1/n)$.
+Taking logarithms first gives $a_1=(3/2+o(1))\lgx n$, then
+\eqref{eq:ends}. Reflection gives the other end.
+
+Suppose $d'$ leaves occupy one interior vertex $i$. Applying
+\eqref{eq:bracket} at $i-1$ and $i$ gives
+\[
+ 4^{d'-1}\le(1+o(1))\frac{t_i}{t_{i-1}}
+ =(1+o(1))
+ \left(1+\frac{1+d'/2}{m_{i-1}}\right)
+ \left(1+\frac{1+d'/2}{m-m_i}\right).
+\]
+The logarithm of the right side is $o(1)+O((1+d')/\log n)$, which
+excludes every $d'\ge2$ for large $n$.
+
+For an interior rank $j$ and cut $i$ write
+\begin{equation}\label{eq:threshold}
+ B_j(i)=
+ \frac{1-j/2+E-Y_i+
+   \theta_j(\alpha_i/\beta_i)(m-j/2-1/2+X_i-E)}
+      {1+\theta_j(\alpha_i/\beta_i)} .
+\end{equation}
+Put $p=p_j$. Since $\ell_p=j$ and $\ell_{p-1}=j-1$, the two exact
+moves say
+\begin{equation}\label{eq:squeeze}
+ B_j(p)\le p\le 1+B_j(p-1).
+\end{equation}
+The ratio $\alpha_i/\beta_i$ differs from one by $O(1/n)$. Its effect
+on $B_j(i)$ is $O(1)$ uniformly in $\theta_j$, since
+$z/(1+z)^2\le1/4$ for $z>0$. This proves \eqref{eq:position}.
+
+Finally, \eqref{eq:qbound} and \eqref{eq:pathZ}--\eqref{eq:pathE}
+give
+\[
+ E=\sum_i\{i q_i+(s-i)r_i\}+O(L/n)
+ \ge H_L-O(L/n)
+\]
+by the pointwise minimum in Lemma~\ref{lem:envelope}. The minimizer
+of $L/2+H_L$ over integers lies at $4\lgx n+O(1)$, by the linear
+growth in one direction and exponential growth in the other after
+centering at $4\lgx n$. The reference tree for that integer gives
+the matching upper bound.
+\end{proof}
+
+\section{Two integers per interior leaf}\label{sec:two}
+
+Use a superscript $0$ for quantities computed on $T_L^0$ at the same
+$n,L$. In particular $E^0$ is its exact excess. For $s\ge2$ set
+\[
+ i_j=\min(s-1,p_j^0),\qquad z_j=B_j^0(i_j)+1/2 .
+\]
+All data in this definition are known from $n,L$ alone.
+
+\begin{theorem}[Rounding and enumeration]\label{th:round}
+For every sufficiently large maximizer, each interior rank satisfies
+\[
+ |p_j-z_j|\le 1/2+o(1),\qquad
+ p_j\in\{\lfloor z_j\rfloor,\lceil z_j\rceil\}.
+\]
+An explicit list of $O(n/\log n)$ caterpillars contains every maximizer
+up to isomorphism for all sufficiently large $n$.
+\end{theorem}
+
+\begin{proof}
+Uniformly over all ranks, $|p_j-p_j^0|=O(\log n)$. This follows from
+\eqref{eq:position} for interior ranks. For the left terminal ranks,
+$s x_{a_1}=O(\log n)$ by \eqref{eq:bracket} at the first cut, and
+reflection gives the right terminal bound. Thus the two sequences of
+cut counts can differ on at most $O(L^2)$ cuts, the union of the
+intervals between old and new supports. By \eqref{eq:qbound} each
+$q_i,r_i,q_i^0,r_i^0$ is $O(n^{-3/2})$. It follows that
+\begin{equation}\label{eq:diff}
+ \sum_i(|q_i-q_i^0|+|r_i-r_i^0|)=O(L^2 n^{-3/2})=o(1/n).
+\end{equation}
+For $i=p_j,p_j-1$ the evaluation cut differs from $i_j$ by $O(L)$.
+Consequently $\alpha_i-\alpha_{i_j}^0,\beta_i-\beta_{i_j}^0=o(1/n)$.
+For the mass sums in \eqref{eq:fields} the same changes cost at most
+$O(n)$ times the above bound, giving
+$X_i-X^0_{i_j},Y_i-Y^0_{i_j}=o(1)$. Also $E-E^0=o(1)$ by
+Proposition~\ref{prop:concentration} and Lemma~\ref{lem:envelope}.
+It follows that $B_j(i)-B_j^0(i_j)=o(1)$ uniformly, so
+\eqref{eq:squeeze} gives the claimed rounding rule.
+
+For specificity enumerate integers $L$ within $10$ of $4\lgx n$ and
+integers $a_1,a_2$ within $10$ of
+$\frac32\lgx n+\frac12\lgx\lgx n$. These fixed widths suffice.
+Indeed \eqref{eq:budget} gives $1/4<y<8$ eventually by evaluating
+$-\lgx y+qy$ at the endpoints, and $F\to1$ gives
+$|L-4\lgx n|<7$. For $a=a_1$ or $a_2$, \eqref{eq:bracket} yields
+$a/(8n)<2^{2a-L}<4a/n$ eventually, which gives the asserted window
+using $a/\lgx n\to3/2$.
+Fix the terminal ranks and take the two choices for every remaining
+rank, retaining increasing interior positions. There are only a
+bounded number of triples, each producing at most
+\[
+ 2^{L-a_1-a_2}=O(n/\log n)
+\]
+lists. Evaluating \eqref{eq:pathZ}--\eqref{eq:pathE} and keeping all
+ties gives the exact answer for sufficiently large $n$.
+\end{proof}
+
+The size bound counts candidates. It does not specify the first order
+at which the list is exhaustive. For each candidate the sums can be
+evaluated in $O(L)$ arithmetic operations by grouping consecutive
+cuts with constant $\ell_i$. Within each group $q_i,r_i$ are constant
+and $m_i$ is affine in $i$. The terms with both indices in the group
+are sums of polynomials of degree at most two after one summation.
+For earlier groups only $\sum q_i$ and $\sum m_i q_i$ are needed.
+
+
+\section{The correction through order \texorpdfstring{$1/n$}{1/n}}
+
+The reference tree gives a sharper value than its uniform position
+error might suggest. Moving a leaf near the crossing of two lines
+changes their contribution by very little. We quantify this before
+integrating the remaining terms.
+
+Use the minimizing index $u=u(x)$ in \eqref{eq:phi} for the parity of
+$L$, and put $A(x)=2^{-u(x)}$, $B(x)=2^{u(x)}$. Define
+\begin{align*}
+ J_L&=\frac12\int_0^1 u(x)(A(x)-B(x))\,dx,\\
+ K_L&=\int_{0<y<x<1}(x+1-y)A(x)B(y)\,dy\,dx .
+\end{align*}
+Both constants depend only on parity. Write $h=s^2 2^{-L/2}$ and
+$\err=(\log n)^3 n^{-3/2}$.
+
+\begin{theorem}\label{th:fine}
+Uniformly as $n\to\infty$,
+\begin{equation}\label{eq:fine}
+ D_n=\min_{\substack{L\in\Z\\ |L-4\lgx n|\le10}}
+ \left\{\frac L2+h C_L+
+ \frac{h(LC_L+J_L)-h^2(K_L+2C_L^2)}{s}\right\}+O(\err).
+\end{equation}
+In particular the error in using the best reference tree in this
+window is $O(\err)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Comparison to the reference tree.}
+First take $L$ from a maximizer. In the first sum of \eqref{eq:pathE},
+consider the part $i q_i+(s-i)r_i$. Changing the count at a cut
+from $j-1$ to $j$ changes this expression in absolute value by
+\[
+ (2^{-j}+2^{j-1-L})\,|i-sx_j|.
+\]
+For a rank moved between $p_j^0$ and $p_j$, the affected cuts satisfy
+$|i-sx_j|=O(L)$. Both powers in parentheses are $O(n^{-3/2})$:
+at any affected cut the intermediate counts are between the actual
+and reference counts, so \eqref{eq:qbound} applies by monotonicity.
+There are $O(L^2)$ rank-cut incidences. Telescoping therefore costs
+$O(\err)$. The rest of the single sum is bounded on changed cuts
+by $O(L n^{-3/2})$ per cut, with zero difference elsewhere.
+
+For the double sum, \eqref{eq:diff} and $\sum(q_i+r_i)=O(1/n)$ give
+a change $O(L^2 n^{-3/2})$ from the weights after multiplication by
+the $O(n)$ mass bound. Changing the masses costs $O(L/n^2)$.
+The denominator changes by $O(L^2 n^{-3/2})$, and $E^0=O(1)$.
+Thus $E=E^0+O(\err)$.
+
+\emph{Integration on the reference tree.}
+We now use any $L$ in the stated window. Set $I=\int_0^1(A+B)$.
+Since $\phi_L'=A-B$ almost everywhere and
+$\phi_L=(A+B)/2+(x-1/2)\phi_L'$, integration by parts gives
+$I=4C_L$. Also
+\begin{equation}\label{eq:allpairs}
+ \int_{(0,1)^2} (x+1-y)A(x)B(y)\,dx\,dy=\frac{C_L I}{2}.
+\end{equation}
+Indeed reflection interchanges $A,B$ almost everywhere, so each
+has integral $I/2$ and $\int xA=\int(1-x)B=C_L/2$. Each of the
+two summands of the double integral therefore contributes $C_L I/4$.
+
+Here are the discretization estimates. We have
+$A(x)=O(x^{-1/2})$, $B(x)=O((1-x)^{-1/2})$, and
+$|u(x)|=O(1+|\ln(x(1-x))|)$. For the average of $\phi_L(i/s)$
+over interior grid points, using denominator $s$, the error is
+$O(s^{-3/2})$. Indeed the first and last cells cost $O(s^{-3/2})$
+in the trapezoidal rule. On the remaining cells the error is at
+most $s^{-2}$ times the total variation of the slopes there,
+which is $O(\sqrt s)$ by concavity. For $A,B$, monotonicity and the
+two end integrals give $O(s^{-1/2})$ error. For $u(A-B)$ the bound
+is $O(s^{-1/2}\log s)$, since it is monotone on each half up to
+the choice at a tie, with that order of integrated endpoint loss.
+For the double integral over $x<y$ the grid error is $O(s^{-1/2})$.
+To see this, replace $A,B$ on cells $((i-1)/s,i/s]$ by right-end
+samples, setting the last samples to zero. The $L^1$ errors are
+$O(s^{-1/2})$ by the same monotonicity estimate, and the product
+error on the square has that order as well. The linear factor changes
+by at most $2/s$ on each rectangle. The sampled diagonal cells cost
+$O(1/s)$ since $A(i/s)B(i/s)=1$ on the interior grid.
+
+Using $q_i=w A(i/s)$, $r_i=w B(i/s)$, $w=2^{-L/2}$, gives
+\[
+ Z^0=1+\frac{h I}{s}+O(s^{-3/2}).
+\]
+In the first sum of \eqref{eq:pathE}, the $i,s-i$ terms give
+$h C_L+O(s^{-3/2})$. The leaf terms give
+$h(LI/4+J_L)/s+O(\err)$, because $\ell_i=L/2+u(i/s)$.
+The double sum contributes $h^2(C_L I/2-K_L)/s+O(\err)$ by
+\eqref{eq:allpairs}, with leaf masses contributing only $O(L/s^2)$.
+Singleton leaves cost $O(Ln2^{-L})$. Dividing by $Z^0$ subtracts
+$h^2 C_L I/s$ to this precision. Combining this with the double sum
+leaves $-h^2(K_L+2C_L^2)/s$, as in \eqref{eq:fine}.
+Every reference tree in the window is admissible and the window
+contains the maximizing leaf count. The comparison at that count
+proves the theorem.
+\end{proof}
+
+\section{A numerical example and scope}
+
+Take $n=2^{20}$ and $L=78$. The reference tree in \eqref{eq:ref}
+has $s=1\,048\,498$ spine vertices. Equations
+\eqref{eq:pathZ}--\eqref{eq:pathE} give its excess as
+\[
+ E^0=\frac{484267569338342648437319}{302233300009155438125341}
+       \approx 1.60229720 .
+\]
+The table gives the two choices in Theorem~\ref{th:round} for some
+ranks, if treated as interior leaves. The displacement is already
+visible near the middle of the spine.
+\begin{center}
+\small
+\begin{tabular}{r r r l}
+\hline
+Rank $j$ & Reference $p_j^0$ & Center $z_j$ & Candidate supports\\
+\hline
+32 & 32 & 18.299 & 18, 19\\
+34 & 512 & 497.029 & 497, 498\\
+36 & 8\,128 & 8\,112.444 & 8\,112, 8\,113\\
+38 & 116\,500 & 116\,486.848 & 116\,486, 116\,487\\
+39 & 349\,500 & 349\,493.913 & 349\,493, 349\,494\\
+40 & 698\,999 & 699\,005.087 & 699\,005, 699\,006\\
+\hline
+\end{tabular}
+\end{center}
+These are evaluations of the formulas. Global optimality at this
+particular order has not been determined here.
+
+The argument establishes the large-order structure without a finite
+search. Its losses in passing to a trimmed diameter and in the
+subdivision comparison leave the starting order unspecified.
+The original question for every $n$ would require an additional
+argument to cover that range. At large orders the two meaningful
+rounding decisions are the choice of $L$ near a crossing of consecutive
+value functions and the choice of an integer support when $z_j$ is
+near a half-integer. Formula \eqref{eq:fine} controls the first away
+from small gaps. The list in Theorem~\ref{th:round} retains both
+choices in ties.
+
+\medskip
+\noindent\textbf{Provenance.} This manuscript and its internal review
+were generated by an AI assistant. The arguments have not received
+independent peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{CWW}
+S. Cambie, S. Wagner and H. Wang,
+\href{https://arxiv.org/abs/2010.15522}{On the maximum mean subtree
+order of trees}, \emph{European J. Combin.} \textbf{97} (2021), 103388.
+References to sections and theorems use the arXiv text.
+
+\bibitem{CGM}
+Continual Graph Memory project,
+\href{https://github.com/uclanlp/continual-graph-memory/blob/main/results/jamison.pdf}{Mean subtree order and caterpillar maximizers: an all-order proof candidate},
+working manuscript dated 20 September 2026,
+\href{https://github.com/uclanlp/continual-graph-memory}{UCLA NLP
+public repository}, accessed 27 December 2026.
+
+\bibitem{Jamison}
+R. E. Jamison, On the average number of nodes in a subtree of a tree,
+\emph{J. Combin. Theory Ser. B} \textbf{35} (1983), 207--223.
+
+\bibitem{REGS}
+R. E. Jamison, \href{https://dwest.web.illinois.edu/regs/meantree.html}{Mean size of subtrees of a tree}, REGS 2011 open problems,
+University of Illinois, Conjecture 1.
+
+\bibitem{MO}
+L. Mol and O. R. Oellermann,
+\href{https://arxiv.org/abs/1707.01874}{Maximizing the mean subtree order},
+\emph{J. Graph Theory} \textbf{91} (2019), 326--352.
+\end{thebibliography}
+\end{document}

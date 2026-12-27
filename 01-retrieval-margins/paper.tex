@@ -1,0 +1,715 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.13in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdftitle={Packing exposed simplices and the margins of top-k retrieval}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Packing exposed simplices}
+\fancyhead[R]{\small\color{ink}Margins of top-$k$ retrieval}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\B}{\mathbb B}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Gap}{G}
+\newcommand{\Mar}{M}
+\newcommand{\loc}{H}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\spanop}{span}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Packing exposed simplices and the\\[4pt] margins of top-$k$ retrieval\par}
+\vspace{9pt}
+{\small Research manuscript \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+\begin{abstract}
+How far apart can the last selected and the first rejected scores be if every
+$k$-subset of $n$ objects must be attainable? For the largest uniform gap in
+dimension $D\ge 2k$, we prove
+\[
+ c_k n^{-2k/\lfloor D/(2k)\rfloor}
+ \ \le\ \Gap_D(n,k)\ \le\ C_k n^{-2k/(D-k)}.
+\]
+Both bounds hold, up to constants, for the zero-threshold signed margin
+in dimension $D+1$. Thus for fixed $k$ and $2k\le D=o(\log n)$, the
+logarithm of the reciprocal margin has order $(\log n)/D$. The upper
+bound packs portions of exposed simplices on the boundary of a parallel
+body. A density argument and an affine change of coordinates control
+degenerate simplices. The construction combines trigonometric moment curves
+with a product-distance bound from totally real number fields. Its power of
+$n$ is sharp for fixed products of these curves when queries support the
+whole product. The optimal power for unrestricted embeddings remains open
+for $k\ge2$.
+\end{abstract}
+
+\section{The question}
+
+Fix integers $1\le k<n$ and put $[n]=\{1,\ldots,n\}$. An object is a unit
+vector $v_i$, and its score for a unit query $u$ is $\ip u{v_i}$. We study
+two extremal quantities. For an unordered set of winners the largest
+uniform ranking gap is
+\begin{equation}\label{eq:gap}
+ \Gap_D(n,k)=\max_{v_i\in\mathbb S^{D-1}}
+ \min_{S\in\binom{[n]}k}\ \max_{u\in\mathbb S^{D-1}}
+ \left(\min_{i\in S}\ip u{v_i}-\max_{j\notin S}\ip u{v_j}\right).
+\end{equation}
+With zero as a common decision threshold, the largest signed margin is
+\begin{equation}\label{eq:margin}
+ \Mar_d(n,k)=\max_{v_i\in\mathbb S^{d-1}}
+ \min_{S\in\binom{[n]}k}\ \max_{u\in\mathbb S^{d-1}}
+ \min\left\{\min_{i\in S}\ip u{v_i},\ \min_{j\notin S}(-\ip u{v_j})\right\}.
+\end{equation}
+In both definitions the objects are shared by all queries. A gap $g$
+preserves the winning set under arbitrary score errors of magnitude
+strictly below $g/2$. This gives a geometric question independent of how
+a model learns its vectors.
+
+\begin{theorem}\label{th:main}
+For every $k\ge1$ there are positive constants $c_k,C_k$ depending
+only on $k$ such that, for $D\ge2k$ and $n>k$, each of
+$F=\Gap_D(n,k)$ and $F=\Mar_{D+1}(n,k)$ satisfies
+\begin{equation}\label{eq:main}
+ c_k n^{-2k/\lfloor D/(2k)\rfloor}\le F\le C_k n^{-2k/(D-k)}.
+\end{equation}
+For $k=1$ the lower bound can be replaced by $c\, n^{-2/(D-1)}$.
+\end{theorem}
+
+For example, one can place $n$ objects in $\R^4$ so that every pair
+can be selected with gap at least $c n^{-4}$. In every placement some
+pair has gap at most $C n^{-2}$. The same powers apply to the signed
+margin in $\R^5$.
+
+\begin{corollary}\label{cor:log}
+Fix $k$. Along every sequence $2k\le D=o(\log n)$, both quantities in
+Theorem~\ref{th:main} satisfy
+\[
+ \log(1/F)=\Theta_k\big((\log n)/D\big).
+\]
+\end{corollary}
+\begin{proof}
+The exponent on the right of \eqref{eq:main} is at least $2k/D$.
+Since $\lfloor x\rfloor\ge x/2$ for $x\ge1$, the exponent on the left is
+at most $8k^2/D$. The additive constants after taking logarithms are
+absorbed because $(\log n)/D\to\infty$.
+\end{proof}
+
+\begin{corollary}[Dimension at a prescribed gap]\label{cor:dimension}
+Fix $k$ and let $d_*(n,\varepsilon)$ denote the least dimension
+attaining gap $\varepsilon$ or greater in \eqref{eq:gap}.
+The following estimate also holds if the least dimension is defined
+using \eqref{eq:margin} instead. For some $\varepsilon_k\in(0,1)$
+and all $0<\varepsilon\le\varepsilon_k$,
+\[
+ d_*(n,\varepsilon)
+ =\Theta_k\left(1+\frac{\log n}{\log(1/\varepsilon)}\right).
+\]
+In particular, gap $1/\log n$ costs $\Theta_k(\log n/\log\log n)$
+dimensions as $n\to\infty$.
+\end{corollary}
+\begin{proof}
+Take $c_k\le1\le C_k$ in \eqref{eq:main}. Choose $\varepsilon_k$
+so that $\log(c_k/\varepsilon)$ and $\log(C_k/\varepsilon)$ are both
+between $\tfrac12\log(1/\varepsilon)$ and $2\log(1/\varepsilon)$.
+For sufficiency take $D=2kt$ with
+$t=\lceil 2k\log n/\log(c_k/\varepsilon)\rceil$ and use the lower
+bound, adding one dimension for signed queries. Conversely, pad an
+optimal placement by zeros to dimension $D=\max(2k,d_*)$ for the
+gap, or to $D+1$ for the signed margin. The upper bound gives
+$D-k\ge 2k\log n/\log(C_k/\varepsilon)$. Use $D\le 2k\,d_*$.
+\end{proof}
+
+\paragraph{Relation to previous work.}
+Weller et al.~\cite{weller} study the capacity of a single vector to
+represent retrieval patterns. Wang et al.~\cite{wang} give a
+$2k$-dimensional construction for exact inner-product retrieval and
+study a positive score gap. For signed retrieval, \eqref{eq:margin} is the
+restricted-dimension margin of the complete membership matrix $S_{n,k}$
+in Bangachev et al.~\cite{bbkp}. They identify the dimension scale
+$k\log(n/k)$ for a margin of order $1/\sqrt{k}$ in the sparse regime
+and point out a gap below that scale in their Section~5.
+
+For fixed $k\ge2$ let $d\to\infty$ with $d=o(\log n)$.
+Their Theorem~1.5 bounds the signed margin from above by
+$\exp(-\Omega_k((\log n)/d))$. The guarantee in their Theorem~1.6
+has scale $\exp(-\Theta_k((\log n)/\sqrt d))$ because the dimension
+before the quadratic lift is of order $\sqrt d$.
+Our construction replaces $\sqrt d$ by $d$ in this exponent,
+matching the order of the logarithm in this regime.
+The exponents in \eqref{eq:main} still differ for $k\ge2$, and the
+constants are not uniform in $k$.
+
+\paragraph{Geometry of the proof.}
+A query for $S$ already exposes the centroid of $S$ among all
+$k$-set centroids. Counting those points would leave a boundary of
+dimension $D-1$ to pack. We instead expose the whole $(k-1)$-simplex
+with a gap, then use its interior to account for $k-1$ of the boundary
+dimensions. The resulting exponent has denominator $D-k$.
+Sections~\ref{sec:expose}--\ref{sec:upper} prove this estimate.
+Sections~\ref{sec:lower} and~\ref{sec:sharp} give the construction and
+its sharpness under an additional support condition.
+
+\newpage
+\section{From ranking to exposed faces}\label{sec:expose}
+
+Write $\B^D$ for the closed Euclidean unit ball. The upper bound
+will hold for objects in $\B^D$, even when their norms differ.
+A set of indices $S$ is \emph{exposed with gap $g$} if some unit
+vector $u$ and number $b$ satisfy
+\begin{equation}\label{eq:face}
+  \ip u{x_i}=b\quad(i\in S),\qquad \ip u{x_j}\le b-g\quad(j\notin S).
+\end{equation}
+The equality on the left is essential for packing entire faces.
+This same condition occurs in the study of uniform distributions on
+sparse supports. In the terminology of Zucchet et al.~\cite{zucchet},
+the on-support variation is zero and the geometric margin is at least
+$g$. The following lemma obtains that equality from ordinary ranking
+under a size assumption.
+
+\begin{lemma}\label{lem:face}
+Let $x_1,\ldots,x_n\in\R^D$ and $n\ge D+2k+1$. Suppose that every
+$k$-set has a unit query with ranking gap at least $g>0$.
+Then every $k$-set is exposed with gap $g$. For $k\ge2$ every vertex
+of each such simplex has distance at least $g$ from the affine hull
+of the other vertices of that simplex.
+\end{lemma}
+\begin{proof}
+Fix $S$. Write $z=\sum_{i\in S}a_i x_i$ with $\sum a_i=1$ and let
+$y$ be any convex combination of the points outside $S$.
+By Carath\'eodory's theorem we may represent $y$ on a set $J$
+of at most $D+1$ outside indices. Choose a $k$-set containing
+$I=\{i\in S:a_i>0\}$, avoiding $(S\setminus I)\cup J$.
+There are enough unused indices outside $S\cup J$ to complete this choice.
+For its query $u$, let $b$ be the largest rejected score. Then
+\[
+ \ip u z\ge b+g\sum_{i\in I}a_i\ge b+g,\qquad \ip u y\le b .
+\]
+Thus $\dist(\aff\{x_i:i\in S\},\conv\{x_j:j\notin S\})\ge g$.
+Choose a closest pair $z_*,y_*$ on the two sets, which exists by
+compactness of the convex hull and closedness of the affine hull.
+Then $u_*=(z_*-y_*)/\norm{z_*-y_*}$ is orthogonal to the direction
+space of the affine hull and satisfies $\ip{u_*}{y-y_*}\le0$ on
+the convex hull. This proves \eqref{eq:face}.
+
+For the last assertion, take $z$ in the affine hull of $S\setminus\{i\}$
+and $y=x_i$. Use the positive coefficients of $z$ as the required
+indices and complete the query outside $S$. The same inequality gives
+$\norm{z-x_i}\ge g$.
+\end{proof}
+
+\section{Packing and normalization}\label{sec:pack}
+
+For a $k$-set $S$ let $F_S=\conv\{x_i:i\in S\}$ and put $p=k-1$.
+Volume on an affine $p$-plane is its induced Euclidean measure, with
+$\vol_0$ of a point equal to one. The next estimate allows the family
+of faces to be incomplete.
+
+\begin{lemma}[Packing exposed simplices]\label{lem:pack}
+Suppose $x_i\in\B^D$, $D\ge2k$, and every $S$ in a nonempty family
+$\mathcal F$ of $k$-sets satisfies \eqref{eq:face} for the same
+$0<g\le2$. Assume the $F_S$ are $p$-simplices. Then
+\begin{equation}\label{eq:pack}
+ \sum_{S\in\mathcal F}\vol_p(F_S)
+ \le A_k^D\, g^{-(D-k)/2}
+\end{equation}
+for a constant $A_k$ independent of $D$ and the family.
+\end{lemma}
+\begin{proof}
+Let $u_S$ be the normal in \eqref{eq:face} and let $E_S$ be the
+half-sized copy of $F_S$ about its centroid. Every barycentric
+coordinate in $E_S$ is at least $1/(2k)$. For different $S,T$ and
+$x\in E_S$, $y\in E_T$, the presence of a vertex in $T\setminus S$
+gives $\ip{u_S}{x-y}\ge g/(2k)$. Interchanging $S,T$ gives
+\[
+ \norm{(x+u_S)-(y+u_T)}^2
+ =\norm{x-y}^2+\norm{u_S-u_T}^2+2\ip{u_S-u_T}{x-y}
+ \ge 2g/k.
+\]
+Thus the open $r$-neighborhoods of $E_S+u_S$ are disjoint for
+$r=\sqrt{g/(8k)}\le1/2$. All these translated simplices lie on
+the boundary of $K=\conv\{x_i\}+\B^D$, by their support equations.
+
+Translate $K$ so that $\B^D\subset K\subset3\B^D$. The open
+$r$-neighborhood of its boundary lies in
+$(1+r)K\setminus(1-r)K$ because each point of $(1-r)K$ carries a closed
+$r$-ball inside $K$, and $K+r\B^D\subset(1+r)K$.
+Writing $\kappa_j=\vol_j(\B^j)$, this shell has volume at most
+\[
+ ((1+r)^D-(1-r)^D)3^D\kappa_D\le C^D r\kappa_D .
+\]
+Each neighborhood contains the product of the translated simplex
+and an open normal ball of dimension $D-p$. Its volume is therefore
+at least $2^{-p}\vol_p(F_S)\kappa_{D-p} r^{D-p}$.
+Sum these inequalities, use $\kappa_D\le 2^p\kappa_{D-p}$ by slicing,
+and note that $D-p-1=D-k$.
+\end{proof}
+
+The weights in \eqref{eq:pack} can be small when the points are
+almost flat in several independent directions. We find a subset
+with many simplices of comparable volume, and rescale it so that their
+volumes are bounded below. For those same simplices the rescaling also
+enlarges the gap.
+
+For a finite set $B$ of at least $k$ points put
+\[
+ W(B)=\max_{\substack{S\subset B\\ |S|=k}} p!\,\vol_p(\conv S).
+\]
+Here and below we freely identify points with their indices. Constants
+in $\lesssim_k$ and $\gtrsim_k$ depend only on $k$.
+
+\begin{lemma}[Selecting and rescaling simplices]\label{lem:normalize}
+Let $k\ge2$ and let $X\subset\B^D$ consist of $n$ points. Assume each
+$k$-set is a simplex of minimum altitude at least $g>0$ and is exposed
+with gap $g$. Put $\alpha=(D-k)/(2k)$, with $D\ge2k$.
+There are a subset $A$ of size $m\ge k$ and a scale
+$\rho=W(A)^{1/p}$ such that
+\begin{equation}\label{eq:density}
+ g\le\rho\le2,\qquad m\ge n(\rho/2)^\alpha .
+\end{equation}
+If $m\ge2k$, there is an invertible affine map taking $A$ into $\B^D$
+such that at least $c_k m^k$ of its $k$-sets have both $p$-volume
+at least $c_k$ and exposure gap at least $c_k g/\rho$ relative to
+the image of $A$.
+\end{lemma}
+
+\begin{proof}
+Choose $A\subset X$, $|A|\ge k$, maximizing
+$|A|/W(A)^{\alpha/p}$. The edge parallelepiped of any $k$-set has
+volume at least $g^p$ by successive orthogonalization, since each
+height above a preceding affine span is at least the altitude above the
+opposite face. It has volume at most $2^p$ by Hadamard's inequality.
+Comparison with $X$ gives \eqref{eq:density}. Assume henceforth that
+$m\ge2k$. For every $B\subset A$ with $|B|\ge m/2$ we have
+\begin{equation}\label{eq:half}
+ W(B)\ge 2^{-p/\alpha}W(A)\ge 2^{-2p}W(A)
+\end{equation}
+because $\alpha\ge1/2$.
+
+\smallskip\noindent\textit{Step 1. Many simplices have large volume.}
+Start with any $a_0\in A$. For $1\le j\le p$ choose $a_j\in A$
+maximizing the distance $h_j$ to $\aff\{a_0,\ldots,a_{j-1}\}$.
+Write $e_j$ for the unit direction of the orthogonal residual.
+Then $h_1\ge\cdots\ge h_p>0$, and
+\begin{equation}\label{eq:greedy}
+ \prod_{j=1}^p h_j \le W(A)\le (2\sqrt p)^p\prod_{j=1}^p h_j .
+\end{equation}
+Indeed, for any $k$-tuple the $D\times p$ matrix of its edges
+based at the first point has $j$th largest singular value at most
+$2\sqrt p\,h_j$. Project its columns onto
+$\spanop(e_1,\ldots,e_{j-1})$. The resulting matrix has rank at most
+$j-1$, and the error has Frobenius norm at most $2\sqrt p\,h_j$.
+Multiplication of the singular values proves the upper estimate.
+The greedy tuple proves the lower estimate.
+
+If $B\subset A$ lies within distance $\delta h_j$ of \emph{any}
+affine $(j-1)$-plane, the same argument gives the additional factor
+$\delta$ for the $j$th singular value of every tuple from $B$.
+Consequently $W(B)\le(2\sqrt p)^p\delta W(A)$ when $|B|\ge k$.
+Fix $\delta>0$ so small that $(2\sqrt p)^p\delta<2^{-2p}$.
+By \eqref{eq:half}, every such tube contains fewer than $m/2$ points.
+Choose a new tuple successively, starting anywhere and always staying
+outside the tube about the preceding affine span. At least
+$m(m/2)^p$ ordered tuples result, each of edge volume at least
+$\delta^p\prod h_j\gtrsim_k W(A)$. Call the underlying sets good.
+
+\smallskip\noindent\textit{Step 2. Rescale the coordinates.}
+Let $L$ be the positive symmetric map with eigenvalues $h_j$ on $e_j$
+and $h_p$ on the orthogonal complement. Put $b_0=\sqrt{p+1}$ and set
+\[
+ z(x)= b_0^{-1} L^{-1}(x-a_0).
+\]
+For $x\in A$, $|\ip{x-a_0}{e_j}|\le h_j$, and the residual after
+projection onto the first $p$ directions has norm at most $h_p$.
+Thus $z(A)\subset\B^D$. The largest factor by which $b_0 L$ expands
+$p$-volume is $b_0^p\prod h_j$, the product of its $p$ largest
+singular values. Every good simplex therefore has image volume
+bounded below by a positive constant depending only on $k$.
+
+\smallskip\noindent\textit{Step 3. Control the transformed normals.}
+Fix a good $S$ and its original unit normal $u$. If $x\in A$, append
+$x$ to $S$. The edge volume in dimension $p+1$ is at most
+\[
+ (2\sqrt{p+1})^{p+1}\left(\prod_{j=1}^p h_j\right) h_p .
+\]
+This follows from the singular-value argument in Step~1, now using
+$h_p$ also for the last singular value by monotonicity.
+Dividing by the edge volume of $S$ gives
+$\dist(x,\aff S)\lesssim_k h_p$. Since $u$ is constant in score
+on $\aff S$, it follows that
+$|\ip u{x-a_0}|\lesssim_k h_p$ for all $x\in A$.
+
+The matrix with columns $L^{-1}(a_j-a_0)$, $1\le j\le p$, in the
+$e_i$ basis is upper triangular with diagonal one and all entries
+of modulus at most one. Its inverse has norm bounded in terms of $p$
+alone, by the finite geometric series for its strictly triangular part.
+Taking inner products with $Lu$ shows that the projection of $Lu$
+onto $\spanop(e_1,\ldots,e_p)$ has norm $O_k(h_p)$. The orthogonal
+component has norm at most $h_p$. Thus $\norm{Lu}\lesssim_k h_p
+\le\rho$, where the last inequality follows from \eqref{eq:greedy}.
+The vector $Lu/\norm{Lu}$ exposes the image of $S$ with gap at least
+$g/(b_0\norm{Lu})\gtrsim_k g/\rho$, as required.
+\end{proof}
+
+\section{The upper bounds}\label{sec:upper}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, upper bounds]
+We first bound the gap for objects in $\B^D$. We can assume
+$n\ge D+2k+1$, since the gap is at most two and
+$(D+2k)^{2k/(D-k)}$ is bounded in terms of $k$ for $D\ge2k$.
+Suppose all $k$-sets have ranking gap at least $g>0$.
+Lemma~\ref{lem:face} converts these gaps to exposure gaps.
+For $k=1$, Lemma~\ref{lem:pack} applied to all vertices gives
+$n\le A_1^D g^{-(D-1)/2}$, as needed.
+
+For $k\ge2$ apply Lemma~\ref{lem:normalize}. If $m\ge2k$,
+Lemma~\ref{lem:pack} on the good simplices in the rescaled set gives
+\[
+ m^k\le B_k^D (\rho/g)^{(D-k)/2}
+\]
+for a constant $B_k\ge1$. This inequality also holds for $m<2k$
+after enlarging $B_k$, since $\rho\ge g$.
+With the density exponent chosen in \eqref{eq:density} we obtain
+\[
+ n^k(\rho/2)^{(D-k)/2}\le m^k\le B_k^D(\rho/g)^{(D-k)/2}.
+\]
+It follows that $g\le 2 B_k^{2D/(D-k)}n^{-2k/(D-k)}$.
+Here $D/(D-k)\le2$, so the constant is uniform in $D$.
+
+Now suppose the signed margin in dimension $D+1$ is at least $s>0$.
+Cover $\mathbb S^D$ by at most $3^{D+1}$ Euclidean balls of radius
+one with centers on the sphere. Indeed, the half-radius balls about a
+maximal one-separated set have disjoint interiors inside a ball of
+radius $3/2$. Some center $e$ has $\ip e{v_i}\ge 1/2$ for at least
+$N\ge n/3^{D+1}$ objects. For these objects put
+\[
+  x_i=\tfrac12\left(\frac{v_i}{\ip e{v_i}}-e\right)\in e^\perp .
+\]
+They have norm at most $\sqrt{3}/2$. If $N>k$, for each $k$-set
+among them its signed query $u$ gives gap at least $s$ on the $x_i$.
+Indeed, dividing by numbers in $[1/2,1]$ preserves separation at
+$\pm s$ before the common translation and scaling by $1/2$.
+Projecting $u$ onto $e^\perp$ preserves the new scores, and normalizing
+that nonzero projection only increases the gap. The ball estimate gives
+\[
+ s\le C_k N^{-2k/(D-k)}
+ \le C_k\,3^{2k(D+1)/(D-k)} n^{-2k/(D-k)}.
+\]
+The extra factor is bounded in terms of $k$. When $N\le k$, the same
+conclusion follows from $s\le1$ and $n\le k\,3^{D+1}$.
+\end{proof}
+
+\section{Constructing a uniform gap}\label{sec:lower}
+
+The parameter $t=\lfloor D/(2k)\rfloor$ counts the number of blocks
+available for a degree-$k$ trigonometric curve. We need points whose
+\emph{product} of coordinate differences stays large. Ordinary Euclidean
+separation would allow a different target to agree with the rejected
+point in each block.
+
+\begin{lemma}[Product separation]\label{lem:product}
+There is an absolute $a\in(0,1)$ such that for every $n\ge2$ and
+$t\ge1$ there are $x_1,\ldots,x_n\in[0,1]^t$ satisfying
+\begin{equation}\label{eq:product}
+ \prod_{\ell=1}^t |x_{i\ell}-x_{j\ell}|\ge a^t/n
+ \qquad(i\ne j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use Martinet's tower \cite{martinet} as stated by
+Wengiel \cite[Lemma~8.6(a)]{wengiel}. Every sufficiently large power
+of two $r$ occurs as the degree of a totally real field $K$ with
+root discriminant $|\Delta_K|^{1/r}$ bounded by an absolute $R>1$.
+In particular we may take $t\le r\le C t$, increasing the absolute
+constant $C$ to cover small $t$.
+
+Under the $r$ real embeddings, the ring of integers gives a lattice
+$\Lambda\subset\R^r$ of covolume $V=\sqrt{|\Delta_K|}\le R^{r/2}$.
+Indeed the trace matrix of an integral basis is the Gram matrix of
+its embedding vectors. For every $0\ne w\in\Lambda$,
+$\prod_{\ell=1}^r |w_\ell|\ge1$, since the product before absolute
+values is a nonzero integer norm. This is the admissible-lattice
+principle familiar from Frolov cubature \cite{frolov}.
+
+Set $L=(nV)^{1/r}$. The number of lattice points in a translate of
+$[0,L)^r$ averages to $L^r/V=n$ over a fundamental cell. Choose a
+translate with at least $n$ points, translate them back and divide by $L$.
+Each pair has product of coordinate distances at least $1/(nV)$.
+Discard the last $r-t$ coordinates. Every discarded factor was at most
+one, so the product on the retained coordinates is at least
+$1/(nV)\ge R^{-Ct/2}/n$. Take $a=R^{-C/2}$.
+\end{proof}
+
+\paragraph{An elementary alternative.}
+The logarithmic order in Corollary~\ref{cor:log} does not require the
+field tower. For fixed $y\in[0,1]^t$ and uniform $X$ in the cube,
+$\mathbb E\prod_\ell|X_\ell-y_\ell|^{-1/2}\le 3^t$ by integration.
+Markov's inequality bounds the volume where the product of distances
+is below $9^{-t}n^{-2}$ by $1/n$. Greedily avoiding these sets for
+the preceding points gives this weaker product bound. It doubles the
+exponent of $n$ in the construction below.
+
+\subsection{The trigonometric blocks}
+
+Let $\T=\R/(2\pi\Z)$ and define
+\[
+  \phi_k(\theta)=(\cos\theta,\sin\theta,\ldots,\cos k\theta,\sin k\theta),
+  \qquad
+  \Phi(\theta)=\frac{1}{\sqrt{kt}}
+  \big(\phi_k(\theta_1),\ldots,\phi_k(\theta_t)\big),\quad\theta\in\T^t .
+\]
+The curve $\phi_k$ generates the universal Carath\'eodory orbitope
+\cite[Corollary~5.4]{orbitopes}. Each $\Phi(\theta)$ has unit norm.
+We use nonnegative trigonometric polynomials to expose selected points
+in every block simultaneously.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, lower bounds]
+Choose $x_i$ as in Lemma~\ref{lem:product} and use the angles
+$\theta_{i\ell}=\pi x_{i\ell}$. Take $v_i=\Phi(\theta_i)$, padded by
+zeros to dimension $D$. For $|S|=k$ define
+\begin{equation}\label{eq:poly}
+ P_\ell(s)=\prod_{i\in S}\sin^2\!\left(\frac{s-\theta_{i\ell}}{2}\right),
+ \qquad P(\theta)=\frac1t\sum_{\ell=1}^t P_\ell(\theta_\ell).
+\end{equation}
+Then $0\le P\le1$ on $\T^t$, and $P(\theta_i)=0$ for $i\in S$.
+For $j\notin S$, the arithmetic-geometric mean inequality, followed by
+$\sin(\pi z/2)\ge z$ for $0\le z\le1$, gives
+\begin{align}
+ P(\theta_j)
+ &\ge\left(\prod_{\ell=1}^t P_\ell(\theta_{j\ell})\right)^{1/t}
+ \ge \prod_{i\in S}\left(\prod_{\ell=1}^t
+      |x_{j\ell}-x_{i\ell}|\right)^{2/t}
+ \ge a^{2k} n^{-2k/t}. \label{eq:amgm}
+\end{align}
+Write $P_\ell(s)=b_\ell+\ip{w_\ell}{\phi_k(s)}$, possible because
+the degree is $k$. By Parseval with normalized circle measure,
+$b_\ell^2+\norm{w_\ell}^2/2\le1$. Therefore
+\[
+ P(\theta)=b+\ip{w}{\Phi(\theta)},\qquad
+ w=\sqrt{k/t}\,(w_1,\ldots,w_t),\quad \norm w\le\sqrt{2k},
+\]
+where $b$ is the mean of the $b_\ell$. The vector $w$ is nonzero
+by \eqref{eq:amgm}. The query $-w/\norm w$ gives gap at least
+$a^{2k} n^{-2k/t}/\sqrt{2k}$. In fact it attains its maximum over
+the entire product $\Phi(\T^t)$ at every selected point.
+
+For any configuration with gap $g>0$ the midpoint $b_S$ of the
+last accepted and first rejected scores lies in $[-1,1]$.
+Replace $v_i$ by $(v_i,1)/\sqrt2$ and $u_S$ by
+$(u_S,-b_S)/\sqrt{1+b_S^2}$. The signed margin is at least $g/4$.
+This also gives the signed conclusion for the following $k=1$ improvement.
+
+For $k=1$ choose $n$ points separated by $r=n^{-1/(D-1)}/2$
+in $\tfrac12\B^{D-1}$. A maximal $r$-separated set covers that ball
+by radius-$r$ balls and hence contains at least $n$ points. Lift
+$x$ to $(x,\sqrt{1-\norm x^2})$ on the unit sphere. Taking each
+object as its own query gives gap at least $r^2/2$, by the chord
+length identity for unit vectors.
+\end{proof}
+
+\section{Sharpness for queries supporting a product}\label{sec:sharp}
+
+There is an exact exponent for the preceding construction under a
+geometric restriction. Optimize over $n$ distinct points
+$\Phi(\theta_i)$ and require, for every $S$, a unit query $u_S$ with
+\begin{equation}\label{eq:support}
+ \ip{u_S}{\Phi(\theta_i)}
+ =\max_{\theta\in\T^t}\ip{u_S}{\Phi(\theta)}\qquad (i\in S).
+\end{equation}
+Other maximizers in the continuous product are allowed. The gap is
+measured against the $n-k$ rejected sample points only. Denote the
+supremum of the achievable uniform gaps by $\loc_{k,t}(n)$.
+
+\begin{theorem}\label{th:sharp}
+For fixed $k,t\ge1$ and $n>k$,
+\[
+ \loc_{k,t}(n)=\Theta_{k,t}(n^{-2k/t}).
+\]
+If in each coordinate the $n$ angles are distinct, both constants
+can be taken to depend only on $k$, uniformly in $t$.
+\end{theorem}
+
+\begin{proof}
+The lower construction satisfies \eqref{eq:support}, with distinct
+angles in each coordinate. For the upper bound we first find
+$k+1$ sample points in a small box such that, in each coordinate,
+their angles are either all equal or all distinct.
+
+For completeness, any family of more than $t!\,k^t$ distinct
+$t$-element sets contains $k+1$ sets whose pairwise intersections
+are all the same. This is the sunflower lemma of Erd\H{o}s and
+Rado~\cite{erdosrado}. For $t=1$ it is immediate. Otherwise take a
+maximal disjoint subfamily. If it has at most $k$ members, its
+union of size at most $tk$ meets every set. Some element belongs
+to more than $(t-1)!\,k^{t-1}$ sets. Delete it from those sets and
+use induction, then restore it. Apply this statement to the sets
+$\{(\ell,\theta_{i\ell}):1\le\ell\le t\}$ to get the required
+coordinate pattern.
+
+Put $B=t!\,k^t$, or $B=k$ in the distinct-coordinate case, where
+any $k+1$ points work. If $n\le B$ the bound follows from the
+trivial gap bound of two, with a constant depending on $k,t$.
+Otherwise partition each circle into
+$q=\lfloor(n/(B+1))^{1/t}\rfloor$ equal half-open arcs.
+Some box contains at least $B+1$ points. Choose the indicated $k+1$
+points there and call their indices $S\cup\{j\}$, with $|S|=k$.
+Each arc has length
+\[
+ h=2\pi/q\le 4\pi(B+1)^{1/t}n^{-1/t}.
+\]
+For $B=k$, the prefactor is at most $4\pi(k+1)$ for every $t$.
+
+Write a supporting unit query as $u=(u_1,\ldots,u_t)$ in blocks and
+$f_\ell(s)=\ip{u_\ell}{\phi_k(s)}$. Since the coordinates vary
+independently in \eqref{eq:support}, every selected angle in block
+$\ell$ maximizes $f_\ell$. In a constant coordinate the rejected
+point $j$ has zero deficit. In a distinct coordinate,
+$Q_\ell=\max f_\ell-f_\ell$ is a nonnegative trigonometric polynomial
+of degree at most $k$ with $k$ distinct zeros. Hence
+\[
+ Q_\ell(s)=c_\ell\prod_{i\in S}\sin^2\!\left(\frac{s-\theta_{i\ell}}2\right),
+ \qquad 0\le c_\ell\le4^k\norm{u_\ell}.
+\]
+Indeed, unless $Q_\ell$ vanishes identically, multiplying by
+$z^k$ for $z=e^{is}$ gives an ordinary polynomial of degree at most
+$2k$ with $k$ double roots, since the derivative vanishes at each
+minimum. This determines it up to scale. The top Fourier coefficient
+of the product has modulus $4^{-k}$, and that of $Q_\ell$ is at
+most $\norm{u_\ell}$.
+
+It follows that $Q_\ell(\theta_{j\ell})\le h^{2k}\norm{u_\ell}$.
+The gap for $S$ is at most the deficit of $j$, hence at most
+\[
+ \frac{h^{2k}}{\sqrt{kt}}\sum_{\ell=1}^t\norm{u_\ell}
+ \le h^{2k}/\sqrt{k}. \qedhere
+\]
+\end{proof}
+
+\subsection{One block without the support condition}
+
+When $t=1$ the same rate holds for arbitrary unit queries on the
+given curve. Alternating accepted and rejected points replace the
+double roots in the preceding proof.
+
+\begin{proposition}\label{prop:one}
+For $n$ objects constrained to lie on $\phi_k(\T)/\sqrt{k}$,
+the optimal uniform ranking gap is $\Theta_k(n^{-2k})$.
+\end{proposition}
+\begin{proof}
+The lower bound follows from \eqref{eq:amgm}. Assume $n\ge2k+1$
+and distinct objects, since repeated objects cannot have positive gap.
+Among the $n$ cyclic runs of $2k+1$ consecutive angles there is one
+of span $h\le4\pi k/n$ because each elementary spacing is
+counted $2k$ times. Unwrap this run as $s_0<\cdots<s_{2k}$ and
+select the odd indices. For a query giving gap $g>0$, subtract the
+midpoint of the two boundary scores from its score function to get
+$f$. Then $f(s_i)\ge g/2$ at odd indices and $f(s_i)\le-g/2$
+at even indices. All summands in the divided difference have the
+same sign, so for some $\xi\in(s_0,s_{2k})$,
+\[
+ \frac{g}{2h^{2k}}
+ \le\left|\sum_{i=0}^{2k}\frac{f(s_i)}
+              {\prod_{j\ne i}(s_i-s_j)}\right|
+ =\frac{|f^{(2k)}(\xi)|}{(2k)!}
+ \le\frac{k^{2k}}{(2k)!}.
+\]
+The equality follows by applying Rolle's theorem $2k$ times to
+$f$ minus its interpolating polynomial. The derivative estimate
+follows by differentiating the normalized curve and using the unit
+query norm. Enlarging the constant covers $k<n<2k+1$.
+\end{proof}
+
+\newpage
+\section{What remains open}
+
+For fixed $k\ge2$ and $t\ge1$, specialize to $D=2kt$. The exponents in the
+unrestricted bounds become $2k/t$ and $2/(2t-1)$. Two questions
+separate the potential sources of improvement.
+\begin{enumerate}
+\item For $t\ge2$, can one improve the exponent $2k/t$ on the same
+product by requiring a gap only on the finite sample?
+\item Already for $k=2$ and $D=4$, can a configuration off the
+trigonometric moment curve achieve a gap asymptotically larger than
+$n^{-4}$? Conversely, can the $O(n^{-2})$ upper bound be lowered?
+\end{enumerate}
+Theorem~\ref{th:sharp} and Proposition~\ref{prop:one} address different
+restrictions. Neither imposes an upper bound of order $n^{-2k/t}$
+on arbitrary configurations in $\R^{2kt}$. The results also leave
+open a dimension--margin tradeoff with sharp dependence on growing $k$.
+
+\medskip
+\noindent\textit{Preparation note.}
+This manuscript, including the proposed proofs, was generated by an
+OpenAI model. It has not undergone independent human peer review.
+
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{9}
+\small
+\bibitem{bbkp}
+K. Bangachev, G. Bresler, J. Kogan, and Y. Polyanskiy.
+\emph{Is dimensionality a barrier for retrieval models?}
+\ax{2605.23556}, 2026.
+
+\bibitem{erdosrado}
+P. Erd\H{o}s and R. Rado.
+\href{https://doi.org/10.1112/jlms/s1-35.1.85}{Intersection theorems
+for systems of sets}.
+\emph{J. London Math. Soc.} 35 (1960), 85--90.
+
+\bibitem{frolov}
+C. Kacwin, J. Oettershagen, and T. Ullrich.
+\emph{On the orthogonality of the Chebyshev--Frolov lattice and
+applications}. \ax{1606.00492}, 2016.
+
+\bibitem{martinet}
+J. Martinet.
+Tours de corps de classes et estimations de discriminants.
+\emph{Invent. Math.} 44 (1978), 65--73.
+
+\bibitem{orbitopes}
+R. Sanyal, F. Sottile, and B. Sturmfels.
+\emph{Orbitopes}. \ax{0911.5436}, 2009.
+
+\bibitem{wang}
+Z. Wang, H. Yin, L. Liu, H. Tong, Y. Song, G. Wong, and S. See.
+\href{https://proceedings.mlr.press/v306/wang26jx.html}{$\R^{2k}$
+is theoretically large enough for embedding-based top-$k$ retrieval}.
+\emph{Proc. 43rd International Conference on Machine Learning},
+PMLR 306 (2026), 131867--131888.
+
+\bibitem{weller}
+O. Weller, M. Boratko, I. Naim, and J. Lee.
+\emph{On the theoretical limitations of embedding-based retrieval}.
+\ax{2508.21038}, 2025.
+
+\bibitem{wengiel}
+N. Wengiel.
+\emph{A phase diagram for inverse dispersion}.
+\ax{2612.14836}, 2026.
+
+\bibitem{zucchet}
+N. Zucchet, H. D. Lee, and S. Linderman.
+\emph{Language models suffer from a curse of ambiguity}.
+\ax{2608.15448}, 2026.
+\end{thebibliography}
+\end{document}
+
