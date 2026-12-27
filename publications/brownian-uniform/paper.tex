@@ -1,0 +1,496 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.09in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdfauthor={Kezhuo Yang and Xiaobin Ma},pdftitle={Optimal Brownian search from a uniform prior}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Optimal Brownian search}
+\fancyhead[R]{\small\color{ink}K. Yang and X. Ma}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Optimal Brownian search from a uniform prior\par}
+\vspace{9pt}
+\begin{tabular}{@{}c@{\hspace{1.4em}}c@{}}
+\href{https://orcid.org/0009-0008-8261-0596}{\textbf{Kezhuo Yang}} &
+\href{https://orcid.org/0009-0009-4551-1916}{\textbf{Xiaobin Ma}}\\[2pt]
+{\small Shanghai Jiao Tong University} &
+{\small South China University of Technology}
+\end{tabular}\\[6pt]
+{\small Preprint \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+
+\begin{abstract}
+One of $N$ cells contains a signal. At each instant a searcher
+observes one cell, obtaining Brownian noise with an additional
+drift if the cell contains the signal. We give a verification
+proof that observing a most probable cell minimizes mean time
+to a prescribed posterior confidence from a uniform prior.
+This answers the question left open by Ernst, Rogers and Zhou
+concerning the uniform case of a claim of Zigangirov. The proof
+constructs a smooth symmetric potential by adding convex functions
+of successively smaller posterior vectors. Its drift under each
+observation is at most the drift under a leader. We derive an
+exact loss identity, extend optimality to priors with one elevated
+mass and equal remaining masses, and identify the optimal tradeoff
+between expected observation time and probability of correct
+identification.
+\end{abstract}
+
+\section{The question}
+
+A single hidden index $H\in\{1,\ldots,N\}$ has a known strictly
+positive prior $\pi$. The observation under a nonanticipating
+choice $J_t$ is
+\[
+  dY_t=\mu\ind_{\{H=J_t\}}\,dt+dW_t,\qquad \mu>0.
+\]
+Write $P_i(t)$ for the posterior of $H=i$ and $M_t=\max_i P_i(t)$.
+The rule \emph{follow the leader} (FTL) observes a cell attaining
+$M_t$. Given $b\in(M_0,1)$, the search ends at
+$\tau_b=\inf\{t:M_t\ge b\}$. The objective is to minimize
+$\E \tau_b$. We take $N\ge2$.
+
+Posner and Rumsey \cite{PR} and Zigangirov \cite{Z} studied this
+problem in 1966. In particular, Zigangirov gave an argument for
+uniform-prior optimality. Ernst, Rogers and Zhou \cite[Sections~5--6]{ERZ}
+exhibited nonuniform counterexamples to the general optimality
+claim, discussed the earlier proofs, and explicitly left the
+uniform case open. Murtinu \cite{M} later reported a numerical
+counterexample even for the uniform case. We resolve the
+discrepancy by computing the initial exit times in that comparison.
+The fixed-deadline problem in \cite{DET} has a different objective.
+We give an independent verification for the stopping problem. The value
+of the FTL policy from the uniform state is classical. Our focus
+is the comparison with every admissible search.
+
+Use the standard weak formulation, allowing independent
+randomization. More explicitly, on a reference space $Y$ is a
+Brownian motion in the policy filtration, $J$ is predictable,
+and under $H=i$ the likelihood on each finite time interval is
+\[
+ L_i(t)=\exp\left(\mu\int_0^t\ind_{\{J_s=i\}}dY_s
+          -\frac{\mu^2}{2}\int_0^t\ind_{\{J_s=i\}}ds\right).
+\]
+Thus $P_i=\pi_i L_i/\sum_j\pi_j L_j$. This allows the weak
+FTL construction in \cite[Theorem~1 and Appendix~A]{ERZ}.
+The lower bounds also apply to rules using only the observation
+history. We discuss approximation by ordinary switching rules below.
+
+Let $u=1/N$ and define
+\begin{equation}\label{psi}
+ \psi(x)=\int_u^x \frac{x-v}{v^2(1-v)^2}\,dv,
+             \qquad u\le x<1 .
+\end{equation}
+Equivalently this is the function
+$(2x-1)\log(x/(1-x))$ minus its tangent at $u$.
+It is strictly convex, increasing and unbounded.
+
+\begin{theorem}\label{main}
+Suppose, after relabeling, that
+\[
+ \pi=(a,(1-a)/(N-1),\ldots,(1-a)/(N-1)),\quad u\le a<b<1 .
+\]
+Then
+\begin{equation}\label{answer}
+ \inf_J\E \tau_b=\frac{2}{\mu^2}\big[\psi(b)-\psi(a)\big].
+\end{equation}
+FTL attains the infimum. For $N\ge3$, any attaining policy
+observes a leader almost everywhere up to $\tau_b$, with respect
+to time times probability. The same minimum holds if the only
+requirement is to report $H$ correctly with probability at
+least $b$, allowing a random terminal confidence.
+\end{theorem}
+
+For example, at $N=2$ the two observations carry identical
+information. At $N\ge3$ the restriction on the other prior
+masses matters. A policy can finish with unequal nonleading
+posteriors, and the proof quantifies the cost of this asymmetry.
+The same proof will give an identity for arbitrary positive
+priors.
+
+\section{A potential on ranked masses}
+
+Work with positive masses $y_1\ge\cdots\ge y_N>0$.
+Set $S_i=\sum_{j=i}^N y_j$ and $x_i=y_i/S_i$. We first
+define the function on this ordered chamber and then extend
+by permutation. For $1\le i<N$ put $u_i=1/(N-i+1)$ and
+\begin{equation}\label{phi}
+ C_i(x)=\frac{(1-x)(1+(i-1)x)^2}{1+(i-2)x},\qquad
+ \phi_i(x)=\int_{u_i}^x
+       \frac{(x-v)C_i(v)}{v^2(1-v)^2}\,dv .
+\end{equation}
+In particular $C_1=1$ and $\phi_1=\psi$ on its relevant domain.
+Define
+\begin{equation}\label{F}
+  F(y)=\sum_{i=1}^{N-1} S_i\phi_i(x_i).
+\end{equation}
+Every summand is a homogeneous perspective of a convex function.
+On probability vectors we have
+\begin{equation}\label{terminal}
+ F(y)\ge\psi(\max_i y_i)
+\end{equation}
+with equality precisely when all masses except a maximum are equal.
+Indeed each summand vanishes exactly at the equal split of its
+remaining coordinates. For $i\ge2$, $\phi_i''(x)=O_N(1/(1-x))$
+near one, so $\phi_i$ has a finite limit there. Hence the sum
+of the terms after the first is bounded on the positive simplex.
+In particular $F$ is bounded on $\{M\le b\}$ for $b<1$.
+
+The reason for the successive corrections is visible at a tie.
+A function of the maximum alone has a crease there. We want
+its derivative in the direction interchanging the tied masses
+to vanish, while preserving the curvature in the largest mass.
+
+\begin{lemma}[Matching at ties]\label{smooth}
+The symmetric extension of $F$ is $C^2$ on the positive orthant.
+\end{lemma}
+\begin{proof}
+At $y_i=y_{i+1}$, the contribution of term $i$ to the difference
+of partial derivatives $\partial_i-\partial_{i+1}$ is
+$\phi_i'(x_i)$. Terms before $i$ contribute zero and the only
+remaining contribution, if present, is
+$-\phi_{i+1}(x)-(1-x)\phi_{i+1}'(x)$ with $x=x_{i+1}$.
+On this face $x_i=x/(1+x)$. The needed identity is
+\begin{equation}\label{match}
+ \phi_{i+1}(x)+(1-x)\phi_{i+1}'(x)
+             =\phi_i'\left(\frac{x}{1+x}\right).
+\end{equation}
+It holds at $x=u_{i+1}$ since both sides vanish. Differentiating
+reduces it to
+\[
+ C_{i+1}(x)=(1-x)(1+x)^2 C_i\left(\frac{x}{1+x}\right),
+\]
+which follows from \eqref{phi}. At the last tie the required
+identity is just $\phi_{N-1}'(1/2)=0$.
+
+Thus the normal derivative vanishes on each face. Tangentially
+differentiating this identity shows that the mixed normal and
+tangential Hessian entries vanish there. The function, gradient
+and Hessian on the chamber therefore match their reflections.
+Each chamber formula is smooth up to its faces locally in the
+positive orthant. At multiple ties the adjacent reflections
+generate all permutations of the tied coordinates, so all
+second-order jets match. Gluing along line segments gives the claim.
+\end{proof}
+
+\section{The curvature comparison}
+
+\begin{lemma}\label{curv}
+At every positive vector and for every label $j$,
+\begin{equation}\label{bound}
+       y_j^2 F_{jj}(y)\le \sum_i y_i .
+\end{equation}
+Equality holds at every largest coordinate. For $N\ge3$ it is
+strict at every other coordinate.
+\end{lemma}
+\begin{proof}
+Order the coordinates. For term $i$ of \eqref{F}, the second
+derivative in its own mass, multiplied by $y_i^2$, is
+$S_i C_i(x_i)$. In a later mass $c=y_j$, $j>i$, the corresponding
+quantity is
+\[
+          c^2\frac{S_i C_i(x_i)}{S_{i+1}^2}.
+\]
+This follows by differentiating the perspective. In particular
+$y_1^2 F_{11}=S_1$.
+
+Fix the target coordinate $c=y_j$. We will decrease all the
+preceding masses to $c$ without increasing the slack
+$S_1-c^2 F_{jj}$. Suppose the first $h<j$ masses are tied at
+$A$, and set $B=S_{h+1}$. The part of the slack involving these
+masses, including the total $S_1$, equals
+\begin{equation}\label{collapse}
+ hA+B-c^2\sum_{i=1}^h\frac{S_i C_i(x_i)}{S_{i+1}^2}
+       =(hA+B)\left(1-\frac{hc^2}{B(B+(h-1)A)}\right).
+\end{equation}
+Indeed, writing $S=hA+B$, the summand without $c^2$ becomes
+$S^2/[(S-A)S_i S_{i+1}]$. Now telescope
+$1/(S_i S_{i+1})=(1/S_{i+1}-1/S_i)/A$.
+All other terms are independent of $A$. The derivative of the
+right side of \eqref{collapse} in $A$ is
+\[
+       h\left(1-\frac{c^2}{(B+(h-1)A)^2}\right)\ge0 .
+\]
+For $N\ge3$ the denominator inside the fraction is strictly
+larger than $c^2$, since $B+(h-1)A$ sums $N-1$ positive masses
+including $c$. Lower the tied prefix to the next mass, enlarge
+the prefix and repeat until the target is tied for first.
+There the slack is zero by symmetry and Lemma~\ref{smooth}.
+This proves \eqref{bound} and its strictness statement, including
+the case $j=N$ which has no term of its own.
+\end{proof}
+\section{A loss identity for any prior}
+
+Under the mixture law the innovation
+$B_t=Y_t-\mu\int_0^t P_{J_s}(s)\,ds$ is Brownian. In fact
+the reference density is $\sum_i\pi_iL_i$ and its stochastic
+logarithm has integrand $\mu P_{J_t}$, which is bounded.
+The likelihood quotient gives the filter
+\begin{equation}\label{posterior}
+ dP_i=\mu P_{J_t}(\ind_{\{i=J_t\}}-P_i)\,dB_t.
+\end{equation}
+Define $g_j(p)=p_j^2 F_{jj}(p)$ on probability vectors.
+Homogeneity implies $D^2F(p)p=0$. Consequently the drift of
+$F(P_t)$ is $\mu^2 g_{J_t}(P_t)/2$. Here
+$0\le g_j\le1$ by the perspective calculation and Lemma~\ref{curv}.
+
+\begin{proposition}\label{identity}
+For any positive prior and any stopping time $\tau$ with
+$\E\tau<\infty$,
+\begin{align}
+ \frac{\mu^2}{2}\E\tau
+   &=\E\psi(M_\tau)-F(\pi)
+     +\E\big[F(P_\tau)-\psi(M_\tau)\big]\notag\\
+   &\quad+\frac{\mu^2}{2}\E\int_0^\tau
+                   \big(1-g_{J_s}(P_s)\big)\,ds . \label{defect}
+\end{align}
+The last two terms are nonnegative.
+\end{proposition}
+\begin{proof}
+Apply It\^o's formula to \eqref{posterior}, first stopping on
+compact subsets of the positive simplex and at finite times.
+For passage to the limit note that $\psi(M)\le C_N+
+C_N|\log(1-M)|$ and the remaining summands of $F$ are bounded.
+The absolute log of the smallest coordinate up to $\tau$ is
+integrable. Indeed $d\log P_i$ has diffusion coefficient
+$\mu(\ind_{\{i=J_t\}}-P_{J_t})$ and drift minus half its square.
+The expected stopped quadratic variation is at most
+$\mu^2\E\tau$, so the martingale supremum is integrable by the
+$L^2$ maximal inequality. This gives an integrable dominator for
+the stopped values. The drift is bounded and $\tau$ integrable,
+which gives the identity by dominated convergence.
+\end{proof}
+
+When $M_\tau=b$, the two corrections have distinct meanings.
+One records how unequal the other masses are at termination.
+The second records the time spent observing a less likely cell,
+weighted by the loss of drift. In particular a rule starting at
+a general prior and observing a leader throughout can still incur
+a terminal correction. This is precisely where a blanket
+optimality argument would fail.
+
+\section{Attainment and the time--accuracy frontier}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Initially $F(\pi)=\psi(a)$. A decision made at a finite-mean
+time $\tau$ can have success probability at most $\E M_\tau$,
+by conditioning on the terminal observations. If it succeeds
+with probability at least $b$, then \eqref{defect} and Jensen's
+inequality give
+\[
+ \frac{\mu^2}2\E\tau\ge \E\psi(M_\tau)-\psi(a)
+       \ge\psi(\E M_\tau)-\psi(a)\ge\psi(b)-\psi(a).
+\]
+Infinite mean cannot improve this. For $N\ge3$ equality requires
+a leader action almost everywhere by Lemma~\ref{curv}. It also
+requires $M_\tau=b$ almost surely by strict convexity, a most
+probable terminal report, and equal remaining masses.
+
+For attainment, write $X_i=\mu^{-1}\log(\pi_i L_i)$.
+While the first coordinate alone leads, observe it. All others
+stay at their common initial level. If it reaches that level,
+continue from the all-tied state using the weak solution of
+\cite[Theorem~1, equation (25)]{ERZ}, shifted by this level.
+In the driftless coordinates of that theorem all but at most
+one coordinate equal the common running minimum at every time.
+To apply it here, start with the driving Brownian motion $V$
+in that theorem. Under the reference law required here the
+driver has drift $-\mu/2$, so that $Y_t=V_t+\mu t/2$ is
+Brownian and $dX_i=\ind_{\{J_t=i\}}dV_t$ on the restarted
+interval. This change and the subsequent mixture change are
+equivalent on every finite interval. The equal-nonleader
+property is thus preserved, and normalization gives the same
+property for the posterior.
+
+For $\tau=\tau_b\wedge t$, $F(P_\tau)=\psi(M_\tau)\le\psi(b)$
+and the running correction is zero. Thus
+$\E(\tau_b\wedge t)\le2[\psi(b)-\psi(a)]/\mu^2$.
+Monotone convergence proves finite mean, and continuity gives
+$M_{\tau_b}=b$ almost surely. Applying \eqref{defect} again gives
+equality.
+\end{proof}
+
+\begin{corollary}[Expected time budget]\label{budget}
+For the priors in Theorem~\ref{main} and a mean time budget $T$,
+the highest probability of a correct report is
+\[
+          \psi^{-1}\big(\psi(a)+\mu^2 T/2\big).
+\]
+In particular from the uniform prior this is also the minimax
+success probability with a separate mean budget $T$ under every
+possible hidden index.
+\end{corollary}
+\begin{proof}
+Invert \eqref{answer} on $[u,1)$. Separate budgets imply the
+uniform average budget, giving the minimax upper bound. Randomly
+permuting labels before the optimal uniform-prior search equalizes
+the conditional times and conditional success probabilities,
+giving the reverse inequality.
+\end{proof}
+
+\section{A comparison with the proposed three-cell counterexample}
+
+The numerical conclusion in \cite[Sections~2.6 and 2.8]{M}
+points in the opposite direction on the same family of priors.
+We give details of the discrepancy, since it affects the uniform
+case. That work uses unnormalized likelihoods, as in its
+equation (1.5). For three cells take initial weights $(l,a,a)$,
+$l\ge a>0$, and put $S=l+2a$. Its alternative starts by
+observing one of the two weights $a$ until it moves up by
+$\delta$ or down by $\delta^*=a\delta/(a+\delta)$.
+Assume the steps are small enough that the confidence boundary
+cannot be reached during this experiment.
+
+\paragraph{The time of the first observation.}
+More generally observe a weight $x$ with initial total $S$,
+stopping at $x+u$ or $x-d$, $0<d<x$. Call this time $\sigma$.
+Under the reference measure the evolving weight $X$ satisfies
+$dX=\mu X\,dY$. The stopped likelihood ratio of the mixture
+to the reference law is $(S+X_\sigma-x)/S$. Consequently
+\begin{align}
+ \PP(X_\sigma=x+u)&=\frac{d}{d+u}\left(1+\frac{u}{S}\right),
+ \label{exit}\\
+ \E\sigma&=\frac{ud}{\mu^2 x^2}(1+o(1)),
+                 \qquad \max(u,d)\to0 . \label{exitcost}
+\end{align}
+Indeed the stopped weight is a bounded reference martingale.
+Applying the square martingale identity first up to $\sigma\wedge t$
+gives finite reference mean since $X\ge x-d$ up to exit.
+At exit $\mu^2\E_0\int_0^\sigma X_s^2\,ds=ud$, where $\E_0$
+is reference expectation. The integrand converges uniformly to
+$x^2$ on the shrinking interval. The density is bounded and
+uniformly close to one up to exit, yielding \eqref{exitcost}.
+
+In particular equation (2.57) of \cite{M} gives $l^2+\eta^2$
+for the mean time to exit $(l-\eta,l+\eta)$ starting at $l$.
+It has a nonzero limit, whereas \eqref{exitcost} tends to zero.
+Matching the two initial mean times in that work's equation
+(2.50) requires $\eta\sim (l/a)\delta$. The proposed choice
+following (2.58) has order $\sqrt{\delta}$. Also the first-order
+change of exit probabilities in \eqref{exit} matters when
+comparing second-order costs. Thus the comparison leading to
+the sign criterion (2.62) does not give a counterexample.
+
+\paragraph{A bound valid for every continuation.}
+For $l>a$, the initial slack for the alternative is explicit.
+In \eqref{collapse} take $h=1$, $B=2a$ and $c=a$. Integrating
+the derivative from $a$ to $l$ and normalizing gives
+\[
+           1-g_2(\pi)=\frac{3(l-a)}{4(l+2a)} .
+\]
+During the initial experiment the slack differs from this by
+$o(1)$ uniformly, by continuity. For every continuation reaching
+the same confidence $b$, \eqref{defect} therefore gives
+\[
+ \E\tau_b-\E_{\rm FTL}\tau_b
+   \ \ge\ \left(\frac{3(l-a)}{4(l+2a)}+o(1)\right)
+                 \frac{\delta\delta^*}{\mu^2 a^2}.
+\]
+At $l=a$ the initial slack vanishes but the comparison is still
+strict for a fixed positive step. With positive probability
+the observed weight moves strictly below $a$ before exit, and
+by continuity spends positive time below it. The running
+correction is then strictly positive in expectation. This
+addresses the alternative directly without approximating its
+continuation value.
+
+\section{Implementation by switching with a tolerance}
+
+The prescription at simultaneous ties need not be implemented
+by a strong solution of a discontinuous feedback equation. We
+show explicitly that a policy with locally finite switching
+approaches the same bound. At each switch choose a current leader
+and observe it until either the search finishes or its log weight
+falls $\eta>0$ below the largest other log weight. In the latter
+case switch again. Each completed observation period requires
+a drop of at least $\eta$. The driving observation and the
+deterministic drift are uniformly continuous on every compact
+time interval, excluding accumulation of switching times there.
+
+At all times the range of the nonleading log weights is at most
+$\eta$. To verify the induction, at the beginning of a period
+the unobserved values lie in $[c-\eta,c]$, where $c$ is their
+maximum. If the observed weight is above $c$ the assertion holds.
+If it drops below $c$ it remains at least $c-\eta$ up to the
+switch, when the new unobserved interval again has range at most
+$\eta$. At ties any one maximum can be excluded. The played
+coordinate always lies within $\eta$ of the maximum in log scale.
+
+Before reaching $b$, these vectors for $\eta\le1$ stay in a
+compact subset of the positive simplex, since the nonleaders
+sum to at least $1-b$ and their ratio is at most $e$. On that
+compact set, continuity of $F$ and $g$ and their equality
+conditions imply uniformly as $\eta\downarrow0$
+\[
+  F(P_t)\le\psi(b)+o(1),\qquad g_{J_t}(P_t)\ge1-o(1).
+\]
+The stopped drift identity at $\tau_b\wedge t$ therefore yields
+\[
+  \E(\tau_b\wedge t)\le
+   \frac{2[\psi(b)-\psi(a)+o(1)]}{\mu^2(1-o(1))}.
+\]
+Taking $t\to\infty$ and then $\eta\downarrow0$ proves the
+infimum claim even for this class of simple switching rules.
+
+\section{Scope}
+
+The proof uses the equal drift magnitudes and the ability to
+observe exactly one cell at a time. For a general prior the
+initial correction $F(\pi)-\psi(M_0)$ can be positive. Equation
+\eqref{defect} then leaves a tradeoff between the terminal and
+running corrections. Determining that tradeoff for arbitrary
+priors remains a distinct problem.
+
+\par\medskip
+\noindent\textbf{Use of AI.}
+OpenAI Codex was used extensively for literature searches,
+mathematical exploration, argument development and writing.
+AI generated substantial parts of the mathematics and text
+under human direction. Parts of this work have been checked
+and understood by a human. This preprint has not undergone
+independent peer review or formal verification.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{PR}
+E. Posner and H. Rumsey.
+Continuous sequential decision in the presence of a finite number
+of hypotheses. \emph{IEEE Transactions on Information Theory}
+12 (1966), 248--255.
+\bibitem{Z}
+K. Sh. Zigangirov. On a problem in optimal scanning.
+\emph{Theory of Probability and its Applications} 11 (1966), 294--298.
+\bibitem{ERZ}
+P. A. Ernst, L. C. G. Rogers and Q. Zhou.
+When is it best to follow the leader?
+\emph{Stochastic Processes and their Applications} 130 (2020),
+3394--3407. \href{https://arxiv.org/abs/1804.05479}{arXiv:1804.05479}.
+\bibitem{M}
+M. Murtinu. \emph{Stochastic optimal control for problems
+arising in data science}. PhD thesis, University of Bath (2023).
+\href{https://purehost.bath.ac.uk/ws/portalfiles/portal/289631902/ThesisMurtinu.pdf}{Chapter 2}.
+\bibitem{DET}
+H. Doerks, E. Ekstr\"om and T. Tolonen-Weckstr\"om.
+The Brownian scanning problem over a fixed horizon.
+\href{https://arxiv.org/abs/2612.07553}{arXiv:2612.07553}.
+\end{thebibliography}
+\end{document}

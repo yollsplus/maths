@@ -1,4 +1,20 @@
-# 数学抽卡 · 十四轮研究索引
+# 数学抽卡 · 预印本与研究记录
+
+## 按论文阅读
+
+第 07–14 轮整理为 [7 篇英文预印本](publications/README.md)，共 117 页。布朗搜索分为均匀先验与最优切换两篇，凸几何按秩约束、拓扑度和超临界值域分为三篇。引用时请以整理稿的章节和定理编号为准。
+
+| 预印本 | 来源轮次 | 正文与源码 |
+| --- | --- | --- |
+| [有噪比较与多名次选择](publications/noisy-multiselection/) | 7 | [9 页 PDF](publications/noisy-multiselection/paper.pdf) · [LaTeX](publications/noisy-multiselection/paper.tex) |
+| [推荐列表的最优自适应采样](publications/adaptive-recommendation/) | 8 | [9 页 PDF](publications/adaptive-recommendation/paper.pdf) · [LaTeX](publications/adaptive-recommendation/paper.tex) |
+| [均匀先验下的布朗搜索](publications/brownian-uniform/) | 9 | [7 页 PDF](publications/brownian-uniform/paper.pdf) · [LaTeX](publications/brownian-uniform/paper.tex) |
+| [布朗搜索的最优切换与前两名策略的极限](publications/brownian-switching/) | 10、11 | [34 页 PDF](publications/brownian-switching/paper.pdf) · [LaTeX](publications/brownian-switching/paper.tex) |
+| [秩约束、加权积分与凸几何](publications/rank-constraints/) | 12、13 | [24 页 PDF](publications/rank-constraints/paper.pdf) · [LaTeX](publications/rank-constraints/paper.tex) |
+| [离散对偶 Minkowski 问题与拓扑度](publications/minkowski-degree/) | 13、14 | [12 页 PDF](publications/minkowski-degree/paper.pdf) · [LaTeX](publications/minkowski-degree/paper.tex) |
+| [超临界 Minkowski 问题的角向凹性与值域](publications/supercritical-minkowski/) | 13、14 | [22 页 PDF](publications/supercritical-minkowski/paper.pdf) · [LaTeX](publications/supercritical-minkowski/paper.tex) |
+
+## 原始研究记录
 
 这里收录十四篇 AI 数学研究稿，涵盖检索、推荐、在线决策、高维概率、凸几何和图论。每轮都有中文导读、英文论文、LaTeX 源码和查重审读记录。所有稿件均待独立同行评审和形式化验证。
 

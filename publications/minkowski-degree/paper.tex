@@ -1,0 +1,909 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdfauthor={Kezhuo Yang and Xiaobin Ma},pdftitle={Topological degree and discrete existence in dual Minkowski problems}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Degree and discrete existence}
+\fancyhead[R]{\small\color{ink}K. Yang and X. Ma}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sph}{S^{n-1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathcal C}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ii}{\mathbf{1}}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\B}{\mathbb B}
+\newcommand{\V}{\mathcal V}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,d}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Topological degree and discrete existence\\[3pt]in dual Minkowski problems\par}
+\vspace{9pt}
+\begin{tabular}{@{}c@{\hspace{1.4em}}c@{}}
+\href{https://orcid.org/0009-0008-8261-0596}{\textbf{Kezhuo Yang}} &
+\href{https://orcid.org/0009-0009-4551-1916}{\textbf{Xiaobin Ma}}\\[2pt]
+{\small Shanghai Jiao Tong University} &
+{\small South China University of Technology}
+\end{tabular}\\[6pt]
+{\small Preprint \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+
+\begin{abstract}
+We study when prescribed normal masses are realized by a polytope.
+Without a symmetry constraint, positive data on positively spanning
+directions in general position admit a solution of the dual
+Minkowski problem for every $q>0$. We give a sufficient condition
+on essential subspaces for dependent directions and extend the
+argument to $0\le p<\min(1,q)$. For opposite pairs and symmetric
+solutions above the critical index, the degree of the negative
+gradient is one minus the Euler characteristic of the order
+complex of heavy flats, provided no proper flat is at threshold.
+In general position we obtain a binomial formula under a weaker
+nonresonance hypothesis. A compactness argument converts the
+finite calculation to an existence criterion for arbitrary
+nonresonant even laws. We also treat cone chord measures.
+\end{abstract}
+
+\section{Two degree problems for normal data}
+
+Can one assign the mass of each outer normal independently of
+the others? Requiring central symmetry changes this question even
+when opposite normals carry equal masses. We use different
+coordinates for the two problems. In Theorem~\ref{nonsym}
+we vary ordinary facet areas and the position of the origin.
+In Theorems~\ref{degreeeven} and \ref{th:deg} we instead vary
+slab widths and keep track of the configurations at infinity.
+In the latter setting the degree can vanish or grow arbitrarily
+large. Our convention counts shapes in fixed coordinates.
+
+Let $n\ge2$ and let $K$ contain the origin in its interior.
+We prescribe a finite positive measure and normalize its total
+to one unless we explicitly use a different mass convention.
+
+Write $h_K$ and $\rho_K$ for the support and radial functions
+of $K$ and $N_K$ for its almost everywhere defined outer unit
+normal. If $w$ is even, nonnegative, locally integrable and
+homogeneous of degree $q-n$, $q>0$, set
+\begin{equation}\label{normal}
+ \M_w(K)=\int_K w(x)\,dx,\qquad
+ \C_w(K)=(N_K)_\#\big(\langle x,N_K(x)\rangle w(x)
+                     \,d\HH^{n-1}|_{\partial K}\big).
+\end{equation}
+The total mass of $\C_w$ is $q\M_w(K)$ by radial integration.
+Write $\sigma(E)=\sigma(E\cap\Sph)$ for subspaces of the normal
+space. When $w(x)=|x|^{q-n}$, $\C_w=n\widetilde C_q$ in the
+convention of Huang, Lutwak, Yang and Zhang \cite{HLYZ}. In
+particular, we use the unit sphere with its usual area measure
+and no probability normalization in $\widetilde C_q$.
+
+For $w(x)=|x|^{q-n}$ the $L_p$ data are
+$d\widetilde C_{p,q}=h_K^{-p}d\widetilde C_q$.
+Multiplication of $K$ by a scalar $t>0$ scales these data
+by $t^{q-p}$. We will also use a second normal measure.
+
+For chords set $\alpha=s-n-1>0$. Up to a constant depending
+only on $s,n$, the chord integral is
+\begin{equation}\label{double}
+      J(K)=\int_{K\times K}|x-y|^\alpha\,dx\,dy .
+\end{equation}
+This follows by polar integration in $y-x$ and integrating
+the two endpoints along a chord, or from \cite{LXYZ,LWZ}.
+The cone chord measure divided by its total is the
+logarithmic support variation of $J$ divided by $(2n+\alpha)J$,
+by \cite[(1.19)--(1.20) and the chord variation formula]{LXYZ}.
+Indeed, varying the two copies gives two identical boundary
+integrals with weight $\int_K |x-y|^\alpha\,dy$.
+
+\section{Discrete data without symmetry}\label{sec:non}
+
+In this section the origin is in the interior, and no symmetry
+is assumed. Use distinct unit normals $u_1,\ldots,u_N$ positively
+spanning $\R^n$, so they are in no closed hemisphere. Call a
+proper nonzero subspace $E$ essential if the listed normals
+in $E$ positively span $E$. In general position every $n$ normals
+are independent, so there is no such subspace. Given positive
+masses $b_i$ of sum one, put $b(E)=\sum_{u_i\in E}b_i$.
+
+\begin{theorem}[Discrete existence without symmetry]\label{nonsym}
+Suppose $q>0$ and $0\le p<\min(1,q)$. If
+\begin{equation}\label{essential}
+        b(E)<\frac{\dim E}{\max(n,q)}
+              \quad\text{for every essential subspace }E ,
+\end{equation}
+there is a polytope whose normalized $\widetilde C_{p,q}$ has
+exactly the given normals and masses. Any prescribed positive
+total is obtained by dilation. In particular every choice of
+positive masses works in general position, for every $q>0$
+when $p=0$. The absolute degree in the coordinates below is one.
+\end{theorem}
+
+At $p=0,q=n$ the strict essential-subspace existence theorem
+is classical \cite{BHZ}. For $p=0$ and general $q>0$,
+Monahan \cite[Theorems 1.2 and 1.3]{Mon} uses degree theory for
+diamond configurations and certain planar configurations.
+We use instead the ordinary facet areas as shape coordinates
+and vary the choice of origin separately. This permits an
+explicit degree computation. We give first the compactness
+argument that also covers configurations with dependencies.
+
+\subsection{Which facets survive collapse?}
+
+Consider polytopes $K_j$ containing zero, with the fixed
+facet list, rescaled to circumradius one about zero. Pass to
+convergent supports $h_{ij}\to h_i$ and a Hausdorff limit $P$.
+It is the intersection of the limiting halfspaces, even if it
+has smaller dimension. Indeed every contraction by a factor
+less than one of a point in the intersection is eventually
+feasible, since the bounds tending to zero are nonnegative.
+Suppose $P$ spans $F$ of dimension $r<n$ and put $E=F^\perp$,
+$d=n-r$. We have $r\ge1$. Facets with normals outside $E$ are
+strictly inactive at every relative interior point of $P$.
+The normals in $E$ must positively span $E$, since otherwise a
+small displacement from such a point into $E$ would remain
+feasible. Thus $E$ is essential.
+
+In coordinates $(z,y)\in E\oplus F$ let $C_j$ be the body
+in $E$ cut out by the constraints with $u_i\in E$. It shrinks
+to zero. Every fiber
+\[
+ P_j(z)=\{y\in F:z+y\in K_j\},\qquad z\in C_j
+\]
+contains any fixed compact subset of $\operatorname{relint}P$
+eventually, uniformly in $z$. Along every sequence $z_j\in C_j$
+its indicators converge almost everywhere to that of $P$ in
+$F$, by the other constraints. In particular $C_j$ is the
+actual projection for large $j$. For any $i$ outside $E$ the
+area of facet $i$ is $O(|C_j|)$, since the pyramid from a fixed
+relative interior point of $P$ to that facet has height bounded
+below and volume at most $|K_j|=O(|C_j|)$.
+
+Let $q_j\to q_*>0$ and write $w_j(x)=|x|^{q_j-n}$.
+If $q_*>d$, uniformly in $z\in C_j$,
+\begin{equation}\label{fiberlim}
+  \int_{P_j(z)} w_j(z+y)\,dy\longrightarrow
+               c_*=\int_P |y|^{q_*-n}\,dy\in(0,\infty).
+\end{equation}
+This follows by dominated convergence along arbitrary sequences,
+using $|z+y|\ge |y|$ and an exponent strictly above $-r$.
+If $q_*\le d$ the left side tends uniformly to infinity by
+Fatou, since $P$ contains a truncated $r$-dimensional cone
+of positive solid angle with vertex zero. Consequently
+\begin{equation}\label{collapse}
+ \begin{split}
+ \M_{w_j}(K_j)&=(c_*+o(1))|C_j|,\\
+ \C_{w_j}(K_j,E)&=(c_*+o(1))d|C_j|
+ \end{split}
+ \qquad(q_*>d).
+\end{equation}
+For the second identity integrate over $\partial C_j$ using the product area element on the cylinder over this boundary. At regular points on that cylinder the normal is in $E$, and all regular points with normal in $E$ lie there. Now use the divergence theorem in $E$.
+For $q_*\le d$ both ratios to $|C_j|$ tend to infinity.
+
+\subsection{Facet areas and a reference map}
+
+Let
+\[
+  \mathcal A=\{a_i>0:\ \sum a_i=1,\ \sum a_i u_i=0\}.
+\]
+It is a nonempty relatively open polytope of dimension $N-n-1$.
+By the classical Minkowski existence and uniqueness theorem
+\cite{Sch}, each $a\in\mathcal A$ determines a unique polytope
+$P(a)$ with centroid zero and facet areas $a_i$. Write its
+support numbers as $H_i(a)$. These depend continuously on $a$
+also at boundary points of $\overline{\mathcal A}$ where the
+positive entries still span. For completeness, if $R$ is its
+circumradius about zero, the pyramid formula and the
+isoperimetric inequality give
+\[
+ R\min_{|v|=1}\sum_i a_i\langle v,u_i\rangle_+
+   \le \sum_i a_i H_i(a)=n|P(a)|\le C_n .
+\]
+The minimum stays positive at a spanning balanced limit and
+$R$ is bounded below by surface area monotonicity. The volumes
+therefore stay positive. Blaschke selection, continuity of
+surface area measure and uniqueness give the claimed continuity.
+Nonspanning limits require a separate argument, since a
+polytope of fixed surface area can collapse even at bounded
+radius.
+
+For $0\le t\le1$ let
+\[
+  H_i^t=1-t+tH_i(a),\qquad
+  P^t(a)=\{x:\langle u_i,x\rangle\le H_i^t\}.
+\]
+Parametrize interior points $x$ of $P^t(a)$ by $v$ in the open
+unit ball via radial scaling from zero, with $v=0$ mapped
+to zero. For fixed interior $a$ this parametrization extends
+continuously to the closed ball, jointly with $a,t$ locally.
+Define a map into the open probability simplex by
+\begin{equation}\label{degree0}
+   B_i^t(a,v)=
+     \frac{a_i(H_i^t-\langle u_i,x\rangle)}
+          {1-t+t n|P(a)|}.
+\end{equation}
+At $t=1$ it is the ordinary normalized cone measure of $P(a)-x$.
+At $t=0$ this is a homeomorphism. Indeed the inverse at $b$
+is given by the unique maximizer of the strictly concave function
+\[
+         x\longmapsto\sum_i b_i\log(1-\langle u_i,x\rangle)
+           \qquad(x\in\operatorname{int}P^0),
+\]
+followed by $a_i=b_i/(1-\langle u_i,x\rangle)$.
+The objective tends to minus infinity at the boundary, and
+its first-order equation gives balance. This also gives
+$\sum a_i=\sum b_i=1$. The inverse is continuous by strict
+concavity and local uniform exclusion of the boundary.
+
+We verify that the inverse image of $b$ cannot escape during
+this homotopy. If $a$ tends to a spanning limit, a zero
+component of $a$ or a boundary value of $v$ makes some target
+component vanish. Otherwise pass to a sequence of nonspanning
+limit areas, write $P_j=P(a_j)$, $V_j=|P_j|$, and rescale
+by radii $R_j$ to obtain a collapsed limit as above. The
+fixed surface area gives a lower bound for $R_j$ and
+the normalized limit cannot have interior, by continuity of
+the normalized surface area measure. Use $E$ from that collapse.
+Applied at $q_*=n$, \eqref{collapse} and the area estimate give
+\[
+  \sum_{u_i\in E} a_{ij}H_i(a_j)=(d+o(1))V_j,\qquad
+  \sum_{u_i\notin E}a_{ij}=O(V_j/R_j)=o(1).
+\]
+Here $V_j/R_j\to0$ since $R_j$ is bounded below, the volumes
+are bounded, and they tend to zero on bounded collapsing
+subsequences. By balance,
+$|\sum_{u_i\in E}a_{ij}u_i|=O(V_j/R_j)$.
+Positive spanning in $E$ and the defining bounds give
+$|\pi_E x_j|\le C(1-t_j)+t_j o(R_j)$.
+Thus the numerator summed over $E$ in \eqref{degree0} is
+\[
+ (1-t_j)(1+o(1))+t_j(d+o(1))V_j .
+\]
+Dividing by the denominator gives a limiting lower bound $d/n$,
+contrary to \eqref{essential}. This proves the required
+compactness for the first homotopy.
+
+\subsection{Changing both indices}
+
+Keep $P(a)-x$ at $t=1$ and move $(p',q')$ linearly from $(0,n)$
+to $(p,q)$. Use the probability vector proportional to
+\begin{equation}\label{facets}
+       h_i^{1-p'}\int_{\text{facet }i}|y|^{q'-n}
+                                \,d\HH^{n-1}(y)
+\end{equation}
+where $h_i$ now denotes the support of the translated polytope.
+This map is continuous in the interior by the facet formula.
+For a full-dimensional limit with zero possibly on the boundary,
+a facet tending through zero has vanishing contribution. Indeed,
+integrating over its containing hyperplane inside a fixed ball
+gives the bound
+\[
+  C h_i^{1-p'} (1+|\log h_i|)\max(1,h_i^{q'-1}) \longrightarrow0
+\]
+for small $h_i$, uniformly since both $1-p'$ and $q'-p'$
+stay positive by a fixed margin. A disappearing facet at
+positive distance also contributes zero. Some facet stays of
+positive area and positive distance by the pyramid formula.
+Hence a positive target cannot be reached at this boundary.
+
+In case of collapse normalize the translated bodies to radius
+one and take $p'\to p_*$, $q'\to q_*$. There is an outside
+facet whose support has a positive limit since the limit
+contains a nonzero point and the normals positively span.
+Its entry in \eqref{facets} is $O(|C_j|)$. If $q_*\le d$,
+the sum over $E$ divided by $|C_j|$ tends to infinity by
+\eqref{collapse} and $h_i^{-p'}\ge1$. The same happens if
+$q_*>d$ and $p_*>0$, since all $E$ supports vanish. Both
+possibilities contradict positivity of the target.
+
+It remains that $q_*>d$, $p_*=0$. On $E$ the sum is at least
+$(d c_*+o(1))|C_j|$. Off $E$, the factors $h_i^{-p'}$ change
+the sum by $o(|C_j|)$. For clarity, this is immediate at
+positive limiting supports. For a vanishing outside support $h$,
+slice the facet over $C_j$. Its normal has fixed nonzero
+$F$-component, so the Jacobian is bounded. In the remaining
+$r-1$ coordinates along the slice the distance to zero dominates
+both $h$ and the radius in those coordinates, by choosing the
+nearest point in each slice plane as origin. Polar integration
+bounds its entry divided by $|C_j|$ by
+\[
+       C h^{1-p'}(1+|\log h|)\max(1,h^{q'-d-1})=o(1).
+\]
+For $r=1$ use the pointwise bound on the zero-dimensional
+slice. This estimate also holds without $h^{-p'}$.
+Thus the limiting mass fraction on $E$ is at least $d/q_*$
+by \eqref{collapse}, again contradicting \eqref{essential}.
+
+The two homotopies have compact inverse images of the fixed
+positive target in $\mathcal A\times B^n_{\rm open}$ times
+their parameter intervals. By excision we may compute Brouwer
+degree on a relatively compact open subset containing these
+preimages. Domain and target have dimension $N-1$. Homotopy
+invariance and the initial homeomorphism give absolute degree
+one, hence existence. The scaling exponent is $q-p>0$.
+This proves Theorem~\ref{nonsym}.
+
+\subsection{Angular densities and an extension to chord data}
+
+Theorem~\ref{nonsym} also holds with the radial integrand
+$\rho_K^q$ multiplied by any fixed continuous positive angular
+function $\psi$, without evenness. In \eqref{facets} use
+$|y|^{q'-n}\psi_t(y/|y|)$, where $\psi_t=1-t+t\psi$
+in the second homotopy. The bounds above change by uniform
+constants only, and the same angular factor enters both limits
+in \eqref{collapse}. This includes positive continuous radial
+functions of star bodies raised to the power $n-q$. In the
+absence of essential subspaces the argument also works for
+$p<0$ since collapse cannot occur and the full-dimensional
+boundary estimate still tends to zero.
+
+For a second application consider $s=n+1+\alpha$, $\alpha>0$.
+With no symmetry imposed, positive prescribed cone chord data
+on the listed directions have a solution if
+\begin{equation}\label{essentialchord}
+              b(E)<\frac{2\dim E}{2n+\alpha}
+                   \quad\text{for every essential subspace }E .
+\end{equation}
+For comparison, Guo, Xi and Zhao \cite[Theorem 1.2]{GXZ}
+proved discrete existence in general position for all $s>0$.
+Here the condition also treats dependent configurations.
+To see this, use the same first homotopy. In the second one
+replace the radial weight by
+$W_j(x)=\int_{K_j}|x-y|^{\alpha_j}dy$ with $0\le\alpha_j\le\alpha$,
+starting at zero exponent, and put $p'=0$. In a full-dimensional
+limit this weight stays bounded above and below uniformly on
+the normalized bodies. In a collapsed limit as above, if
+$\alpha_j\to\alpha_*$, then for every $x_j\in K_j$ tending to
+$x$,
+\[
+   \frac{W_j(x_j)}{|C_j|}
+        \ \longrightarrow\ \int_P |x-y|^{\alpha_*}\,dy .
+\]
+This follows by slicing over $C_j$ and dominated convergence,
+as the limit slice has dimension $r\ge1$ and the point $x$
+is null even when $\alpha_*=0$. Thus the integral on $K_j$
+divided by $|C_j|^2$ tends to the positive integral on $P^2$,
+and the boundary contribution on $E$ divided by $|C_j|^2$
+tends to $d$ times that same integral by the wall calculation.
+There are two boundary copies in the first variation.
+Consequently the normalized fraction on $E$ tends to
+$2d/(2n+\alpha_*)$, contradicting \eqref{essentialchord}.
+The degree remains nonzero.
+
+\section{An explicit degree for pairs of opposite normals}\label{sec:even}
+
+\subsection{Degenerating strips in general position}
+We turn to origin-symmetric solutions. For dual data put $m=1$
+and $AX=x$, and for chord data put $m=2$, $AX=x-y$.
+In this part $\alpha>0$, $D=mn+\alpha$ and
+\[
+ J(K)=\int_{K^m}|AX|^\alpha\,dX .
+\]
+Thus $D$ is the dual index in the one-copy case and $n+s-1$
+in the two-copy case. Write $S_J$ for the logarithmic support
+variation of $J$, of total $DJ(K)$. On each radial ray the
+boundary contributes to the normal of its unique active copy,
+up to a null set. Indeed polar integration in $\mathbb R^{mn}$
+writes $DJ$ as the integral of the radial function to the power
+$D$ times the angular weight. Differentiating the active
+support constraint gives the asserted variation, with
+difference quotients controlled by the maximum log perturbation.
+For any $N\ge n$ pairs of normals with every $n$ representatives
+independent we will use the following observation.
+
+\begin{lemma}\label{thin}
+For solutions with exactly these normal pairs, normalize their
+circumradii to one. Along a sequence with
+$h_{K_j}(u_i)\to0$ for some $i$, and with every listed support
+number convergent, each vanishing pair has limiting mass fraction
+$m/D$.
+\end{lemma}
+\begin{proof}
+The normal support is that of ordinary surface area measure.
+For chords the integrated boundary weight is strictly positive,
+and for dual curvature the same holds on the boundary.
+Hence the bodies are precisely the intersections of the
+corresponding slabs. This uses the standard reconstruction
+from surface area support, which also follows by intersecting
+those halfspaces and applying Minkowski's first inequality
+to the resulting enlargement.
+
+Write $I$ for the indices with vanishing supports. Then
+$0<r=|I|\le n-1$, since $n$ of these slabs would force the
+circumradius to vanish. Choose linear coordinates
+$(y,z)$, $y_i=\langle u_i,x\rangle$ for $i\in I$, with inverse
+$x=Ay+Bz$. Put $h_i=h_{K_j}(u_i)$ and set $y_i=h_i t_i$.
+In $(t,z)$ coordinates the bodies have $|t_i|\le1$ and the
+other constraints tend to
+\[
+        |\langle u_l,Bz\rangle|\le h_l^\infty,\qquad l\notin I.
+\]
+They define a bounded body $P$ with interior in $\R^{n-r}$.
+The transformed sets are uniformly bounded, and their indicators
+converge almost everywhere to those of $[-1,1]^r\times P$.
+The same is true on each face $t_i=\pm1$ with its own area
+measure, since the surviving constraints have nonzero
+$z$ components. The weights converge uniformly on bounded
+sets to $|Bz|^\alpha$ or $|B(z-z')|^\alpha$, independent
+of the $t$ coordinates.
+
+The volume and cone integrals gain the same Jacobian per copy.
+In the limit the two faces in coordinate $t_i$ contribute
+exactly one copy of the full integral, since each has support
+one and the interval has length two. Summing over the $m$
+copies and dividing by the total gives $m/D$. The denominator
+after removing the Jacobian has a positive limit.
+\end{proof}
+
+Choose $N\ge n$ pairs of normals $\pm u_i$ such that any $n$
+representatives are independent. In this section scale the
+target pair masses $b_i>0$ to sum to $D$, the degree of $J$.
+Assume $b_i\ne m$ for all $i$ and put $H=\#\{i:b_i>m\}$.
+
+\begin{theorem}\label{degreeeven}
+The absolute Brouwer degree of the map of slab widths modulo
+scale to log variation masses of $J$, divided by $J$, is
+\begin{equation}\label{binom}
+       \begin{cases}
+           1,&H=0,\\
+           0,&1\le H<n,\\
+           \binom{H-1}{n-1},&H\ge n .
+       \end{cases}
+\end{equation}
+In particular, $H=0$ and $H\ge n$ guarantee a symmetric
+solution. For almost every such vector of masses the number of
+distinct symmetric shapes is at least the displayed value.
+\end{theorem}
+
+\begin{proof}
+Put $K(h)=\{x:|\langle u_i,x\rangle|\le h_i\}$ for positive
+$h$. Allow redundant slabs. Write $F_i(h)$ for the mass of
+pair $i$ under $S_J(K(h))/J(K(h))$, zero for a redundant
+nonfacial constraint. The sum is $D$. Use the coordinates
+$\log h_i$ modulo constants, choosing representatives so that
+the $n$th smallest $h_i$ is one. The representatives depend
+continuously on the quotient coordinates. The bodies are
+uniformly bounded since some $n$ independent widths are at
+most one. Choose a constant $C>1$ so large that $h_i\ge C$
+forces redundancy. We work on the open region $\max h_i<C$.
+
+Along any sequence approaching the lower boundary $h_i=0$,
+after passage to a subsequence all widths converge and at most
+$n-1$ vanish. The proof of Lemma~\ref{thin} applies without
+change for this fixed number $N$ of pairs and with redundant
+constraints allowed. Indeed the remaining slab bounds are
+positive and their restrictions to the complementary variables
+span, so the limiting product has interior in the rescaled
+coordinates. Hence $F_i\to m$ for each vanishing index.
+At the upper boundary the corresponding component tends to zero
+by the strict choice of $C$.
+
+Define for $0\le h\le C$
+\[
+ f(h)=\begin{cases}m& h\le1,\\m(C-h)/(C-1)&h\ge1,\end{cases}
+ \quad
+ g(h)=\begin{cases}h& h\le1,\\(C-h)/(C-1)&h\ge1.\end{cases}
+\]
+Interpolate linearly from $F$ to
+\[
+  G_i=f(h_i)+\lambda g(h_i),\qquad
+  \lambda=\frac{D-\sum_j f(h_j)}{\sum_j g(h_j)}.
+\]
+At least one coordinate equals one, so $\lambda$ is bounded.
+Both maps have the same limits in the corresponding boundary
+components. A solution cannot escape during the homotopy since
+$b_i\notin\{0,m\}$. Thus the degrees agree, with codomain
+the affine hyperplane of total $D$.
+
+We may perturb the masses to be distinct without crossing
+any forbidden hyperplane. At a preimage of $G$ just one
+coordinate $h_j$ equals one and $b_j=m+\lambda$.
+If $\lambda<0$, all masses are below $m$, and the $n-1$
+indices below unit width have masses strictly above $b_j$.
+Thus $b_j$ is the $n$th largest and there is exactly one
+preimage for $H=0$. If $\lambda>0$, $b_j$ is the largest mass.
+Choose any $n-1$ of the other $H-1$ masses above $m$ to have
+width below one. Their widths are $(b_i-m)/\lambda$ and all
+remaining widths except $h_j$ are $C-(C-1)b_i/b_j$.
+The same formulas apply for negative $\lambda$ with the
+previously specified choice. The sum constraint ensures the
+formula for $\lambda$. This counts all preimages.
+
+To check orientation use $\log(h_i/h_j)$, $i\ne j$, on the
+domain and omit output coordinate $j$. For fixed $\lambda$
+the diagonal derivative entries $d_i$ are $\lambda h_i$ below
+unit width and $-(m+\lambda)h_i/(C-1)$ above. Accounting for
+the variation of $\lambda$ multiplies the product of those
+entries by $g(h_j)/\sum_i g(h_i)>0$, by the rank-one determinant
+formula. The distinguished index $j$ is the same at every
+preimage of this target and the number of negative factors is
+fixed. Hence there is no cancellation and \eqref{binom} follows.
+
+Finally $F$ is locally Lipschitz in the quotient coordinates.
+To see this on a compact neighborhood of positive widths,
+integrate each facet in its fixed tangent plane, translating
+the plane by the corresponding width. The other slab
+inequalities cut out a uniformly bounded region there. Changing
+the widths by $\delta$ changes its indicator only in finitely
+many strips of thickness $O(\delta)$, since no other direction
+is parallel. The bodies themselves have the same estimate
+for their symmetric differences. The single-body kernel is
+smooth away from zero on each facet. For chords the integral
+in the second variable of the absolute change from translating
+the first argument by $\delta$ is $O(\delta)$ by local
+integrability of the gradient of $|x|^\alpha$. Thus the facet
+integrals and their normalization are locally Lipschitz.
+Rademacher's theorem and the area formula exclude the images
+of nondifferentiability points and singular differentials up to
+a null set. At every remaining preimage the local degree is
+$+1$ or $-1$ by linear approximation. Preimages are isolated,
+hence finite by compactness, and for positive targets all slabs
+are genuine facets. This proves the claimed count.
+\end{proof}
+
+For instance choose $N\ge n$ with $mN<D$. An open neighborhood
+of equal pair masses has $H=N$. Almost every target there has
+at least $\binom{N-1}{n-1}$ solutions. This grows without
+bound at fixed dimension as the index is allowed to grow.
+
+\section{Degree with dependent normals}\label{sec:degree}
+
+For the rest of the paper use $q=D$ for the homogeneity of
+either integral and write $M=J$. A pair has probability
+$P_i=b_i/q$ in the notation of the preceding section. We
+allow all dependencies among the normals. The hypothesis on
+flats used below can exclude some masses covered by
+Theorem~\ref{degreeeven}, even for independent subsets.
+
+Consider now symmetric data with distinct unoriented lines
+$v_1,\ldots,v_k$ spanning $\R^n$, with unit representatives
+and positive pair masses $P_i$. Write $\beta_i=qP_i$ and
+$\beta(S)=\sum_{i\in S}\beta_i$. A flat is a subspace spanned
+by some of these lines. Use the poset
+\[
+ \mathcal H=\{E\text{ a flat}:0<\dim E<n,\
+                          qP(E)>m\dim E\}
+\]
+ordered by inclusion. Its Euler characteristic is the
+alternating sum over nonempty chains, a chain of length $j$
+contributing $(-1)^{j-1}$. In particular $\chi(\varnothing)=0$.
+
+For log widths $z\in W=\{z\in\R^k:\sum z_i=0\}$ put
+\[
+ K(z)=\bigcap_i\{|\langle x,v_i\rangle|\le e^{z_i}\},
+ \qquad \Phi(z)=\log M(K(z))-\sum_i\beta_i z_i .
+\]
+This is $C^1$ even at disappearing facets: the radial maximum
+over a finite set has almost everywhere unique active index,
+and dominated convergence gives continuity of the first
+derivatives. A zero of $\nabla\Phi$ realizes the prescribed
+pair masses. Conversely any realizing body has just these
+facet normals by equivalence to surface area measure and
+is of this form up to scale.
+
+\begin{theorem}[Degree of the negative gradient]\label{th:deg}
+Suppose $qP(E)\ne m\dim E$ on all proper nonzero flats.
+For all sufficiently large balls in $W$,
+\begin{equation}\label{degree}
+ \deg(-\nabla\Phi,\mathrm{ball},0)=1-\chi(\mathcal H).
+\end{equation}
+In particular a nonzero right side forces a solution. If
+all solutions are nondegenerate, their number is at least
+the absolute value of this integer.
+\end{theorem}
+
+\begin{proof}
+We first compute which derivatives persist along an escaping
+sequence. Order the coordinates increasingly and suppose a
+prefix $S$ is separated from its complement by a gap tending
+to infinity. Let $E$ be its span, $d=\dim E$. Then
+\begin{equation}\label{prefix}
+ \sum_{i\in S}\partial_i\log M(K(z))\longrightarrow
+ \begin{cases}md&d<n,\\ q&d=n.\end{cases}
+\end{equation}
+If $d=n$ the remaining inequalities are eventually redundant.
+Otherwise let $a=\max_{i\in S}e^{z_i}$,
+$b=\min_{i\notin S}e^{z_i}$, so $a/b\to0$. The constraints
+in $S$ alone cut out a body $D$ of radius at most $C_0 a$
+in $E$, with $C_0$ depending only on the fixed directions.
+The remaining constraints at $y\in D$ give a fiber $Z_y$ in
+$E^\perp$. The central fiber $Z=Z_0$ contains the ball of
+radius $b$ there and
+\[
+ (1-C_0a/b)Z\subset Z_y\subset(1+C_0a/b)Z .
+\]
+Uniformly for $y_1,\ldots,y_m\in D$, integration of the
+weight over the product of these fibers gives
+$(1+o(1))I_Z$, where $I_Z=\int_{Z^m}|AX|^\alpha\dd X$.
+To see relative control, put $R=\max_Z|x|\ge b$.
+Then $I_Z\ge c_0 R^\alpha |Z|^m$ by taking small homothetic
+copies of $Z$ near opposite endpoints of a diameter (one
+copy near an endpoint for $m=1$). The shells have relative
+volume $o(1)$ and the change in weight is $o(R^\alpha)$ by
+uniform continuity after rescaling by $R$.
+
+Thus $M=(1+o(1))|D|^m I_Z$. In the boundary integral for
+the $S$ facets one copy of $D$ is replaced by its boundary
+with weight $y\cdot N_D(y)$. Its integral is $d|D|$ by
+divergence. The same fiber estimate is uniform up to this
+boundary and there are $m$ choices of copy. This proves
+\eqref{prefix}, regardless of smaller gaps within $S$.
+
+It is enough first to avoid $\beta(S)=m\dim E$ for all
+nonempty nonspanning subsets $S$. To justify this perturbation,
+suppose escaping zeros exist for $\beta^{(j)}\to\beta$.
+After passing to a subsequence take a diverging gap in the
+ordered coordinates. A spanning prefix is impossible by
+\eqref{prefix} and positivity outside. For a nonspanning
+prefix, any outside normal in its span has eventually
+redundant constraint, contradicting positive limiting mass.
+So the prefix contains its entire flat and \eqref{prefix}
+contradicts nonresonance. This gives a common bounding ball
+for the homotopy. The heavy flats are unchanged by a small
+perturbation preserving total mass.
+
+Subdivide $W$ into the cones of the coordinate orderings.
+Their rays are
+$w_S=-\ind_S+(|S|/k)\ind$ for nonempty proper $S$.
+Define a continuous homogeneous piecewise linear function
+$f$ by linearity on each cone and the ray values
+\[
+ f(w_S)=
+ \begin{cases}
+  \beta(S)-m\dim\operatorname{span}(S)&\dim\operatorname{span}(S)<n,\\
+  \beta(S)-q&\text{otherwise}.
+ \end{cases}
+\]
+Every ray value is nonzero. If $z_j/|z_j|\to\omega$ and
+$|z_j|\to\infty$, each ray of the smallest face containing
+$\omega$ corresponds to a diverging gap. By \eqref{prefix}
+every limiting gradient of $\Phi$ pairs with each such ray
+to give its $f$ value. The gradients are bounded because
+the log moment derivatives are nonnegative and sum to $q$.
+
+Here are details of the passage to a smooth link. Convolve
+$f$ with a smooth compactly supported mollifier of radius
+$\eta$ in $W$, restrict to the unit sphere of $W$ to get
+$\varphi_\eta$, then extend by degree one homogeneity to
+$g_\eta$. As $\eta\downarrow0$ and directions tend to $\omega$,
+all limiting gradients of $g_\eta$ belong to the convex hull
+of the gradients of incident cones. Indeed convolution has
+this property, and radial correction tends to zero by
+homogeneity of each incident piece. Every such gradient has
+the same ray pairings just established. Consequently for
+large radii and small $\eta$, the straight homotopy from
+$-\nabla\Phi$ on the large sphere to $-\nabla g_\eta$ has
+no zero. Otherwise a limit would have a zero pairing on a
+ray with nonzero assigned value.
+
+On the unit sphere, zero is a regular level of
+$\varphi_\eta$ for small $\eta$, and its positive region
+has the homotopy type of $\{f>0\}$ there. For detail, at
+each zero $\omega$ of $f$ choose a signed incident-face
+ray projected tangentially so that all incident gradients
+pair positively with it. Projection does not change the
+pairings there because $f(\omega)=0$. This strict inequality
+holds in a neighborhood for each possible piece and for the
+smooth approximations. A finite cover and a partition of
+unity give a tangent field strictly increasing both functions
+in a fixed band about zero, with speed bounded below.
+Flowing to a small common positive $f$ level, leaving the
+higher levels fixed, retracts both positive regions onto
+the same closed superlevel of $f$. Piecewise linearity gives
+the increase along the flow also at face crossings. If there
+are no link zeros, uniform convergence suffices.
+
+Perturb $\varphi_\eta$ slightly in $C^1$ to be Morse and
+write it as $\varphi$. The preceding degree and link are
+unchanged. For $r>0$ consider
+$G(r,\omega)=r\varphi(\omega)-r^2/2$.
+The degree of $-\nabla G$ on a small sphere is the one
+sought, and on a large sphere it is one. The intervening
+zeros occur at critical points of $\varphi$ with
+$r=\varphi>0$. Their signs are the signs of the determinants
+of $-\operatorname{Hess}_{S}\varphi$, since the negative
+radial second derivative of $G$ is one. The sum is
+$\chi(\{\varphi>0\})$ by Morse theory for $-\varphi$.
+This also works for a zero-dimensional sphere by counting
+positive points. Degree additivity gives one minus this sum.
+
+Finally, radially identify the link with the simplicial
+complex of chains of subsets, normalizing the coefficients
+of the rays to sum to one. The positive region retracts
+onto the subcomplex on positive rays by dropping coefficients
+of vertices with negative value and renormalizing. The straight
+interpolation to this normalized part stays positive. Closing a
+positive subset under span preserves positivity and is an
+increasing idempotent map above the identity. Its image is
+the heavy-flat poset. Comparable order maps induce homotopic
+maps of order complexes, as one sees by triangulating the
+prism over each chain. This proves \eqref{degree}.
+\end{proof}
+
+of the poset. For general-position lines in
+line is heavy for $b>1/2$. For general-position lines in
+dimension $n$, if $H$ individual lines are heavy, the
+positive complex retracts onto subsets of the heavy lines
+of size at most $n-1$, excluding the empty set. Indeed
+deleting light lines preserves positivity. This gives the
+absolute degree $1$ for $H=0$ and
+$\binom{H-1}{n-1}$ for $H>0$ whenever the hypotheses apply.
+
+\subsection{A compactness lemma}\label{wall-sec}
+For even probabilities $P_i$ tending weakly to $P$, assume
+$P_i(E)\to P(E)$ on every subspace. Let $K_i$ be corresponding
+symmetric solutions, normalized to circumradius one.
+If some subsequence loses interior, then
+$qP(E)=m\dim E$ for some nonzero proper subspace $E$.
+
+To prove this, use John's theorem \cite{John} to write
+$K_i=B_i L_i$ with $\mathbb B^n\subset L_i\subset
+\sqrt n\,\mathbb B^n$. After passing to a subsequence
+$L_i\to L$ and $B_i\to B$ with $B$ singular and nonzero.
+Let $E=\ker B^T$, $F=\operatorname{im}B^T$.
+The pushforward by $v\mapsto B_i^Tv/|B_i^Tv|$ is the
+normalized normal law of $L_i$ for weight $|B_i AX|^\alpha$.
+This follows by changing variables on all copies and
+transforming supporting normals. The pushed laws converge
+to the corresponding law of $L$ for $|B AX|^\alpha$.
+Indeed the radial functions converge uniformly, the weights
+converge uniformly on bounded sets, and normals converge
+on rays hitting regular boundary points of $L^m$, a set of
+full spherical measure.
+
+Restrictions of $P_i$ to $E$ converge to $P|_E$ because any
+limiting restriction is dominated by $P$ and has mass $P(E)$.
+Pass to a further subsequence with $B_i^TE\to G$. The
+limiting transformed law has a part of mass $P(E)$ on $G$
+and the rest on $F$, by uniform convergence of the normal
+maps away from $E$. This law has the same support as surface
+area measure. For one copy a proper kernel is radially null,
+and for two copies the integrated weight is strictly positive.
+Thus its support spans, so $F$ and $G$ are complementary.
+The supporting halfspaces with these normals determine $L$
+\cite{Sch}, giving a product in $G^\perp\oplus F^\perp$.
+The weight is constant along $F^\perp=\ker B$. Stretching
+this factor by $e^t$ multiplies the integral by
+$e^{tm\dim E}$ and changes log support at speed one on $G$
+and zero on $F$. Taking the first variation gives the claimed
+identity. This proves compactness in the absence of resonance.
+
+\subsection{A finite order complex for arbitrary even laws}
+
+For $0<\tau<m$ let $\mathcal R_\tau(P)$ be the collection of
+proper nonzero subspaces $E$ such that
+\begin{equation}\label{robust}
+ qP(E\setminus D)\ge\tau
+             \qquad\text{for every proper subspace }D<E .
+\end{equation}
+Write $\mathcal H_\tau(P)$ for those members with
+$qP(E)>m\dim E$. We use $\tau=m/2$.
+
+\begin{corollary}\label{cor:borel}
+For an even probability spanning $\R^n$, the poset
+$\mathcal H_{m/2}(P)$ is finite. If $qP(E)\ne m\dim E$
+for every proper nonzero subspace and
+$\chi(\mathcal H_{m/2}(P))\ne1$, a symmetric solution exists.
+\end{corollary}
+\begin{proof}
+There are finite even laws $P_j$ converging weakly to $P$
+with $\sup_E|P_j(E)-P(E)|\to0$ over all subspaces.
+Here is an elementary construction. Remove all positive-mass
+lines, then all positive-mass planes of the remainder, and
+so on, including the final ambient space. At each step
+distinct subspaces intersect in sets of remaining mass
+zero, so there are at most countably many pieces. Each
+piece charges no proper subspace of its own span. Keep a
+finite collection with arbitrarily small discarded mass.
+Approximate each normalized piece by many equally weighted
+antipodal pairs in general position within its span, weakly.
+Independent samples achieve both properties almost surely,
+since any proper subspace there is null. A subspace missing
+the full span contains at most $\dim E'-1$ sample pairs
+from a piece of span $E'$, whereas one containing the span
+gets the exact mass. The discarded mass costs at most its
+total. This proves the assertion. In particular every
+$E\in\mathcal R_\tau(P)$ is spanned by points from one
+fixed sufficiently close finite approximation: otherwise
+its intersection with the sample spans a violating $D$.
+This proves finiteness for any fixed $\tau>0$.
+
+Write $e(E)=qP(E)-m\dim E$. This function is supermodular:
+$e(E+F)+e(E\cap F)\ge e(E)+e(F)$. In each heavy subspace
+$E$ take the smallest maximizer $D(E)$ of $e$ among
+subspaces of $E$, including zero. A maximum exists by upper
+semicontinuity on each Grassmannian. Intersections of
+maximizers maximize, so a minimum-dimensional maximizer is
+contained in all others. Supermodularity applied to
+$D(E),D(F)$ for $E\subset F$ shows $D(E)\subset D(F)$.
+The map is idempotent and $D(E)\subseteq E$. Every proper
+subspace of $D(E)$ has strictly smaller excess, so $D(E)$
+satisfies \eqref{robust} even with threshold $m$ and is
+heavy.
+
+For large $j$, the heavy-flat complex for $P_j$ can be
+retracted by this map for $P_j$ onto the same image as the
+complex of heavy members of the \emph{fixed} finite
+$\mathcal R_{m/2}(P)$ evaluated with $P_j$. Indeed every
+member of the fixed collection is a flat of $P_j$, and
+all the images for $P_j$ belong to the fixed collection
+by the uniform estimate. Thus the two Euler characteristics
+agree. The latter is eventually $\chi(\mathcal H_{m/2}(P))$
+by nonresonance. Perturb the finite positive weights by
+vanishing total variation if needed to avoid all resonances
+of their finite flats. The approximations still span and
+have all the preceding properties. Theorem~\ref{th:deg}
+gives solutions. Their John maps cannot have a singular
+limit by Section~\ref{wall-sec}, since the subspace masses
+converge uniformly. Passing to a full-dimensional limit
+gives a solution.
+\end{proof}
+
+\par\medskip
+\noindent\textbf{Use of AI.}
+OpenAI Codex was used extensively for literature searches,
+mathematical exploration, argument development and writing.
+AI generated substantial parts of the mathematics and text
+under human direction. Parts of this work have been checked
+and understood by a human. This preprint has not undergone
+independent peer review or formal verification.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{HLYZ}
+Y.~Huang, E.~Lutwak, D.~Yang and G.~Zhang.
+Geometric measures in the dual Brunn--Minkowski theory and their
+associated Minkowski problems. \emph{Acta Math.} 216 (2016).
+\href{https://doi.org/10.1007/s11511-016-0140-6}{doi:10.1007/s11511-016-0140-6}.
+\bibitem{LXYZ}
+E.~Lutwak, D.~Xi, D.~Yang and G.~Zhang. Chord measures in
+integral geometry and their Minkowski problems.
+\href{https://arxiv.org/abs/2502.08082}{arXiv:2502.08082}.
+\bibitem{LWZ}
+H.~Li, Y.~Wan and Y.~Zhang. Brunn--Minkowski inequalities for
+chord integrals. \href{https://arxiv.org/abs/2611.34385}{arXiv:2611.34385}.
+\bibitem{BHZ}
+K.~J.~B\"or\"oczky, P.~Heged\H us and G.~Zhu.
+The discrete logarithmic Minkowski problem.
+\href{https://arxiv.org/abs/1409.7907}{arXiv:1409.7907}.
+\bibitem{Mon}
+C.~Monahan. A topological approach to the discrete dual
+Minkowski problem.
+\href{https://arxiv.org/abs/2611.13375}{arXiv:2611.13375}.
+\bibitem{Sch}
+R.~Schneider. \emph{Convex Bodies: The Brunn--Minkowski
+Theory}. Second edition, Cambridge University Press, 2014.
+\bibitem{GXZ}
+L.~Guo, D.~Xi and Y.~Zhao. The $L_p$ chord Minkowski problem
+in a critical interval.
+\href{https://arxiv.org/abs/2301.07603}{arXiv:2301.07603}.
+\bibitem{John}
+F.~John. Extremum problems with inequalities as subsidiary
+conditions. In \emph{Studies and Essays Presented to R. Courant
+on His 60th Birthday}, 187--204 (1948).
+\end{thebibliography}
+\end{document}

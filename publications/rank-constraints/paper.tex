@@ -1,0 +1,1805 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdfauthor={Kezhuo Yang and Xiaobin Ma},pdftitle={Rank constraints in convex geometry and weighted integration}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rank constraints in convex geometry}
+\fancyhead[R]{\small\color{ink}K. Yang and X. Ma}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\capv}{\mathcal Z}
+\newcommand{\ssph}{S^{n-1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Sph}{S^{n-1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathcal C}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ii}{\mathbf{1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Rank constraints in convex geometry\\[3pt]and weighted integration\par}
+\vspace{9pt}
+\begin{tabular}{@{}c@{\hspace{1.4em}}c@{}}
+\href{https://orcid.org/0009-0008-8261-0596}{\textbf{Kezhuo Yang}} &
+\href{https://orcid.org/0009-0009-4551-1916}{\textbf{Xiaobin Ma}}\\[2pt]
+{\small Shanghai Jiao Tong University} &
+{\small South China University of Technology}
+\end{tabular}\\[6pt]
+{\small Preprint \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+
+\begin{abstract}
+We study rank constraints on logarithmic variations of weighted
+volume. For Liu's weighted cone-volume map on origin-symmetric
+bodies we characterize the range by comparing two extremal
+mass densities, including endpoint splitting for nonincreasing
+weights bounded above and away from zero. The same criterion
+applies to a nonsymmetric version obtained by minimizing a
+Laplace transform. For products of inverse norms of linear
+images we prove a range theorem in which a subspace is charged
+for precisely those factors whose row spaces it contains.
+On the forward side we reduce a universal slab rescaling
+inequality to independent bases. A change of level variable
+yields logarithmic Brunn--Minkowski inequalities for heavy-tailed
+factors and power marginal inequalities of both signs. We also
+describe the range and injectivity of normalized first variations
+and reduce a weighted $L_p$ problem to a scalar profile.
+We use recent logarithmic Brunn--Minkowski theorems as inputs.
+\end{abstract}
+
+\section{The inverse problem}
+
+For a convex body $K$ with $0\in\operatorname{int}K$ let $h_K$
+be its support function. Write $N_K$ for the outer unit normal
+defined almost everywhere on the boundary. The cone-volume measure
+is the pushforward under $N_K$ of
+$\langle x,N_K(x)\rangle\,d\mathcal H^{n-1}(x)/n$.
+Its mass is $|K|$. We use $p_K$ for its probability normalization
+when $K=-K$. For general bodies we will specify a tilted version
+of $p_K$ below.
+
+L.~Liu \cite{Lily} asks for a characterization of the measures
+\begin{equation}\label{weighted}
+ d\nu_K=|K|\,\phi\big(h_K/|K|^{1/n}\big)\,dp_K
+ \qquad(K=-K)
+\end{equation}
+and proves two sufficient conditions in the symmetric setting.
+The individual concentration bounds in that work are attributed
+there to a manuscript in preparation by Liu and Narayanan
+\cite[reference 39]{Lily}. Our comparison uses two nested spaces.
+Throughout, $\phi:(0,\infty)\to(0,\infty)$ is continuous and
+nonincreasing, with $0<\phi(\infty)\le\phi(0)<\infty$ in the
+sense of limits. Put
+\[
+ g(s)=1/\phi(e^s),\qquad a=g(-\infty),\quad b=g(+\infty).
+\]
+For a nonzero finite positive measure $\nu$ on the sphere set
+$P=\nu/\nu(\ssph)$ and write $P(E)=P(E\cap\ssph)$ for a linear
+subspace. Define
+\begin{equation}\label{AB}
+ A=\max_{E\ne0}\frac{aP(E)}{\dim E},\qquad
+ B=\min_{F\ne\R^n}\frac{b(1-P(F))}{n-\dim F}.
+\end{equation}
+The whole space is included on the left and the zero space
+on the right. Compactness of each Grassmannian and upper
+semicontinuity of subspace mass give attainment. Call a subspace
+$E$ \emph{split} if there is a complementary subspace $E'$ such
+that $\supp P\subset E\cup E'$. Complements need not be orthogonal.
+
+\begin{theorem}[Range of the weighted map]\label{range}
+Let $\nu$ be even. There is an origin-symmetric convex body
+satisfying \eqref{weighted} with $\nu_K=\nu$ precisely in the
+following cases.
+\begin{enumerate}
+\item $A<B$.
+\item $A=B$, and every proper nonzero subspace attaining either
+extremum in \eqref{AB} is split. If $a<b$, both endpoint values
+of $g$ must also be attained at finite arguments.
+\end{enumerate}
+For strictly decreasing $\phi$ there is exactly one solution
+when $A<B$ and none otherwise.
+\end{theorem}
+
+For constant weight the condition reduces to the classical
+subspace concentration criterion of B\"or\"oczky, Lutwak, Yang
+and Zhang \cite{BLYZ}. For $a<b$ and strictly decreasing
+$\phi$, one can equivalently require all strict comparisons
+\[
+ \frac{aP(E)}{\dim E}<
+ \frac{b(1-P(F))}{n-\dim F},\qquad 0\ne E\subseteq F\ne\R^n.
+\]
+Indeed if the maximizing $E$ is not contained in the minimizing
+$F$, subtraction on $E\cap F$ and $E+F$ gives
+$A/a\le B/b$, which implies strict separation for spanning data.
+Nonspanning data fail the displayed test by taking $E=F$ to be
+the span. The argument also covers $n=1$.
+
+\paragraph{Why two subspaces matter.}
+In $\R^3$ put total masses $0.48,0.31,0.21$ on the three pairs
+of coordinate normals, split evenly within pairs. Take
+$\phi(t)=(2+t)/(1+t)$, so $a=1/2$, $b=1$.
+Every individual line and plane satisfies strictly the bounds
+$1/2$ and $4/5$ of \cite[(6)--(7)]{Lily}. Yet the first axis
+and the plane of the first two axes give
+$A\ge0.24>0.21\ge B$. For masses $0.45,0.30,0.25$ the criterion
+gives existence and uniqueness. These data exceed both sufficient
+line bounds in \cite[Theorems 1.1--1.2]{Lily}.
+
+\subsection{An extension and the geometric input}
+
+On bodies containing the origin in their interiors put
+\[
+ \capv(K)=\min_{\xi\in\R^n}\int_K e^{\langle \xi,x\rangle}\,dx,
+ \qquad \xi_K=\arg\min_{\xi}\int_K e^{\langle \xi,x\rangle}\,dx .
+\]
+The integrand defines a coercive strictly convex integral in
+$\xi$. Its minimizer centers the tilted density. Write
+\[
+ p_K=(N_K)_\#\left(
+  \frac{\langle x,N_K(x)\rangle e^{\langle \xi_K,x\rangle}}
+       {n\capv(K)}\,d\mathcal H^{n-1}(x)\right).
+\]
+This is a probability by the divergence theorem and centering.
+It agrees with the preceding definition for symmetric bodies.
+The support of $p_K$ is the support of surface area measure, so
+it positively spans the space, i.e. is in no closed hemisphere.
+
+\begin{theorem}[Tilted version]\label{tilt}
+For data whose support positively spans, without assuming evenness,
+Theorem~\ref{range} holds on all bodies containing zero in their
+interiors with $|K|$ replaced throughout \eqref{weighted} by
+$\capv(K)$ and $p_K$ as just defined.
+\end{theorem}
+The tilt changes the nonsymmetric inverse problem. In particular
+this statement does not characterize ordinary cone-volume data
+at an arbitrary choice of origin.
+
+For a positive continuous $h$, let
+$[h]=\{x:\langle u,x\rangle\le h(u),\ u\in\ssph\}$.
+Our geometric input is the concavity of
+\begin{equation}\label{caplog}
+       w\longmapsto \log\capv([e^w]).
+\end{equation}
+For even $w$ this follows from logarithmic Brunn--Minkowski
+\cite{OAI}. For general $w$ we use the optimized version in
+Liu, Sun and Xiong \cite[Section 3]{LSX}. The passage from
+support data to redundant bounds follows by monotonicity.
+The corresponding first variation at $w=\log h_K$ in any
+continuous direction $f$ is $n\int f\,dp_K$, by the weighted
+Aleksandrov variation formula and minimization in $\xi$
+\cite[Section 2]{LSX}. Both facts in dimension one can also
+be obtained by applying them to a product with a fixed symmetric
+interval, since the optimized integrals multiply.
+We treat these previously posted results as mathematical inputs.
+
+\paragraph{Other results.}
+Section~\ref{forward} gives a converse test for preservation
+of log-concavity by integration over slabs. Sections~\ref{heavy}
+and \ref{marginals} apply it to inverse powers of convex
+potentials and to weighted marginals, in particular Question~19
+of \cite{CE}. Sections~\ref{dual} and \ref{pr} return to inverse
+problems in the presence of an ambient probability density.
+
+Section~\ref{sing-sec:singular} studies the singular homogeneous
+case. Here the rank budget of a subspace must also pay for the
+inverse powers whose entire row spaces it contains. The two
+appendices give separate rigidity results for Questions~15
+and 18 of \cite{CE}.
+
+\section{Rank and splitting}
+
+\begin{lemma}\label{rank}
+For every subspace $E$ of dimension $d$ one has
+$p_K(E)\le d/n$. Equality for $0<d<n$ forces a splitting of
+the normal support across $E$ and a complementary space.
+\end{lemma}
+\begin{proof}
+Put $P_0=\pi_E K$ and $C_z=\{y\in E^\perp:z+y\in K\}$.
+Shrink the projection by considering
+$K_t=K\cap\pi_E^{-1}(e^{-t}P_0)$ for $t\ge0$.
+The function $\log\capv(K_t)$ is concave, since one may impose
+the original bounds together with the extra projection bounds,
+whose logarithms are affine in $t$. Approximate the indicator
+of $E\cap\ssph$ from above by decreasing continuous functions
+$f_j$ between zero and one. The bodies $[h_K e^{-t f_j}]$
+converge to $K_t$ since every strict contraction about zero of $K_t$
+eventually satisfies all the bounds by compactness. The tangent
+inequality for \eqref{caplog} therefore gives
+\[
+       \log\capv(K_t)\le\log\capv(K)-nt\,p_K(E).
+\]
+Stretching back in $E$ gives a Hausdorff limit
+$P_0\times C_0$, since the fibers $C_z$ depend continuously
+on $z$ in the interior of $P_0$. This continuity follows from
+convexity by sandwiching the fiber at a nearby point between
+small enlargements and contractions of the original fiber.
+The optimized integral is continuous under such convergence
+by inner and outer dilation, and transforms by absolute
+determinant under invertible linear maps. Consequently
+\[
+ \lim_{t\to\infty} e^{dt}\capv(K_t)=\capv(P_0)\capv(C_0)>0.
+\]
+This proves the bound, and in the equality case
+$\capv(P_0)\capv(C_0)\le\capv(K)$.
+
+For the opposite inequality take $\eta=\xi_{C_0}$ and
+$F(z)=\int_{C_z} e^{\langle\eta,y\rangle}dy$.
+Pr\'ekopa's inequality gives log-concavity. If $v$ is a
+supergradient of $\log F$ at zero, test $\capv(K)$ with
+$(\xi_{P_0}-v,\eta)$. This gives
+$\capv(K)\le F(0)\capv(P_0)$. Hence equality forces
+$F(z)=F(0)e^{\langle v,z\rangle}$ on the interior.
+Equality in Pr\'ekopa--Leindler for any two interior fibers
+then makes them translates by Dubuc's theorem \cite{Dubuc}.
+The translates have equal volumes, so the inclusion of their
+Minkowski average into the intermediate fiber is equality.
+Their centroids vary affinely, and closure yields
+$K=\{z+Tz+y:z\in P_0,\ y\in C_0\}$ for a linear map $T$.
+The normals are supported on $E$ and the annihilator of the
+graph of $T$, as asserted.
+\end{proof}
+
+We use a product rule for splittings. Let the normal spaces
+$E_i$ form a direct sum, with dimensions $d_i$.
+The map $x\mapsto(\pi_{E_i}x)_i$ is invertible. Pull a product
+of bodies $K_i\subset E_i$ back by this map. The support function
+on each $E_i$ is $h_{K_i}$ and
+\begin{equation}\label{product}
+   \capv(K)=c_E\prod_i\capv(K_i),\qquad
+   p_K=\sum_i(d_i/n)p_{K_i},
+\end{equation}
+where $c_E$ is the absolute determinant of the inverse map.
+These formulas follow by change of variables, or by varying
+one factor at a time. In particular no orthogonality is needed.
+
+\section{Proof of the range theorems}
+
+Use the common notation $\capv,p_K$ and restrict all bodies and
+variations to be even in the symmetric problem. First normalize
+$\capv(K)=1$. The inverse equation for the probability $P$ becomes
+\begin{equation}\label{balance}
+    g(\log h_K)\,dP=n\lambda\, dp_K .
+\end{equation}
+Once this holds, multiplying $K$ by
+$(n\lambda\,\nu(\ssph))^{1/n}$ gives the required total measure.
+By Lemma~\ref{rank}, integrating \eqref{balance} on a subspace
+and on the complement of a subspace gives
+$A\le\lambda\le B$.
+
+Suppose $A=B$ and $a<b$. For maximizing $E$ and minimizing $F$,
+if $k=\dim E-\dim(E\cap F)>0$, then
+\[
+  Ak/a\le P(E)-P(E\cap F)\le P(E+F)-P(F)\le Bk/b .
+\]
+This is impossible. Hence $E\subseteq F$, and both are proper
+and nonzero. All the inequalities in the mass comparison are
+equalities. Thus $p_K(E)=\dim E/n$, $p_K(F)=\dim F/n$,
+$g=a$ on the data in $E$ and $g=b$ on those outside $F$,
+almost everywhere. Both masses are positive. Lemma~\ref{rank}
+proves necessity including the plateau requirements.
+For $a=b$, equality forces $p_K=P$ and the same lemma applies.
+
+\subsection{Two variational problems}
+
+Let $\psi(s)=\int_0^s g(r)\,dr$. For a positive finite measure $M$
+with positively spanning support in a space of dimension $d$,
+define
+\[
+ J_M(K)=\int\psi(\log h_K)\,dM,\qquad
+ A_M=\max_{E\ne0}\frac{aM(E)}{\dim E},\qquad
+ B_M=\min_{F\ne\R^d}\frac{b M(S^{d-1}\setminus F)}{d-\dim F}.
+\]
+\begin{lemma}\label{var}
+If $A_M<\lambda<B_M$, there exists a body satisfying
+$g(\log h_K)dM=d\,\lambda\,dp_K$ (here $d\,\lambda$ denotes
+dimension times the number $\lambda$).
+If $g$ is constant, the same assertion holds with
+$\lambda=aM(S^{d-1})/d$ under the strict bounds
+$M(E)<(\dim E)M(S^{d-1})/d$ on all proper nonzero subspaces.
+For $A_M<B_M$ there is also a solution with $\capv(K)=1$
+and $\lambda$ determined by the solution.
+\end{lemma}
+\begin{proof}
+For fixed $\lambda$ minimize
+\[
+                 J_M(K)-\lambda\log\capv(K).
+\]
+For the constrained problem minimize $J_M$ with $\capv=1$.
+In the constant case the first objective is scale invariant,
+so impose the same normalization.
+
+Here are compactness details. Take the maximal volume ellipsoid
+in $K\cap(-K)$, with successive log semiaxes
+$l_1\le\cdots\le l_d$. We have
+\begin{equation}\label{approx}
+                 \log\capv(K)=\sum_i l_i+O_d(1).
+\end{equation}
+After mapping the ellipsoid to the unit ball, the lower bound
+follows by integrating on the ball. For the upper bound,
+John's theorem gives $K\cap(-K)\subset\sqrt d\,B_2^d$ in these
+coordinates. By polarity $\operatorname{conv}(K^\circ\cup -K^\circ)$
+contains $B_2^d/\sqrt d$. Choose $d$ vectors in $K^\circ$,
+each with distance at least $1/\sqrt d$ from the span of its
+predecessors by taking a supporting direction orthogonal to that
+span. Use their sum as the tilt and enlarge $K$ to the intersection
+of their one-sided unit halfspaces. The resulting integral is
+at most $e^d d^{d/2}$ by change of variables. This proves
+\eqref{approx}.
+
+Consider a sequence with $R=\max_i|l_i|\to\infty$.
+After passing to a subsequence take limiting orthonormal axes
+and $s_i=\lim l_i/R$. Let $E_i$ be the span of the first $i$
+limiting axes. For $u\in E_i\setminus E_{i-1}$ the ellipsoid
+lower bound gives $\liminf\log h_K(u)/R\ge s_i$.
+Since $\log h_K\ge-R$ everywhere, Fatou gives
+\[
+ \liminf J_M(K)/R\ \ge\
+ \sum_i M(E_i\setminus E_{i-1})
+       \big[b(s_i)_+-a(-s_i)_+\big].
+\]
+Subtract $\lambda\sum s_i$. In the positive part write the
+increasing sequence $(s_i)_+$ as a sum of nonnegative multiples
+of terminal blocks. Each block $\{k+1,\ldots,d\}$ contributes
+$bM(S^{d-1}\setminus E_k)-\lambda(d-k)>0$ per unit coefficient.
+In the negative part use initial blocks, with contribution
+$\lambda k-aM(E_k)>0$. For the constrained problem choose any
+interior $\lambda$, since $\sum s_i=0$. In the constant case
+only the whole block has zero cost and $\sum s_i=0$ excludes
+a nonzero constant sequence. As $\max|s_i|=1$, the lower
+bound after subtraction is strictly positive in every case.
+
+It remains possible that only the outer radius diverges.
+When all $l_i$ are bounded, an escaping point has a limiting
+direction along a subsequence. A positive mass of normals pairs
+with that direction by a fixed positive amount. The integral
+$J_M$ then diverges while $\log\capv$ stays bounded.
+Consequently sublevel sets of interest have a uniform inner
+ball and a uniform outer ball. Blaschke selection and continuity
+give a minimizer.
+
+Vary $K$ by $[h_K e^{tf}]$. Its support function is bounded
+above by the prescribed data, and $\psi$ is increasing. Hence
+using the prescribed data in $J_M$ still gives a minimum at
+$t=0$. Differentiate from both sides with \eqref{caplog}.
+For fixed $\lambda$ this gives the asserted measure equation.
+In the constrained case first divide by the $d$th root of the
+new optimized integral. Differentiation gives
+$d\,\lambda=\int g(\log h_K)dM$. Even continuous tests suffice
+for even measures.
+\end{proof}
+
+This proves sufficiency for $A<B$. For uniqueness in the
+strictly decreasing case, work in the variables $w=\log h$
+with the convex constraint $\log\capv([e^w])\ge0$.
+Every normalized solution minimizes $\int\psi(w)dP$ on this
+set by the tangent inequality for \eqref{caplog}, followed by
+\eqref{balance} and convexity of $\psi$. Strict convexity forces
+agreement on $\supp P$ for any two solutions. A body is determined
+by its support numbers on the support of its surface area measure.
+Indeed intersecting those halfspaces produces a bounded enlargement
+with the same first mixed volume against the original body, so
+Minkowski's first inequality gives equality of volumes.
+Equation \eqref{balance} now fixes the final scale.
+
+\subsection{Building the boundary solutions}
+
+For constant weight, split at any tight proper nonzero subspace
+and its support complement. Each restricted measure, divided
+by its mass, inherits the classical dimension bounds. A tight
+subspace of one factor is tight in the original problem and
+splits in that factor by intersecting the given complement with
+the factor. Positive spanning descends under a direct split.
+Thus by finite recursion Lemma~\ref{var} and \eqref{product}
+solve this case. This argument also applies in dimension one.
+
+Let $a<b$, $A=B=\lambda$. Take a maximizing $E$ of largest
+dimension and a minimizing $F$ of smallest dimension, so
+$E\subseteq F$. Splitting gives a direct decomposition of
+the normal space
+\[
+                E\oplus H\oplus G,\qquad F=E\oplus H,
+ \qquad \supp P\subset E\cup H\cup G .
+\]
+In fact take $G$ to be a support complement to $F$ and $H$
+to be the intersection of $F$ with a support complement to $E$.
+Let $P_D$ denote restriction to a summand $D$ without
+renormalization. On $E$, $aP_E(E)=\lambda\dim E$ and
+$aP_E(J)\le\lambda\dim J$. On $G$,
+$bP_G(G)=\lambda\dim G$ and
+$bP_G(J)\le\lambda\dim J$, the latter by using $F+J$ in
+the minimum defining $B$. Tight subspaces of $E$ split by
+maximality of their ratio. For a tight $J\subset G$, $F+J$
+is a minimizing subspace. Intersect its support complement
+with $G$ to obtain a complement to $J$ in $G$. To justify
+the dimension here, the support outside $F+J$ lies in $G$
+and spans the chosen complement, since the total support spans.
+The same reasoning applies to restrictions in the constant case.
+
+Use the constant case on $E,G$ with respective constants $a,b$.
+For $H\ne0$, one has
+$A_{P_H}<\lambda<B_{P_H}$. Indeed an equality in the upper
+mass bound for a nonzero $J\subseteq H$ would enlarge $E$ to
+$E+J$ with unchanged maximizing ratio. Equality in the lower
+bound for the complement of $J\subsetneq H$ would shrink $F$
+to $E+J$ with unchanged minimizing ratio. The weak inequalities
+follow from the same comparisons. Apply the fixed multiplier
+part of Lemma~\ref{var} to $H$.
+
+Assemble the product using \eqref{product}. Shrink the $E$
+body so that $g=a$ on all its normal directions and enlarge
+the $G$ body so that $g=b$ on all of its directions.
+Both are possible since the endpoint values are attained.
+Taking the first scale sufficiently small allows the second
+scale to enforce $\capv=1$ exactly. The middle scale stays
+fixed. This gives \eqref{balance} and proves both range theorems.
+
+\section{An exact test using bases}\label{forward}
+
+The preceding inverse problem controls how much mass can be
+assigned to directions in a subspace. The same restriction has
+a forward form. Write $v_1,\ldots,v_m$ for nonzero vectors
+spanning $\R^n$. A basis $I$ is a set of $n$ indices with
+independent vectors. For $r_i>0$ put
+\[
+  D(r)=\{x:|\langle v_i,x\rangle|\le r_i,\ 1\le i\le m\}.
+\]
+\begin{theorem}[Universal rescaling test]\label{basis}
+Let $q,r_i$ be positive functions of a variable $z$ in a convex
+parameter domain. The following conditions are equivalent.
+\begin{enumerate}
+\item For every choice of constants $c_i>0$, the function
+$z\mapsto q(z)|D((c_i r_i(z))_i)|$ is log-concave.
+\item For every basis $I$, the function
+$z\mapsto q(z)\prod_{i\in I}r_i(z)$ is log-concave.
+\end{enumerate}
+The same equivalence holds for one-sided constraints with
+positively spanning normals if volume is replaced by $\capv$.
+\end{theorem}
+
+\begin{proof}
+Put $H(w)=\log |D(e^w)|$ in the symmetric case, with componentwise
+exponentials. In the one-sided case take log optimized integral
+instead. The function is finite, concave by \eqref{caplog}, and
+nondecreasing in each argument. At every $w$ a supergradient
+$p$ exists. Its entries are nonnegative and $\sum p_i=n$ by
+common scaling. For any index set $J$,
+\begin{equation}\label{base}
+                \sum_{i\in J}p_i\le\rank\{v_i:i\in J\}.
+\end{equation}
+Indeed, decreasing those $w_i$ by $t>0$ leaves room for a
+symmetric box with radii $c e^{-t}$ in the span of those
+normals and $c$ in the orthogonal complement, for fixed small
+$c>0$. Its volume lower bounds even the optimized integral.
+Compare with the supporting affine upper bound and send
+$t\to\infty$.
+
+The vectors satisfying these constraints are convex combinations
+of basis indicators. For completeness, sort any real coefficients
+in decreasing order. By summation by parts, their scalar product
+with $p$ is bounded above by using the rank of each prefix in
+place of its cumulative mass. The greedy independent set attains
+all those ranks and ends as a basis. Separation proves the claim.
+Thus $H$ is an infimum of affine functions with slopes in this
+convex hull. After substituting $w_i=\log c_i+\log r_i(z)$
+and adding $\log q(z)$, every such function is concave under
+condition 2. Taking the infimum preserves concavity.
+
+For necessity fix a basis and let the other constants tend to
+infinity. For symmetric slabs the limiting volume is a positive
+constant times the product of the basis widths. For one-sided
+constraints change variables to the basis coordinates. On the
+limiting orthant $x_i\le r_i$, the infimum of the exponential
+integrals equals $e^n\prod r_i$, as is seen by optimizing
+separately. The optimized integrals converge to this number
+apart from the fixed Jacobian. They are bounded above by it
+and bounded below by the optimized integrals on boxes
+$\prod[-M,r_i]$ for any fixed sufficiently large $M$ once the
+other constraints are loose. The one-dimensional minima converge
+by compactness of minimizing tilts on a fixed inner interval
+and monotone convergence on each fixed box. Take pointwise
+limits in the log-concavity inequality.
+\end{proof}
+
+The theorem permits positive curvature in some individual log
+widths. The cost of this curvature need only be paid on independent
+sets of normals. For instance, suppose that some widths form a
+group on a subspace of dimension $d$ and each of their logarithms
+minus a common nonnegative-curvature function $k$ is concave.
+A term $-dk$ in the logarithm of the outside density suffices,
+regardless of the number of constraints in the group. The same
+argument works for several, possibly overlapping, spans of groups
+of indices.
+
+\section{Heavy-tailed factors and a sharp change of variable}
+\label{heavy}
+
+Let $A_i:\R^n\to\R^{d_i}$ be surjective linear maps,
+$V_i:\R^{d_i}\to(0,\infty)$ finite even convex functions,
+and $W$ a finite even convex function. Define
+\begin{equation}\label{bd}
+       \beta_d=\frac{d+\sqrt{d^2+4d}}2\in(d,d+1).
+\end{equation}
+
+\begin{theorem}\label{mainheavy}
+For $\beta_i\ge\beta_{d_i}$, the measure
+\begin{equation}\label{weight}
+ d\mu(x)=e^{-W(x)}\prod_{i=1}^k V_i(A_ix)^{-\beta_i}\,dx
+\end{equation}
+satisfies the logarithmic Brunn--Minkowski inequality on symmetric
+convex bodies. More precisely the function
+\[
+ (w,b)\ \longmapsto\
+ \int_{D(e^w)} e^{-W(x)}
+       \prod_i V_i(e^{b_i} A_ix)^{-\beta_i}\,dx
+\]
+is jointly log-concave. Independent dilations of any finite
+number of even log-concave factors are allowed as well.
+The spans $\operatorname{im}A_i^\top$ can overlap arbitrarily.
+\end{theorem}
+
+For example, the result applies to any product of factors
+$(1+|\langle v_i,x\rangle|)^{-\beta_i}$ with
+$\beta_i\ge(1+\sqrt5)/2$, even with linearly dependent
+directions. The negative logarithm of an individual factor
+is concave along a positive ray. This example lies outside
+the usual log-concave density setting.
+
+\begin{proof}
+First suppose the potentials are maxima of finitely many
+affine functions, including their reflections. Include their
+minimum at zero as a constant bound. For one factor of rank $d$
+write its potential as
+$V(y)=\max_j(c_j+|\langle v_j,y\rangle|)$, with the constant
+treated separately. Use the layer identity
+\[
+ V(y)^{-\beta}=\beta\int_{V(y)}^\infty s^{-\beta-1}ds .
+\]
+Make the change $s=t^{-\rho}$ with $\rho\ge1$.
+Up to a constant the new density is $t^{\rho\beta-1}$ on
+$0<t<V(0)^{-1/\rho}$. The resulting slab widths in $x$ are
+$e^{-b}(t^{-\rho}-c_j)$ with normals $A^\top v_j$.
+For any real $c<s$, putting $\alpha=s/(s-c)$ gives
+\begin{equation}\label{curve}
+ t^2\frac{d^2}{dt^2}\log(t^{-\rho}-c)
+   =\rho(1+\rho)\alpha-\rho^2\alpha^2
+   \le (1+\rho)^2/4 .
+\end{equation}
+Each basis uses at most $d$ of these widths. Thus the product
+test in Theorem~\ref{basis} holds in this variable provided
+\begin{equation}\label{cost}
+          \rho\beta-1\ge d(1+\rho)^2/4 .
+\end{equation}
+Minimizing the required $\beta$ gives
+$\rho=\sqrt{1+4/d}$ and \eqref{bd}.
+
+Use a separate variable for each factor. For an exponential
+weight $e^{-W}$ use the layer $e^{-s}ds$ on $s>W(0)$,
+giving widths $e^{-b}(s-c_j)$ with concave logarithms.
+The variables $w,b$ enter all log widths affinely. There
+are no mixed second derivatives in any log basis product.
+Theorem~\ref{basis} gives joint log-concavity before integrating
+in the level variables. Pr\'ekopa's theorem gives the result.
+Increasing finite maxima of supporting affine functions, paired
+with their reflections, approximate the given potentials.
+Dominated convergence on bounded slabs completes the first
+assertion about the integrals.
+
+Finally approximate the defining supports of two symmetric
+bodies $K,L$ by common finite nested direction sets with dense
+union. Use continuity from above to obtain
+\begin{equation}\label{logbm}
+  \mu([h_K^{1-\lambda}h_L^\lambda])\ge
+             \mu(K)^{1-\lambda}\mu(L)^\lambda .
+\end{equation}
+In particular $\mu(e^t K)$ is log-concave in $t$, the scalar
+(B) property.
+\end{proof}
+
+\subsection{Optimality within the scalar layer method}
+
+The constant in \eqref{bd} is forced if a single scalar
+reparametrization must work before integration for every affine
+offset. This distinction matters for $d<\beta<\beta_d$.
+
+\begin{proposition}\label{clock}
+Let $\beta>0$. Suppose $s=s(t)$ is a smooth change of variable onto $(0,\infty)$
+with nonzero derivative. Assume
+\[
+     |s'|s^{-\beta-1}(s-c)^d
+\]
+is log-concave wherever $s>\max(c,0)$, for every real $c$.
+Then $\beta\ge\beta_d$.
+\end{proposition}
+\begin{proof}
+Put $z=\log s$, $p(z)=|dz/dt|$ and $l=(\log p)'$ with
+derivative in $z$. For a function $F(z)$ the second $t$
+derivative divided by $p^2$ is $F''+l F'$.
+Applying this to $\log p-\beta z+d\log(e^z-c)$ and taking
+the supremum over $\alpha=e^z/(e^z-c)>0$ yields
+\begin{equation}\label{ric}
+          l'+l^2-\beta l+\tfrac d4(1+l)_+^2\le0 .
+\end{equation}
+For $0<\beta<\beta_d$, the function
+$Q(l)=l^2-\beta l+\tfrac d4(1+l)_+^2$ is strictly positive.
+For $l>0$ this follows by minimizing
+$l+d(1+l)^2/(4l)$, and for $l\le0$ it is immediate.
+The integral of $1/Q$ over the line is finite, whereas
+\eqref{ric} forces $\int_0^{l(z)}dr/Q(r)$ to decrease at
+speed at least one on the entire real line. This is impossible.
+Here and throughout the inverse power exponents are positive.
+\end{proof}
+
+The necessity applies also if one begins each level integral
+at an arbitrary positive minimum below the tested level and
+uses the same change of variable. Taking a rank-$d$ family of
+independent equal-offset constraints recovers the scalar test.
+We make no claim of failure of \eqref{logbm} below \eqref{bd}.
+
+\section{Power marginals of both signs}\label{marginals}
+
+Let $\mu$ have continuous positive even density nonincreasing
+on rays, and satisfy \eqref{logbm}. These assumptions hold for
+\eqref{weight}, including $k=0$. The finite-slab form of
+\eqref{logbm} follows by monotonicity on redundant data.
+
+\begin{lemma}\label{powerlift}
+Let $G$ be positive, continuous and coordinatewise nondecreasing
+on the positive orthant, let $\log G(e^w)$ be concave, and
+suppose $G(cr)\le c^D G(r)$ for $c\ge1$ and fixed $D>0$.
+Then $G^{1/D}$ is concave.
+\end{lemma}
+\begin{proof}
+Every supporting slope of the log function is nonnegative
+and has sum at most $D$, by comparing with common negative
+increments. Exponentiating the supporting affine functions
+after division by $D$ represents $G^{1/D}$ as the infimum
+of positive multiples of geometric means with weights summing
+to at most one. These are concave by adjoining the constant
+coordinate one with the missing weight.
+\end{proof}
+
+Applied to $G(r)=\mu(D(r))$, with $D=n$ by the density assumption,
+this gives the dimensional Brunn--Minkowski inequality
+\begin{equation}\label{DBM}
+ \mu((1-\lambda)K+\lambda L)^{1/n}\ge
+ (1-\lambda)\mu(K)^{1/n}+\lambda\mu(L)^{1/n}.
+\end{equation}
+Use a common dense set of normals as in \eqref{logbm}.
+Open or unbounded symmetric convex sets of positive measure
+follow by inner approximation.
+
+\begin{theorem}[Power marginals]\label{pm}
+Let $\Omega\subset\R^m\times\R^n$ be convex with symmetric
+sections $\Omega_t$. Assume the integrals below are positive
+and finite on the parameter domain in question.
+\begin{enumerate}
+\item For jointly concave positive functions $\Phi_j$ even in
+$x$, and arbitrary real $\gamma_j>0$, the function
+\[
+  t\longmapsto
+  \left(\int_{\Omega_t}\prod_j\Phi_j(t,x)^{\gamma_j}\,d\mu(x)
+  \right)^{1/(n+\sum_j\gamma_j)}
+\]
+is concave.
+\item For a jointly convex positive function $\Phi$ even in
+$x$, and $\beta>n$, the function
+\[
+ t\longmapsto
+ \left(\int_{\Omega_t}\Phi(t,x)^{-\beta}\,d\mu(x)
+ \right)^{-1/(\beta-n)}
+\]
+is convex. This part requires only \eqref{DBM}.
+\end{enumerate}
+\end{theorem}
+The second assertion with a log-concave even background is
+Question~19 in the cited version of \cite{CE}. Lebesgue measure
+with $\Omega_t=tK$, $t>0$, and all the functions equal to $t$
+shows the sharp powers by scaling.
+
+\begin{proof}
+For part 1 use the hypograph variables $y_j>0$ with
+$y_j<\Phi_j(t,x)$ and the product measure
+$d\mu(x)\prod_j\gamma_j y_j^{\gamma_j-1}dy_j$.
+For a finite outer description of a section, consider constraints
+\begin{equation}\label{layerslab}
+ |\langle v_i,x\rangle|+\sum_j b_{ij}y_j\le h_i,\qquad
+ b_{ij}\ge0 .
+\end{equation}
+Include auxiliary box constraints so all sections are bounded.
+Let $G(h)$ be the resulting mass for arbitrary positive $h_i$.
+It is positive and nondecreasing. With $h_i=e^{w_i}$ and
+$y_j=e^{s_j}$ the remaining slab widths have logarithms
+\[
+    w_i+\log\left(1-\sum_j b_{ij}e^{s_j-w_i}\right)
+\]
+jointly concave on the convex domain of positivity.
+Zero normals give just domain conditions. The finite-slab
+log inequality and monotonicity give a log-concave inner mass.
+The remaining layer density is exponential of an affine function
+of $s$. Pr\'ekopa's theorem gives log-concavity in $w$.
+Direct dilation gives the hypothesis of Lemma~\ref{powerlift}
+with $D=n+\sum_j\gamma_j$.
+
+To pass to the original sets, take the closed downward
+hypograph in $y$, allowing all negative heights, and intersect
+with the positive orthant only when integrating. Its supporting
+halfspaces have nonnegative $y$ coefficients. Reflection in $x$
+pairs them as in \eqref{layerslab}, with $h_i$ affine in $t$.
+One can work separately at two parameter values since
+the Minkowski average of their downward hypographs is contained
+in the intermediate one. For clarity, truncate $x$ and the
+upper heights by boxes first and close each endpoint hypograph.
+Each closure is a compact convex set plus the negative $y$
+orthant. Its support is continuous on the unit directions
+with $b\ge0$. Use the same finite nested dense normals for
+both endpoints; the interpolated bounds converge to the support
+of their Minkowski average. The positive-volume sections have
+positive support in the relevant nonzero directions since they
+contain a neighborhood of $(0,0)$ before imposing $y>0$.
+Continuity from above, null boundaries, and then increasing the
+boxes prove the assertion, including at parameter endpoints.
+
+For part 2 put
+\[
+ H(t,s)=\mu\{x\in\Omega_t:\Phi(t,x)\le s\}^{1/n}.
+\]
+It is concave on its positive domain by \eqref{DBM} and convexity
+of the epigraph. The layer integrand $F(t,s)=H(t,s)^n s^{-\beta-1}$
+satisfies
+\[
+    F^{-1/(\beta+1-n)}
+      =s\left(H/s\right)^{-n/(\beta+1-n)} .
+\]
+This is convex by the perspective of a convex decreasing function.
+The one-dimensional Borell--Brascamp--Lieb inequality
+\cite{BL} in $s$ adds one to the reciprocal concavity parameter,
+taking $-(\beta+1-n)$ to $-(\beta-n)$. Since
+$\beta\int_0^\infty F(t,s)ds$ is the desired integral, the
+proof is complete.
+\end{proof}
+
+For an even log-concave measure on a proper subspace one may
+restrict to its linear support, and truncate or approximate the
+potential by finite convex potentials there. More explicitly,
+on a fixed bounded set use increasing maxima of affine minorants
+of the lower semicontinuous convex potential with a constant
+minorant and their reflections, then remove the bounded
+truncation. This proves \eqref{logbm} and the preceding
+inequalities for such measures, with the smaller support
+dimension in place of $n$ whenever positive. The stated ambient
+powers follow by composing with concave powers for part 1 and
+convex increasing powers for part 2. A mass at zero is immediate.
+
+\paragraph{A converse for a single exponent.}
+For each fixed $\beta>n$ the negative-power conclusion for all
+such sections and functions is equivalent to \eqref{DBM}.
+To see the reverse implication, let $\Omega_t=(1-t)K+tL$ for
+$0\le t\le1$ and choose $\Phi$ independent of $x$ and affine
+in $t$, with values $\mu(K)^{1/n}$ and $\mu(L)^{1/n}$ at
+the endpoints. The marginal in part 2 is now
+$\Phi(t)^{\beta/(\beta-n)}\mu(\Omega_t)^{-1/(\beta-n)}$.
+Its endpoint chord is exactly $\Phi(t)$, so convexity gives
+\eqref{DBM}. In particular the implication used for Question~19
+needs no smoothness or spectral estimate beyond the known
+dimensional inequality.
+
+\section{A range theorem and a converse for ambient densities}\label{dual}
+
+The subspace argument returns in a second inverse problem.
+The weight here is a density on the ambient space, distinct
+from the support weight in \eqref{weighted}. All bodies are
+origin symmetric in this and the next section. For an even
+probability $\mu=f\,dx$ with positive continuous density and
+$p\ge0$ use the convention
+\[
+ S_{\mu,p}(K)=(N_K)_\#\big(
+       h_K(N_K)^{1-p}f\,d\mathcal H^{n-1}|_{\partial K}\big),
+ \qquad T_p(K)=S_{\mu,p}(K)/\mu(K).
+\]
+There is no factor $1/n$. Put $U_0(r)=\log r$ and
+$U_p(r)=r^p/p$ for $p>0$. For $0<\lambda<1$ define
+\[
+ M_p(K,L)=[U_p^{-1}((1-\lambda)U_p(h_K)+\lambda U_p(h_L))].
+\]
+
+For $p=0$ impose two additional assumptions.
+\begin{enumerate}
+\item The density is a positive mixture
+$f(x)=\int\ind_C(x)\,d\tau(C)$ of indicators of symmetric convex
+bodies, with positive mixing mass on bodies contained in any
+given ball about zero.
+\item Densities of orthogonal projections of $\mu$ are uniformly
+bounded over nonzero subspaces, including the full space.
+\end{enumerate}
+These hold for every positive continuous even quasi-concave
+probability density with unique maximum at zero. Indeed use
+its closed superlevel sets, which are bounded at positive levels
+by integrability and convexity. Levels near the maximum give
+arbitrarily small bodies. Above a fixed intermediate level the
+bodies are uniformly bounded. Below it they contain a fixed ball.
+For these latter bodies, the volume of any fiber over a $d$-space
+is bounded by a constant times the full volume. To see this,
+take the half-sum of that fiber and a $d$-ball in the fixed
+ball, parallel to the projection space. Integration over levels
+proves the projection bound. Finite mixtures of such densities
+also qualify, even when their superlevel sets are no longer convex.
+
+\begin{theorem}[Range and uniqueness]\label{equiv}
+Under the preceding assumptions the range of $T_p$ consists
+of all even finite positive spanning measures $\sigma$ subject
+only, when $p=0$, to
+\begin{equation}\label{strictsub}
+       \sigma(E)<\dim E\qquad(0\ne E\subseteq\R^n).
+\end{equation}
+For each $p$ the following are equivalent.
+\begin{enumerate}
+\item $T_p$ is injective.
+\item For every $K\ne L$,
+\begin{equation}\label{tangentgeneral}
+ \log\mu(L)<\log\mu(K)+
+       \int (U_p(h_L)-U_p(h_K))\,dT_p(K).
+\end{equation}
+\item $\mu(M_p(K,L))>\mu(K)^{1-\lambda}\mu(L)^\lambda$
+for every $K\ne L$ and every $0<\lambda<1$.
+\end{enumerate}
+In this case $T_p$ is a homeomorphism onto the indicated range
+in the Hausdorff and weak topologies. Injectivity on polytopes
+alone implies the non-strict version of statement 3 for all bodies.
+\end{theorem}
+
+Thus the image is fixed throughout a class containing every
+probability proportional to $V^{-\beta}$ for $V$ positive, even
+and strictly convex and $\beta>n$. Within this class, strict
+logarithmic Brunn--Minkowski is precisely a uniqueness question.
+
+\begin{proof}
+Every image spans by positivity of the density. For $p=0$,
+at each common regular point of $\partial K$ and
+$\partial(K\cap C)$ the outer normals agree. Consequently
+\[
+ S_{\mu,0}(K)(E)
+ \le n\int |K\cap C|\,p_{K\cap C}(E)\,d\tau(C)
+ \le (\dim E)\mu(K)
+\]
+by Fubini and the symmetric rank bound \cite{BLYZ}, also
+proved in Lemma~\ref{rank}. The first upper estimate can
+omit all $C\subset\operatorname{int}K$ since they contribute
+nothing to the left side. This gives strictness in the final
+bound for every nonzero $E$.
+
+For prescribed data in the proposed range minimize
+\begin{equation}\label{free}
+    \mathcal F_\sigma(K)=\int U_p(h_K)\,d\sigma-\log\mu(K).
+\end{equation}
+For $p>0$ the two terms are nonnegative. Spanning bounds the
+outer radius on sublevels, and a positive lower bound on mass
+bounds the inradius from below by absolute continuity and
+compactness of directions. For $p=0$ take a John ellipsoid of
+$K$ with ordered log semiaxes $l_1\le\cdots\le l_n$. Projecting
+onto the span of the axes with negative logs gives
+\[
+       -\log\mu(K)\ge\sum_i(-l_i)_+-O(1).
+\]
+If $R=\max|l_i|\to\infty$, pass to limiting axes with initial
+spans $E_i$ and put $s_i=\lim l_i/R$. The same lower bound as
+in Lemma~\ref{var} gives
+\[
+ \liminf\mathcal F_\sigma(K)/R\ge
+    \sum_i s_i\sigma(E_i\setminus E_{i-1})+\sum_i(-s_i)_+ .
+\]
+This is strictly positive. Each negative initial block of length
+$i$ costs $i-\sigma(E_i)$ per unit and each positive terminal
+block costs $\sigma(\ssph\setminus E_{i-1})$ if it starts at $i$.
+Compactness proves attainment in both cases.
+
+Use continuous even perturbations of $U_p(h_K)$ as prescribed
+data, applying $U_p^{-1}$ before forming the body. The objective
+using the prescribed data is at least the objective using the
+actual supports, with equality at zero. Weighted Aleksandrov
+variation \cite{LLT} gives derivative $\int z\,dT_p(K)$ for
+the log mass in direction $z$, since $(U_p^{-1})'=h_K^{1-p}$
+at the corresponding argument. Thus every minimizer has
+$T_p(K)=\sigma$, proving surjectivity.
+
+Here is a direct justification of the variation for continuous
+densities. At radial direction $v$ the radius is the minimum
+of $h(u)/\langle u,v\rangle$ over positive denominators.
+For $h=h_K$, almost every $v$ has a unique minimizer, the
+normal at the radial point. For small perturbations all
+minimizing denominators are uniformly bounded away from zero,
+by inner and outer ball bounds. Differentiating the minimum
+at a unique minimizer gives logarithmic radius derivative
+$z(u)h_K(u)^{-p}$. The difference quotients are bounded,
+so differentiation in polar coordinates followed by radial
+projection gives exactly the formula above.
+
+Now suppose $T_p$ is injective. For $\sigma=T_p(K)$ the
+unique minimizer must be $K$, giving \eqref{tangentgeneral}.
+Apply that inequality at $M_p(K,L)$ to both endpoints, taking
+equality if an endpoint equals the intermediate body. The
+weighted sum of the two increments integrates to zero. Indeed
+the imposed support bound is attained in the normal direction
+at every regular boundary point of the intermediate body.
+Some constraint is active by compactness, and the supporting
+normal is unique there. This gives statement 3. Conversely,
+the log mass of the prescribed interpolating data is concave
+in $\lambda$ by monotonicity and statement 3, and strictly
+above its endpoint chord for $K\ne L$. Its derivative at
+zero gives \eqref{tangentgeneral}. Adding the two strict
+tangent inequalities in opposite orders precludes equal images.
+For polytopes, finite support of the prescribed data forces
+every minimizing body to be a polytope by reconstruction from
+surface area support. Thus under polytopal injectivity we obtain \eqref{tangentgeneral} for every
+polytopal $K$ and arbitrary $L$ by minimization. Approximate
+$K$ by polytopes and pass to the non-strict inequality before
+applying it at the intermediate body.
+
+For clarity, $T_p$ is weakly continuous by weak continuity of
+surface area and normal-position measures of convex bodies,
+or by radial parametrization. In the latter proof the radial
+functions converge uniformly, the normals converge almost
+everywhere by uniqueness at regular points of the limit,
+and $\langle x,N_K\rangle\,d\mathcal H^{n-1}$ pulls back to
+the $n$th power of the radial function times spherical measure.
+Compactness of the minimizing bodies above is uniform for
+$\sigma_j\to\sigma$ in the range. Indeed for $p=0$ the lower
+bound from the ellipsoid still holds for $u_j\to u$ in place
+of a fixed $u$, since the relevant limiting axial component
+is nonzero. Apply Fatou after coupling the normalized data to
+converge almost surely, with total masses converging separately.
+For $p>0$ the uniform outer bound follows from the limiting
+spanning condition. Comparison with a fixed ball and uniqueness
+therefore give continuity of the inverse.
+\end{proof}
+
+\paragraph{Arbitrarily many preimages.}
+Let $\gamma$ be standard Gaussian, $Q=[-1,1]^n$ and
+$G(r)=\gamma(rQ)$. Mix equal weights of $k$ centered spherical
+Gaussians with standard deviations $1,R,\ldots,R^{k-1}$. On
+$rQ$, $T_0$ is uniform on the coordinate pairs with total
+\[
+ b_R(r)=\frac{\sum_{j=0}^{k-1}(r/R^j)G'(r/R^j)}
+                   {\sum_{j=0}^{k-1}G(r/R^j)} .
+\]
+At $r=R^i$ this tends to $G'(1)/(i+G(1))>0$ for $0\le i<k$.
+At $r=R^{i+1/2}$ it tends to zero for the same indices.
+Choose a positive level below all the first limits. For large
+$R$ there are at least $2k-1$ distinct cubes at this level.
+The density is smooth and strictly decreasing radially. The
+rank criterion alone therefore gives no bound on multiplicity.
+
+\section{The complete family at fixed background mass}\label{pr}
+
+Return to the density in Theorem~\ref{mainheavy}. Normalize
+\eqref{weight} to a probability $\mu=f\,dx$ and assume that
+either $W$ is strictly convex, or some $V_i$ is strictly
+convex with $d_i=n$. No differentiability is required.
+Examples include a nondegenerate Gaussian and the probability
+proportional to $(1+\sqrt{1+|Tx|^2})^{-\beta}$ for $T$ invertible
+and $\beta\ge\beta_n$. In both cases the other factors in
+Theorem~\ref{mainheavy} are allowed. The layer representation
+in that theorem is a mixture as in Section~\ref{dual}, since
+the strictly convex factor alone provides arbitrarily small
+level sets. The projection bounds also hold, as detailed below.
+
+Fix an even spanning probability $P$ on the sphere and set
+$J_p(t)=U_p(e^t)$. For $s<0$ put
+\begin{equation}\label{profile}
+ H_p(s)=\inf_{\log\mu(K)\ge s}\int J_p(\log h_K)\,dP .
+\end{equation}
+For comparison, Langharst, Liu and Tang \cite[Theorem 1.4]{LLT}
+give a prescribed-mass existence theorem for rotationally invariant
+weights, with a strict subspace condition for $p=0$. We use
+strict logarithmic interpolation to handle every spanning $P$,
+establish uniqueness, and recover the unnormalized problem.
+
+\begin{theorem}[A scalar description of all solutions]\label{profilethm}
+The function $H_p$ is strictly increasing, strictly convex and $C^1$.
+For each $s<0$ the unique minimizer $K_s$ has $\mu(K_s)=e^s$.
+The complete list of solutions of $S_{\mu,p}(K)=mP$, $m>0$,
+consists of the $K_s$ with
+\begin{equation}\label{scalar}
+                m=m_p(s):=e^s/H_p'(s).
+\end{equation}
+In particular the following statements hold.
+\begin{enumerate}
+\item For $0\le p<n$, the maximum $m_*=\max_{s<0}m_p(s)$ exists.
+There are at least two solutions for $0<m<m_*$, at least one
+for $m=m_*$, and none above.
+\item For $p>n$ every $m>0$ gives a unique solution.
+For $p=n$ there is exactly one if
+\[
+    0<m<\frac{n f(0)}{\displaystyle\inf_{|K|=1}\int h_K^n\,dP},
+\]
+and none otherwise.
+\item The limits of $H_p'(s)$ as $s\to-\infty$ are zero
+for $p>0$ and $\max_{E\ne0}P(E)/\dim E$ for $p=0$.
+In particular $T_p$ is a homeomorphism onto the range in
+Theorem~\ref{equiv}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First we establish strictness of \eqref{logbm} for distinct
+bodies and $0<\lambda<1$. We use an elementary perturbation.
+For a finite strictly convex function $U$ on $\R^n$ and a
+continuous compactly supported $a$, let $U_\eps$ be the lower
+convex envelope of $U+\eps a$. Then
+\[
+  |U_\eps-U|\le|\eps|\|a\|_\infty,\qquad
+  U_\eps(x)=U(x)+\eps a(x)+o_x(|\eps|).
+\]
+Indeed, fix $x$ and a supporting affine function $\ell$ there.
+The gap $U-\ell$ is bounded below away from zero outside
+each ball about $x$, by strict convexity on the sphere and
+convexity along rays. For any $\delta>0$ the function
+$\ell+\eps a(x)-|\eps|\delta$ is therefore a minorant for
+small $|\eps|$, by continuity near $x$ and boundedness elsewhere.
+This proves the expansion. Evenness is preserved for even data.
+
+Given an even continuous compactly supported $g$, apply this
+perturbation to $W$ with $a=g$ in the first case. In the
+second case use $U=V_i$ and $a(y)=V_i(y)g(A_i^{-1}y)/\beta_i$.
+The perturbed potential stays positive in the second case.
+The density, up to normalization, has derivative $-gf$ at
+zero from both sides, with bounded difference quotients on
+compact sets. Theorem~\ref{mainheavy} applies throughout.
+If equality held, the derivative of the logarithmic deficit
+at zero would vanish,
+giving for $M=[h_K^{1-\lambda}h_L^\lambda]$
+\[
+ \frac{\ind_M}{\mu(M)}
+   =(1-\lambda)\frac{\ind_K}{\mu(K)}
+                 +\lambda\frac{\ind_L}{\mu(L)}
+                 \quad\text{a.e.}
+\]
+Even tests suffice since the densities are even. The common
+interior contains a ball, so the value there exceeds the value
+on any part of the symmetric difference. This forces $K=L$.
+
+We record two bounds on $f$. It has maximum $f(0)$ and is bounded
+by $C(1+|x|)^{-n-\delta}$ for some $\delta>0$. Indeed the
+strict factor grows at least linearly in its potential outside
+a ball, by convexity and strict increase on every ray, uniformly
+by compactness. In particular the densities of all orthogonal
+projections are uniformly bounded, including in dimension one.
+
+\paragraph{Minimization and differentiation.}
+A lower bound on mass bounds the inradius from below by the
+one-dimensional projection estimate. With this lower bound an
+upper bound on the objective bounds the circumradius. Indeed
+an escaping sequence of points has a limiting direction, and a
+positive mass of normals pairs uniformly positively with it.
+Compactness gives a minimizer. Scaling down gives equality in
+the mass constraint and strict increase of $H_p$. Interpolate
+any two different minimizers logarithmically. The strict mass
+surplus allows a strict contraction of the interpolant, while
+convexity and monotonicity of $J_p$ bound its objective by the
+corresponding arithmetic average. This proves uniqueness at
+fixed mass and strict convexity in $s$.
+
+For any subgradient $\alpha$ of $H_p$ at $s$ and continuous even
+$z$, put $h=h_{K_s}$. Then
+\[
+ \int J_p(\log h+tz)\,dP\ge H_p(\log\mu([h e^{tz}]))
+ \ge H_p(s)+\alpha\big(\log\mu([h e^{tz}])-s\big).
+\]
+There is equality at zero. The weighted first variation
+\cite{LLT} gives $h^p dP=\alpha e^{-s}dS_{\mu,0}(K_s)$.
+Thus the subgradient is uniquely specified and positive, proving
+$C^1$ regularity and \eqref{scalar}. Conversely, for $K\ne L$
+the tangent inequality for the strict interpolation reads
+\begin{equation}\label{stangent}
+ \log\frac{\mu(L)}{\mu(K)}
+   <\int\log(h_L/h_K)\,\frac{dS_{\mu,0}(K)}{\mu(K)} .
+\end{equation}
+If $K$ solves the equation and $\mu(L)\ge\mu(K)$, convexity
+of $J_p$ implies that $L$ costs strictly more. This proves
+exhaustiveness. Nonspanning data are impossible by positivity
+of the density on the boundary.
+
+\paragraph{The endpoints.}
+As $s\uparrow0$ the inradius tends to infinity by full support
+and compactness of the sphere. Hence $H_p(s),H_p'(s)\to\infty$.
+Since $\mu(cK)\le c^n\mu(K)$ for $c\ge1$,
+$S_{\mu,0}(K)(\ssph)\le n\mu(K)$. Consequently
+\[
+ H_p'(s)\ge n^{-1}\int h_{K_s}^p\,dP\ge c_P e^{ps/n}.
+\]
+The second bound follows by taking a point of maximal radius,
+using $\min_{|v|=1}\int|\langle v,u\rangle|^p dP(u)>0$
+for $p>0$, and bounding the mass of a ball by $f(0)$ times
+its volume. For $p=0$ the integral is one. Hence $m_p$ tends
+to zero at both ends when $p<n$, proving part 1 by continuity.
+
+For $p>0$ let $F(v)=H_p(\log v)$, $0<v<1$. As $v\downarrow0$,
+\begin{equation}\label{smallmass}
+ F(v)\sim (v/f(0))^{p/n}\inf_{|K|=1}p^{-1}\int h_K^p\,dP .
+\end{equation}
+The lower bound follows from $f\le f(0)$ and homogeneity.
+For the upper bound shrink any fixed unit-volume body to mass
+$v$ and then take the infimum. The constant is positive by the
+same radius estimate. In particular $H_p'(-\infty)=0$ for
+$p>0$.
+
+For $p\ge n$ exponentiate \eqref{stangent} and use the weighted
+arithmetic-geometric mean inequality for $(h_L/h_K)^p$ with
+weights $dS_{\mu,0}(K)/(p\mu(K))$, assigning the remaining
+weight to one. This yields
+\[
+       \mu(L)-\mu(K)<\frac1p\int(h_L^p-h_K^p)\,dS_{\mu,p}(K).
+\]
+Applied to the two minimizers this is the strict supporting
+line inequality for $F$, with $F'(v)=1/m_p(\log v)$.
+Thus $F'$ increases strictly from the slope at zero given
+by \eqref{smallmass} to infinity, proving part 2.
+
+\paragraph{The limiting rank.}
+Strict logarithmic interpolation implies statement 3 of
+Theorem~\ref{equiv} for every $p\ge0$ by the scalar power
+mean inequality. This gives the homeomorphism. For $p=0$ the
+range of $T_0$ on the ray through $P$ is precisely
+$\{aP:0<a<1/D\}$, $D=\max_{E\ne0}P(E)/\dim E$.
+By \eqref{scalar} the coefficients are exactly $1/H_0'(s)$,
+strictly decreasing in $s$. This proves part 3.
+\end{proof}
+
+The threshold in part 1 is variational. The theorem does not
+assume that $m_p$ has a single maximum. For the standard Gaussian
+and rotation-invariant $P$, uniqueness at fixed mass forces
+balls. At radius $r$ the total is
+$|\ssph|(2\pi)^{-n/2}r^{n-p}e^{-r^2/2}$, so for $p<n$
+the critical radius is $\sqrt{n-p}$.
+
+\section{An inverse theorem for products of singular weights}
+\label{sing-sec:singular}
+
+In Section~\ref{forward}, rank bounds controlled the effect of
+rescaling slabs. We now reverse the question for singular weights.
+Throughout this section the bodies are origin-symmetric.
+
+Write $h_K$ and $\rho_K$ for the support and radial functions
+of $K$ and $N_K$ for its almost everywhere defined outer unit
+normal. If $w$ is even, nonnegative, locally integrable and
+homogeneous of degree $q-n$, $q>0$, set
+\begin{equation}\label{sing-normal}
+ \M_w(K)=\int_K w(x)\,dx,\qquad
+ \C_w(K)=(N_K)_\#\big(\langle x,N_K(x)\rangle w(x)
+                     \,d\HH^{n-1}|_{\partial K}\big).
+\end{equation}
+The total mass of $\C_w$ is $q\M_w(K)$ by radial integration.
+Write $\sigma(E)=\sigma(E\cap\Sph)$ for subspaces of the normal
+space. When $w(x)=|x|^{q-n}$, $\C_w=n\widetilde C_q$ in the
+convention of Huang, Lutwak, Yang and Zhang \cite{HLYZ}. In
+particular, we use the unit sphere with its usual area measure
+and no probability normalization in $\widetilde C_q$.
+
+We record the variation for this class. For a positive
+continuous function $h$ on the sphere set
+$[h]=\{x:\langle u,x\rangle\le h(u)\ \text{for all }u\}$.
+If $K_t=[h_K e^{t z}]$ for continuous even $z$, then
+\begin{equation}\label{sing-var}
+    \left.\frac{d}{dt}\right|_{0}\M_w(K_t)
+                      =\int z\,d\C_w(K).
+\end{equation}
+Indeed, for almost every radial direction $v$ the minimum of
+$h_K(u)/\langle u,v\rangle$ over positive denominators has
+unique minimizer $N_K(\rho_K(v)v)$. Taking the first derivative
+of the log minimum gives $z$ there. The difference quotients
+are bounded by $\|z\|_\infty$, and
+$\M_w(K)=q^{-1}\int_{\Sph}\rho_K^q w\,dv$.
+Dominated convergence proves \eqref{sing-var}, also for locally
+integrable singular homogeneous weights.
+
+Let $A_i:\R^n\to\R^{d_i}$ be surjections, $1\le i\le l$,
+let $\|\cdot\|_i$ be arbitrary norms, and let
+$U_i=\operatorname{im}A_i^\top$ in the normal space.
+For $\alpha_i>0$ assume
+\begin{equation}\label{sing-integrable}
+       \sum_{i\in I}\alpha_i<\dim\sum_{i\in I} U_i
+           \qquad(\varnothing\ne I\subseteq\{1,\ldots,l\}).
+\end{equation}
+Consider
+\begin{equation}\label{sing-prod}
+ w(x)=\prod_i\|A_i x\|_i^{-\alpha_i},\quad
+ q=n-\sum_i\alpha_i,\quad
+ a(E)=\sum_{i:U_i\subseteq E}\alpha_i .
+\end{equation}
+We include the empty product. Condition \eqref{sing-integrable}
+is exactly local integrability. Necessity follows by radial
+integration transverse to the common kernel of the maps in
+$I$, bounding the other factors below on a ball. Sufficiency
+is proved below.
+
+For an even measure $\sigma$ of mass $q$ we prescribe
+$\C_w(K)/\M_w(K)=\sigma$. This normalization removes the
+common scale. For a prescribed unnormalized measure $\nu$
+use $\sigma=q\nu/\nu(\Sph)$ and then impose
+$\M_w(K)=\nu(\Sph)/q$ by dilation.
+
+\begin{theorem}[Ranks with prescribed subspaces]\label{sing-th:inverse}
+An even positive measure $\sigma$ of mass $q$ occurs if and only
+if its support spans $\R^n$, for every subspace $E$ one has
+\begin{equation}\label{sing-rank}
+                    \sigma(E)+a(E)\le\dim E ,
+\end{equation}
+and for each tight proper nonzero $E$ there is a complement $F$
+such that
+\begin{equation}\label{sing-split}
+ \supp\sigma\subset E\cup F,\qquad
+ \text{each $U_i$ is contained in $E$ or in $F$.}
+\end{equation}
+With strict inequalities on all proper nonzero subspaces, the
+body is unique up to scale. In general all solutions come from
+one by independent dilations in a direct product decomposition
+respecting \eqref{sing-split}. After decomposing to factors with
+strict inequalities, the scale of each factor is free for
+normalized data. For fixed unnormalized data one scalar product
+constraint remains.
+\end{theorem}
+
+For example, $w(x)=\|x\|_Q^{q-n}$ with $0<q<n$ and any symmetric
+convex unit ball $Q$ gives for spanning data exactly $\sigma(E)<\dim E$ on proper
+nonzero subspaces, and uniqueness up to scale. Thus the usual
+condition on spanning probability data is $P(E)<\dim E/q$.
+For the Euclidean ball see \cite{BLYZZ,XY,Hy}, and for existence
+with more general star bodies see \cite{LLLi}. Convexity of $Q$
+matters in our proof of uniqueness.
+As an example with several maps, on $\R^3$ take row spaces
+$\langle e_1,e_2\rangle$ and $\langle e_2,e_3\rangle$, both
+with exponent one. Their intersection prevents assignment to
+separate summands, and together they span. Thus no proper
+nonzero equality is admissible and every spanning even measure
+of mass one gives a unique normalized shape.
+
+\subsection{Basis estimates and compactness}\label{sing-sec:flag}
+
+We give details of the rank argument because summing the
+exponents of all factors that merely intersect $E$ would give
+the wrong criterion. Work with an ellipsoid with orthonormal
+axes $v_j$ and log semiaxes $l_j$, and an enclosing box with
+these axes and half-widths $\sqrt n\,e^{l_j}$. Layer integration
+of \eqref{sing-prod} uses variables $b_i\in\R$ and constraints
+$\|A_i x\|_i\le e^{b_i}$ with density
+$\prod_i\alpha_i e^{-\alpha_i b_i}db_i$.
+
+Take a fixed limiting frame of axes and include its $n$ vectors
+together with all the rows of the $A_i$ in a list of normals.
+Assign costs $l_j$ to the axes and $b_i$ to every row from map
+$i$. Write
+\[
+  \Psi(l,b)=\min_{\text{bases }B}\sum_{v\in B}\operatorname{cost}(v)
+                                  -\sum_i\alpha_i b_i .
+\]
+Each limiting basis remains independent in a neighborhood of
+this frame with determinant bounded away from zero. Keeping
+only its slabs gives an upper bound $C\exp(\Psi(l,b))$ for
+the volume of the intersection times the layer density.
+Here norm comparison absorbs the fixed row constants. This is
+the independent-basis estimate of Section~\ref{forward}, used before
+integrating the levels.
+
+Let $F_t$ be the span of all normals of cost at most $t$ in
+the limiting list, $D_t$ the span of the axes with $l_j\le t$,
+and $I_t=\{i:b_i\le t\}$. If $\sigma$ has mass $q$ and
+$l(u)$ is the largest $l_j$ on a nonzero component of $u$ in
+the limiting frame, the greedy basis algorithm gives
+\begin{equation}\label{sing-flag}
+  \int l(u)\,d\sigma(u)-\Psi(l,b)
+    =\int_{\R}\left[\dim F_t-\sigma(D_t)
+                       -\sum_{i\in I_t}\alpha_i\right]dt .
+\end{equation}
+Indeed, insert vectors in increasing cost order and retain
+independent ones. Exactly $\dim F_t$ have been retained through
+level $t$. Integrating the differences of cumulative counts
+gives the identity since both totals before subtracting are $n$.
+In particular $\Psi(0,b)<0$ for $b\ne0$. For negative $t$ use
+\eqref{sing-integrable}, and for nonnegative $t$ the integrand is
+the sum of omitted exponents. By homogeneity and compactness
+$\Psi(0,b)\le-c|b|$. This proves local integrability and gives
+for a body in the enclosing box, $R=\max |l_j|$,
+\begin{equation}\label{sing-ell}
+   \log\M_w(K)\le \sup_b\Psi(l,b)+O(1+\log(1+R)).
+\end{equation}
+Indeed $\Psi(l,b)\le nR-c|b|$ and $\Psi(l,0)\ge-nR$.
+Integrate inside a ball of radius $C(1+R)$ using the supremum
+and outside using exponential decay relative to $e^{-nR}$.
+When there are no maps just use the box bound.
+
+Suppose now that \eqref{sing-rank} is strict on proper nonzero
+subspaces. Minimize
+\begin{equation}\label{sing-energy}
+      \int\log h_K\,d\sigma-\log\M_w(K).
+\end{equation}
+Scale each body so its John ellipsoid has largest log semiaxis
+zero. John's theorem gives the enclosing box used above. Along
+a degenerating sequence pass to a limiting frame and
+$l_j/R\to s_j$, with $\min s_j=-1$, $\max s_j=0$.
+The inner ellipsoid gives
+$\liminf\log h_K(u)/R\ge s(u)$, using the notation in
+\eqref{sing-flag}. Since all ratios are at least $-1$, Fatou and
+\eqref{sing-ell} bound the liminf of \eqref{sing-energy} divided by $R$
+below by
+\[
+         \int s(u)\,d\sigma-\max_b\Psi(s,b).
+\]
+Here the maximum is attained by the decay above and depends
+continuously on the axis costs, also directly by the uniform
+$n$-Lipschitz bound in the maximum norm.
+
+This difference is positive. In \eqref{sing-flag}, $D_t\subseteq F_t$
+and $U_i\subseteq F_t$ for $i\in I_t$, so all integrands are
+nonnegative by \eqref{sing-rank}. For $-1<t<0$, $D_t$ is proper
+and nonzero. If $F_t$ is proper, strictness applies. If $F_t$
+is the whole space, $\sigma(D_t)<q$ by the spanning hypothesis.
+Compactness and continuity then yield a minimizer.
+Varying as in \eqref{sing-var}, using the prescribed upper supports
+in the increasing first term of \eqref{sing-energy}, gives exactly
+$\C_w(K)=\M_w(K)\sigma$.
+
+\subsection{Logarithmic interpolation and the equality mechanism}
+
+Write $K_\lambda=[h_K^{1-\lambda}h_L^\lambda]$.
+We use the logarithmic Brunn--Minkowski inequality for volume
+\cite{OAI} and, for the classification of equality in this
+subsection, the direct-sum conclusion in \cite[Theorem 1.1]{LSX}.
+We take those preprint results as inputs. Dimension one follows
+directly from intervals.
+
+\begin{lemma}\label{sing-log}
+For \eqref{sing-prod}, $\M_w(K_\lambda)\ge
+\M_w(K)^{1-\lambda}\M_w(L)^\lambda$. Equality at an interior
+parameter holds precisely for products with independent dilations
+in complementary primal subspaces, where each $A_i$ vanishes on
+all but one summand. Summands with identical dilation may be
+combined.
+\end{lemma}
+
+\begin{proof}
+Put $C(b)=\bigcap_i\{x:\|A_i x\|_i\le e^{b_i}\}$ and
+$F_K(b)=e^{-\sum_i\alpha_i b_i}|K\cap C(b)|$.
+The volume inequality and inclusion of the interpolated
+intersection give
+\[
+ F_{K_\lambda}((1-\lambda)b+\lambda b')
+                   \ge F_K(b)^{1-\lambda} F_L(b')^\lambda.
+\]
+Indeed each norm bound is an intersection of slab bounds whose
+right sides scale by $e^{b_i}$. The functions are positive
+continuous, integrable by \eqref{sing-ell}, and log-concave by the same
+argument with equal bodies. Apply Pr\'ekopa--Leindler in $b$.
+This also gives concavity of
+$z\mapsto\log\M_w([e^z])$ for even continuous $z$, by monotonicity.
+
+In the equality case Dubuc's theorem \cite{Dubuc} gives $c\in\R^l$
+and a positive constant $a$ with
+$F_L(b+c)=aF_K(b)$ and $F_{K_\lambda}(b+\lambda c)=a^\lambda F_K(b)$
+everywhere. Sending all the levels to infinity after cancelling
+the exponential factors yields equality for ordinary volume.
+Sending all but the $i$th level to infinity and dividing by
+the volumes shows that, for $X,Y,Z$ uniform in $K,L,K_\lambda$,
+respectively,
+\begin{equation}\label{sing-distrib}
+ \|A_i X\|_i\ \stackrel{\rm law}=\ e^{-c_i}\|A_iY\|_i\
+          \stackrel{\rm law}=\ e^{-\lambda c_i}\|A_i Z\|_i .
+\end{equation}
+For an empty product use just ordinary volume equality.
+
+By \cite{LSX}, $K=\bigoplus K_j$, $L=\bigoplus r_j K_j$
+in complementary subspaces. The factors are symmetric by
+projection. The intermediate body is $\bigoplus r_j^\lambda K_j$.
+For this identity use H\"older on the sum of the factor supports
+in one direction and the constraints restricted to each dual
+summand in the other. Write $X=\sum X_j$ with independent uniform
+factors. For a fixed $i$ the function
+\[
+          H(t)=\E\Big\|\sum_j t_j A_i X_j\Big\|_i
+\]
+is convex and nondecreasing in each nonnegative coordinate by
+symmetry. In a coordinate with $A_i X_j$ nonzero with positive
+probability it is strictly increasing on $[0,\infty)$.
+Indeed conditional on all other terms through their sum $Y'$,
+the conditional expectation is even convex in $t_j$. At $Y'=0$
+the increase between any two fixed distinct nonnegative values
+is strict, and remains strict near zero, an event of positive
+probability. By \eqref{sing-distrib}, $H$ has the same value at
+$\mathbf1$, $t=(r_j e^{-c_i})_j$, and $t^\lambda$. The coordinatewise
+arithmetic-geometric mean inequality followed by convexity
+forces $t_j=1$ on every active coordinate. Grouping by $r_j$
+gives the assertion. Conversely, in the stated decomposition
+the integral factors up to a fixed Jacobian and hence equality
+holds by separate homogeneity.
+\end{proof}
+
+\subsection{Necessity, splitting and reconstruction}
+
+Let $\sigma=\C_w(K)/\M_w(K)$. It spans since the weight is
+positive and finite almost everywhere on the boundary by radial
+projection, so its normal support is that of surface area measure.
+By \eqref{sing-var} and Lemma~\ref{sing-log} the tangent inequality is
+\begin{equation}\label{sing-tan}
+   \log\M_w(L)-\log\M_w(K)\le
+                      \int\log(h_L/h_K)\,d\sigma.
+\end{equation}
+This shows that every solution minimizes \eqref{sing-energy}, and two
+solutions give equality in logarithmic interpolation by applying
+\eqref{sing-tan} in both directions.
+
+For a $k$-space $E$ consider
+$K_t=K\cap\{x:\pi_E x\in e^{-t}\pi_E K\}$ for $t\ge0$.
+The logarithm of its mass is concave in $t$ by the interpolation
+inclusion, keeping the original constraints as well as the
+shrinking projection constraints. Since $h_{K_t}=e^{-t}h_K$
+on $E$ and $h_{K_t}\le h_K$ elsewhere, \eqref{sing-tan} gives
+\[
+   -(k-a(E))t-O(1)\le \log\M_w(K_t)
+                      \le\log\M_w(K)-t\sigma(E).
+\]
+For the lower bound insert a small fixed product of balls
+contracted by $e^{-t}$ along $E$ only. The factors with
+$U_i\subseteq E$ gain exactly $e^{\alpha_i t}$ and all other
+factors are bounded below. This proves \eqref{sing-rank}.
+
+In case of equality the concave function
+$\log\M_w(K_t)+t\sigma(E)$ is constant, since it is bounded
+below and has its maximum at zero. Thus $K,K_t$ give equality
+in Lemma~\ref{sing-log} for $t>0$. Also
+$h_{K_t}=h_K$ at $\sigma$-almost every normal outside $E$,
+by equality in the upper bound. In the product given by the
+lemma each normal summand is spanned by the support of the
+component measure there. On a summand whose scale is different
+from one, all that support must therefore be in $E$, and the
+scale must equal $e^{-t}$. Conversely any $u\in E$ can have no
+component in a scale-one summand, since this would give
+$h_{K_t}(u)>e^{-t}h_K(u)$ by additivity of support functions
+in dual coordinates. Thus the changed summands span exactly
+$E$ in the normal space. The others supply $F$ in \eqref{sing-split}.
+In particular the body itself splits at each tight subspace.
+
+For the converse, split at a tight proper $E$ with complement
+$F$ as in \eqref{sing-split}. The coordinates
+$x\mapsto(\pi_E x,\pi_F x)$ are invertible even if the
+summands are not orthogonal. Every factor depends only on one
+coordinate. The restriction $\sigma|_E$ has the necessary mass
+$\dim E-a(E)$, and likewise on $F$. Both restrictions span
+and inherit \eqref{sing-rank}. A tight subspace $J$ of one summand
+is tight globally. A global complement respecting \eqref{sing-split}
+intersects the summand in a complement to $J$ there, by the
+direct-sum dimension formula since $J$ lies in that summand.
+It still respects all restricted data and row spaces.
+
+Recursion ends in strict problems solved in Section~\ref{sing-sec:flag}.
+Pull the product back in the indicated coordinates. The integral
+is a constant times the product of the factor integrals.
+Its log variation is the sum of the factor variations supported
+on the corresponding normal spaces, either by boundary
+integration or by varying the factors separately. Thus it gives
+the required measure. Conversely any solution splits along the
+same recursion. Indeed the support outside a tight subspace
+spans its support complement, so that complement is uniquely
+determined. On a strict factor two solutions must be dilates
+by Lemma~\ref{sing-log} and \eqref{sing-tan}, since any nontrivial product
+in that lemma would give tight summands by separate scaling.
+For factors of degrees $q_j$, the remaining scale condition
+for unchanged unnormalized data is $\prod_j r_j^{q_j}=1$.
+This proves Theorem~\ref{sing-th:inverse}.
+
+\section{Scope and remaining questions}
+
+The two mass ratios in \eqref{AB} are the constraints from
+shrinking an initial block and expanding a terminal block of
+axes. On the forward side the same rank bounds reduce a
+continuous concavity problem to basis products. The scalar
+change of variable has an exact obstruction, but the integrated
+measure may admit an argument beyond it. In particular for a
+general positive even convex $V$ on $\R^d$ the range
+$d<\beta<\beta_d$ for $V^{-\beta}$ remains untreated here.
+For the inverse problem an ordinary nonsymmetric body can have
+nonzero centroid. The optimized cone measure is then different
+from its ordinary cone measure. Removing the tilt for general
+data is a separate problem.
+
+\appendix
+\section*{Supplementary results}
+The following two rigidity results concern smooth densities
+and do not enter the preceding inverse theorems.
+
+\section{Which measures are hereditarily convex?}\label{rigid}
+
+This section gives a separate converse. The geometry above is
+compatible with changes of coordinates. A proposed differential
+criterion for several of the resulting inequalities uses a
+fixed Euclidean metric. A thin cylinder detects precisely
+what this criterion requires.
+
+For $d\mu=e^{-V}dx$, let $L_V u=\Delta u-\nabla V\cdot\nabla u$
+and write
+\[
+ \mathcal E_\eta(u)=\int\big(\|D^2u\|_{\rm HS}^2+
+                         D^2V[\nabla u,\nabla u]\big)d\eta,\qquad
+ D_\eta=\int(n-x\cdot\nabla V)\,d\eta .
+\]
+Here $\eta$ is an even probability with log-concave density
+relative to $\mu$. In the smooth even log-concave case the
+hereditary convexity criterion of \cite[Definition 8]{CE} is
+\begin{equation}\label{hc}
+  \mathcal E_\eta(u)D_\eta\ge\left(\int L_Vu\,d\eta\right)^2
+\end{equation}
+for every such $\eta$ and even smooth admissible $u$, using
+the convention of that definition in the degenerate case.
+
+\begin{theorem}\label{rigidity}
+An even measure on $\R^n$ with density $e^{-V}$,
+$V\in C^2(\R^n)$ convex and finite, is hereditarily convex
+if and only if $V$ is radial. For necessity it suffices to
+test restrictions to centered solid cylinders and smooth even
+functions there. For $n\ge2$ an arbitrarily small anisotropic
+perturbation of a standard Gaussian can violate \eqref{hc}.
+\end{theorem}
+\begin{proof}
+Sufficiency follows from \cite[Proposition 9]{CE}. If $V(x)=w(|x|)$,
+$w$ is nondecreasing and convex on $[0,\infty)$ and $w(e^t)$
+is convex. In dimension one radiality is automatic.
+
+Fix a unit vector $e$. If $V$ is constant along $\R e$,
+each point there is a global minimum, so its gradient vanishes.
+In the remaining case write $x=se+y$, $y\perp e$,
+$k=n-1$. Restrict $\mu$ to $|s|<R$, $|y|<\varepsilon$,
+and normalize. These are admissible log-concave restrictions.
+Smooth convex supports suffice by approximation on each fixed
+compact cylinder. Test with
+\[
+             u_\delta(se+y)=|y|^2/2+\delta\, y\cdot g(s)
+\]
+for any odd smooth compactly supported $g:\R\to e^\perp$.
+First let $\varepsilon\to0$ for fixed $R$. All integrands
+converge in average to their restrictions to the line by
+continuity. There the Hessian has normal block $I_k$, zero
+axial entry, and mixed entries $\delta g'$. The gradient is
+$\delta g$. Next let $R\to\infty$ and denote expectation for
+the line density proportional to $e^{-V(se)}$ by $\E_e$.
+The line density decays at least exponentially since $V(se)$
+is even, convex and nonconstant in $s$.
+Integration by parts gives $\E_e[s\,\partial_e V(se)]=1$.
+Thus $D_\eta\to k$ in the two limits and \eqref{hc} gives
+\[
+ k(k+\delta^2 Q_g)\ge(k-\delta m_g)^2,\quad
+ \begin{cases}
+ Q_g=\E_e[2|g'|^2+D^2V(se)[g,g]],\\
+ m_g=\E_e[\nabla V(se)\cdot g(s)] .
+ \end{cases}
+\]
+Equality at zero and both signs of $\delta$ force $m_g=0$.
+The transverse gradient on the line is continuous and odd.
+It therefore vanishes identically. Varying $e$ proves that all
+spherical derivatives vanish. Conversely if $m_g\ne0$, one
+fixed small $\delta$ of the opposite sign gives strict failure
+already on a finite cylinder. Taking a positive quadratic form
+with two distinct eigenvalues, as close to the identity as
+desired, finishes the proof.
+\end{proof}
+
+This answers Question~15 of \cite{CE} negatively. The related
+anisotropic Gaussian obstruction in \cite[Section 3.2]{LogBL}
+concerns a different pointwise rank-one correction integrated
+against the original measure. Here varying the restriction
+forces a full classification. In particular a change of linear
+coordinates can make \eqref{hc} valid exactly for potentials
+that become radial under such a change.
+
+\subsection{No loss depending only on the dimension suffices}
+
+There is a stronger failure for the weaker denominator $n$.
+This also clarifies the role of the coordinate system in using
+estimates such as \cite[(112)]{CE}.
+
+\begin{proposition}\label{noloss}
+In fixed dimension $n\ge2$ there is no $c_n>0$ such that
+$\mathcal E_\eta(u)\ge c_n(\int L_Vu\,d\eta)^2$ for all smooth
+even strictly log-concave probabilities in their given Euclidean
+coordinates and all their even convex restrictions.
+\end{proposition}
+\begin{proof}
+Take coordinates $(x,y,z)\in\R\times\R\times\R^{n-2}$ and
+\[
+ V_R=\frac{x^2}{2R^2}+\sqrt{y^2+R^{-2}}+\frac{|z|^2}{2}
+            +\text{normalizing constant}.
+\]
+Restrict to the symmetric parallelepiped
+$|x|\le 2R$, $|y-x/R|\le1/4$, $|z|_\infty\le1$.
+Let $g$ be smooth, odd, nonnegative on the positive half-line,
+nonzero and supported in $1<|s|<3/2$. Set $u=y g(x/R)$.
+On the support of its derivatives $|y|\ge3/4$.
+The Hessian of $u$ is $O(R^{-1})$ and the two relevant
+diagonal entries of $D^2V_R$ are $O(R^{-2})$.
+Thus the energy tends to zero. In $(s,y,z)=(x/R,y,z)$
+coordinates the normalized restriction converges on a fixed
+box with the stated shear to the density proportional to
+$\exp(-s^2/2-|y|-|z|^2/2)$. There $L_{V_R}u$ tends to
+$-\operatorname{sign}(y)g(s)$, whose limiting integral is
+strictly negative. This proves the claim.
+\end{proof}
+The conclusion concerns arbitrary tests in a fixed metric.
+It leaves intact estimates with a chosen normalization, a
+specially selected solution of a boundary problem, or an adapted
+metric. In particular it presents no obstruction to the geometric
+inequality \eqref{DBM}.
+
+\section{Rigidity of power concavity for torsion}\label{tor}
+
+Question~18 of \cite{CE} asks about joint concavity of the
+square root of the weighted torsion function. Mar\'in Sola
+and Salerno \cite{MS} already gave a Gaussian counterexample.
+Here we classify the weights and the powers simultaneously.
+
+Let $d\mu=e^{-V}dx$ with $V$ even, finite, convex and $C^2$.
+We allow infinite total mass. On every bounded open symmetric
+convex set $K$ let $u_K$ solve $-L_Vu_K=1$ with zero Dirichlet
+boundary values. Write
+\[
+  \tau_\mu(K)=\int_K u_K\,d\mu
+   =\sup_{0\ne g\in H^1_0(K)}
+      \frac{(\int_K g\,d\mu)^2}{\int_K|\nabla g|^2\,d\mu}.
+\]
+The formula follows by testing the equation against $g$ and
+using Cauchy--Schwarz, with equality at $u_K$.
+
+\begin{theorem}\label{torsion}
+For $a>0$, $K\mapsto\tau_\mu(K)^a$ is concave under Minkowski
+interpolation for every such pair of sets if and only if $V$ is
+constant and $a\le1/(n+2)$. For $b>0$, the function
+$(t,x)\mapsto u_{(1-t)K+tL}(x)^b$ is jointly concave for every
+pair if and only if $V$ is constant and $b\le1/2$.
+\end{theorem}
+
+\begin{proof}
+For constant $V$, sufficiency is Borell's theorem \cite{Bor}
+and composition with increasing concave powers. The bounds on
+the exponents follow by dilation of balls. For general $V$,
+joint concavity with any $b>0$ would imply torsional concavity
+with $a=1/(n+1/b)$ by Theorem~\ref{pm}, part 1, applied to
+$\Phi=u^b$ and $\gamma=1/b$. The functions are even by uniqueness.
+It suffices to rule out every $a>0$ when $V$ is nonconstant.
+
+Let $E$ be the space of directions of translation invariance
+of $V$, of dimension $k$. On $E^\perp$ its restriction $U$
+has a bounded sublevel with interior. Otherwise a closed
+symmetric unbounded sublevel there contains a line by convexity
+and compactness of directions. A convex function bounded above
+on a line is invariant along it throughout the space. Indeed
+one can approximate any translate of $x$ along that line by
+convex combinations of $x$ and distant points on the line,
+giving one inequality, and then reverse the translation.
+This contradicts maximality of $E$. Hence $d\nu=e^{-U}dy$ has
+exponential tails on $E^\perp$, of positive dimension.
+
+In the decomposition $E^\perp\oplus E$ take
+$K_{r,M}=rB_{n-k}\times M B_k$, where $B_j$ denotes the open
+unit ball. Omit the second factor if $k=0$. Slicing the
+variational formula in the first factor and using Cauchy--Schwarz
+in the second gives
+\[
+      \tau_\mu(K_{2,M})\le |M B_k|\,\tau_\nu(2B_{n-k})\le CM^k .
+\]
+For $R>2$ use as test function a product of cutoffs on the
+two balls, equal to one on the half-size balls and decreasing
+linearly to zero at their boundaries. Its integral is at least
+$cM^k$. Its energy is at most
+$CM^k(e^{-cR}+M^{-2})$ by the tail estimate and the gradient
+bounds. Thus for $M$ sufficiently large depending on $R$,
+\[
+       \tau_\mu(K_{R,M})\ge c M^k e^{cR}
+\]
+with constants independent of both radii. When $k=0$ the term
+$M^{-2}$ is absent. On the other hand, concavity along $r$ at
+fixed $M$ and positivity at $r=1$ would imply
+\[
+   \tau_\mu(K_{R,M})^a\le (R-1)\tau_\mu(K_{2,M})^a .
+\]
+Cancelling $M^{ka}$ contradicts exponential growth. The use of
+a second radius allows the same argument for weights of infinite
+mass with flat directions.
+\end{proof}
+
+\par\medskip
+\noindent\textbf{Use of AI.}
+OpenAI Codex was used extensively for literature searches,
+mathematical exploration, argument development and writing.
+AI generated substantial parts of the mathematics and text
+under human direction. Parts of this work have been checked
+and understood by a human. This preprint has not undergone
+independent peer review or formal verification.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{Lily}
+L.~Liu. The weighted logarithmic Minkowski problem.
+\href{https://arxiv.org/abs/2612.35315v1}{arXiv:2612.35315v1},
+especially (5)--(10).
+\bibitem{BLYZ}
+K.~J.~B\"or\"oczky, E.~Lutwak, D.~Yang and G.~Zhang.
+The logarithmic Minkowski problem.
+\emph{J. Amer. Math. Soc.} 26 (2013), 831--852.
+\href{https://arxiv.org/abs/2502.05430}{arXiv copy}.
+\bibitem{OAI}
+OpenAI. The logarithmic Brunn--Minkowski conjecture.
+\href{https://github.com/openai/math/tree/main/preprints/The-logarithmic-Brunn-Minkowski-conjecture-September-23-2026}{Research manuscript, September 2026}.
+\bibitem{LSX}
+Y.~Liu, Q.~Sun and G.~Xiong.
+The centered logarithmic Brunn--Minkowski inequality.
+\href{https://arxiv.org/abs/2610.10152v2}{arXiv:2610.10152v2}.
+\bibitem{CE}
+D.~Cordero-Erausquin and A.~Eskenazis.
+Concavity principles for weighted marginals.
+\href{https://arxiv.org/abs/2506.16941v1}{arXiv:2506.16941v1},
+especially Definition 8, Proposition 9 and Sections 7.1 and 7.4.
+\bibitem{Dubuc}
+S.~Dubuc. Crit\`eres de convexit\'e et in\'egalit\'es
+int\'egrales. \emph{Ann. Inst. Fourier} 27 (1977), 135--165.
+\href{https://doi.org/10.5802/aif.645}{doi:10.5802/aif.645}.
+\bibitem{BL}
+H.~J.~Brascamp and E.~H.~Lieb.
+On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler
+theorems, including inequalities for log concave functions, and
+with an application to the diffusion equation.
+\emph{J. Funct. Anal.} 22 (1976), 366--389.
+\bibitem{LLT}
+D.~Langharst, J.~Liu and S.~Tang.
+The weighted $L^p$ Minkowski problem.
+\href{https://arxiv.org/abs/2407.20064v4}{arXiv:2407.20064v4}.
+\bibitem{HLYZ}
+Y.~Huang, E.~Lutwak, D.~Yang and G.~Zhang.
+Geometric measures in the dual Brunn--Minkowski theory and their
+associated Minkowski problems. \emph{Acta Math.} 216 (2016).
+\href{https://doi.org/10.1007/s11511-016-0140-6}{doi:10.1007/s11511-016-0140-6}.
+\bibitem{BLYZZ}
+K.~J.~B\"or\"oczky, E.~Lutwak, D.~Yang, G.~Zhang and Y.~Zhao.
+The dual Minkowski problem for symmetric convex bodies.
+\href{https://arxiv.org/abs/1703.06259}{arXiv:1703.06259}.
+\bibitem{XY}
+G.~Xiong and K.~Yang. The uniqueness and non-uniqueness of
+solutions to the even dual Minkowski problem.
+\href{https://arxiv.org/abs/2608.01912}{arXiv:2608.01912}.
+\bibitem{Hy}
+Tencent Hunyuan. Uniqueness and equal-measure pairs in the even
+dual Minkowski problem. \href{https://github.com/Tencent-Hunyuan/Hyra-results/blob/de9520d7265709935645a509cae7ebba929c6a7d/AI4Science/Results\%20of\%20benchmark\%20HYM140/52\%20open\%20mathematical\%20problems\%20solved\%20by\%20Hy4/HYM071/Solution.md}{HYM071, solution manuscript}.
+\bibitem{LLLi}
+M.~Li, Y.~Liu and J.~Lu. Existence of solutions to the
+generalized dual Minkowski problem.
+\href{https://arxiv.org/abs/2404.01962}{arXiv:2404.01962}.
+\bibitem{LogBL}
+A.~V.~Kolesnikov and J.~Ulivelli.
+A logarithmic Brascamp--Lieb variance inequality.
+\href{https://arxiv.org/abs/2610.21669}{arXiv:2610.21669}.
+\bibitem{MS}
+F.~Mar\'in Sola and F.~Salerno.
+Remarks on Brunn--Minkowski-type inequalities related to the
+Ornstein--Uhlenbeck operator.
+\href{https://arxiv.org/abs/2603.19164}{arXiv:2603.19164}.
+\bibitem{Bor}
+C.~Borell. Greenian potentials and concavity.
+\emph{Math. Ann.} 272 (1985), 155--160.
+\end{thebibliography}
+\end{document}

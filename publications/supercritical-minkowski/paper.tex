@@ -1,0 +1,1716 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs,tikz}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdfauthor={Kezhuo Yang and Xiaobin Ma},pdftitle={Angular concavity and the range of supercritical Minkowski problems}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}An angular reduction}
+\fancyhead[R]{\small\color{ink}K. Yang and X. Ma}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sph}{S^{n-1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathcal C}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ii}{\mathbf{1}}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\B}{\mathbb B}
+\newcommand{\V}{\mathcal V}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,d}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Angular concavity and the range of supercritical\\[3pt]Minkowski problems\par}
+\vspace{9pt}
+\begin{tabular}{@{}c@{\hspace{1.4em}}c@{}}
+\href{https://orcid.org/0009-0008-8261-0596}{\textbf{Kezhuo Yang}} &
+\href{https://orcid.org/0009-0009-4551-1916}{\textbf{Xiaobin Ma}}\\[2pt]
+{\small Shanghai Jiao Tong University} &
+{\small South China University of Technology}
+\end{tabular}\\[6pt]
+{\small Preprint \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+
+\begin{abstract}
+We study the range of dual curvature measures of order $q>n$
+and of cone chord measures of order $s>n+1$. We prove sharp
+subspace bounds, show that all the strict bounds together can
+fail to imply existence and construct smooth positive even data
+with at least $2^n-1$ symmetric solutions. A planar example
+with fixed normals has six solutions at degree zero and a curved,
+nonconvex range boundary. For arbitrary nonzero finite positive
+Borel measures we give a variational range test. On a sufficiently
+small cone a variance bound yields concavity of the logarithm
+of a weighted radial integral in the log support data. This
+reduces reconstruction to concave programs coupled by finitely
+many cone masses in each size class. For symmetric solutions
+a linear change of coordinates bounds the number of parameters
+in terms of dimension and order alone. Without symmetry the
+test uses a countable exhaustion. In general it requires exact
+optimization values.
+\end{abstract}
+
+\section{The range question}
+
+For a convex body $K\subset\R^n$, $n\ge2$, containing zero in its
+interior, write $h_K,\rho_K,N_K$ for support function, radial
+function and almost everywhere defined outer unit normal. For
+$q>n$ the normalized dual curvature measure is
+\begin{equation}\label{dc}
+ P_K=(u\mapsto N_K(\rho_K(u)u))_\#
+ \left(\frac{\rho_K^q\,du}{\int_{\Sph}\rho_K^q\,du}\right).
+\end{equation}
+Here $du$ is spherical area. The unnormalized measure in
+\cite{HLYZ} has total mass $\int\rho_K^q\,du/n$. Given a probability
+$P$, when does $P=P_K$ hold? One dilation then recovers any
+specified positive total mass. A second version requires $K=-K$
+and has even input. These two questions are kept separate throughout.
+
+A natural attempt is to maximize
+$\log\int\rho_K^q-q\int\log h_K\dd P$.
+In this range logarithmic concavity fails \cite{XY}. Even isolated
+solutions can be missed by maximization. Topological degree has a
+different limitation. In Section~\ref{sec:plane} we keep the normals
+fixed and vary the mass of one pair. Inside a single degree-zero
+region the number of symmetric solutions takes the values
+$4,6,4,0$ on successive open intervals. The sharp subspace bounds
+of Theorem~\ref{c-th:upper} also fail to distinguish these intervals near the
+last transition.
+
+Our approach keeps track of \emph{how much radial mass lies in
+each of a finite collection of cones}. With those weights fixed in
+a sum of logarithms, every critical body maximizes a concave
+functional. Recovering the weights is a finite-dimensional problem.
+We state the result here in terms of what information it requires.
+Section~\ref{sec:criterion} gives all constants and formulas.
+
+\begin{theorem}[Range criterion]\label{th:main}
+Fix either the unrestricted or the symmetric problem. For every
+$L>0$ there is an explicit nonnegative number $\D_L(P)$, defined
+by \eqref{test}, with the following properties.
+\begin{enumerate}
+\item $\D_L(P)=0$ if and only if a solution exists with
+$\max h_K/\min h_K\le e^L$. Thus the full range is
+$\bigcup_{k=1}^\infty\{P:\D_k(P)=0\}$. This includes measures
+with atoms, singular continuous parts, and mass exactly at a
+subspace threshold.
+\item The test uses two continuous convex functions on a finite
+simplex. Their values are uniform limits of explicit finite
+concave programs with data entering only through masses of cells
+on the normal sphere. The outer minimum and maximum can also
+be taken by limits over finite nets. There is a bijection between
+the zero witnesses in the simplex and the solutions in this
+size class modulo dilation.
+\item For the symmetric problem one can replace the exhaustion by
+a single search over a matrix of norm one and a simplex of
+dimension bounded solely in terms of $n,q$. A positive determinant
+test \eqref{det} handles the singular boundary.
+\end{enumerate}
+The same conclusions hold for the normalized cone chord measure of
+order $s>n+1$, with the homogeneity $q=n+s-1$.
+\end{theorem}
+
+This is an implicit characterization by inequalities on values
+of optimization problems. An equality at zero can require a limit.
+We give a separate finite algebraic decision procedure for atomic
+algebraic data at even integral excess. For general inputs the
+substantial point is the split into a bounded number of potentially
+nonconcave variables on each chart and a uniquely determined shape
+for each interior choice of their weights. The program sizes can be
+large. Theorem~\ref{th:curved} rules out even a finite Boolean
+combination of linear mass inequalities for fixed normals.
+
+\paragraph{Related results.}
+Huang, Lutwak, Yang and Zhang \cite{HLYZ} and Lutwak, Xi, Yang
+and Zhang \cite{LXYZ} formulate the respective inverse problems.
+For even data and $0<q<n$ see \cite{BLYZZ}. Chen and Li
+\cite{CL} prove planar existence for densities bounded above and
+below by positive constants. Monahan \cite{Mon} uses degree for
+classes of discrete configurations. Xiong and Yang \cite{XY}
+give nonuniqueness above $n$. The paired degree calculation used in the planar example is given in \cite{degree}.
+The local variance argument is motivated by estimates for
+transport potentials \cite{DM,LM}. Here the cost comes from a
+logarithmic support constraint and the radial density itself
+varies with the potential. For comparison, in the Gauss
+image problem \cite{Ber} the source law on rays is given
+in advance. Here even its density within a cone depends on
+the unknown shape.
+
+\subsection{Concentration and multiplicity}\label{normalpart}
+We first quantify what can be learned by testing the masses
+of individual subspaces. In the next three sections and the
+statements that follow, we work with origin-symmetric bodies.
+Here $q$ is the dual index and $s$ is the chord index.
+For the unified reduction in Section~\ref{sec:local} we will
+use $q$ for the homogeneity of the integral under consideration.
+
+Write $h_K$ and $\rho_K$ for the support and radial functions
+of $K$ and $N_K$ for its almost everywhere defined outer unit
+normal. If $w$ is even, nonnegative, locally integrable and
+homogeneous of degree $q-n$, $q>0$, set
+\begin{equation}\label{c-normal}
+ \M_w(K)=\int_K w(x)\,dx,\qquad
+ \C_w(K)=(N_K)_\#\big(\langle x,N_K(x)\rangle w(x)
+                     \,d\HH^{n-1}|_{\partial K}\big).
+\end{equation}
+The total mass of $\C_w$ is $q\M_w(K)$ by radial integration.
+Write $\sigma(E)=\sigma(E\cap\Sph)$ for subspaces of the normal
+space. When $w(x)=|x|^{q-n}$, $\C_w=n\widetilde C_q$ in the
+convention of Huang, Lutwak, Yang and Zhang \cite{HLYZ}. In
+particular, we use the unit sphere with its usual area measure
+and no probability normalization in $\widetilde C_q$.
+
+\begin{theorem}[The missing interval and the chord bound]\label{c-th:upper}
+For every $q>n$ and every subspace $E$ of dimension $0<k<n$,
+\begin{equation}\label{c-dualbound}
+ \frac{\widetilde C_q(K,E)}{\widetilde C_q(K,\Sph)}
+                   <\frac{k+q-n}{q}.
+\end{equation}
+For the cone chord measure $G_s$ of \cite{LXYZ}, for $s>n+1$,
+\begin{equation}\label{c-chordbound}
+ \frac{G_s(K,E)}{G_s(K,\Sph)}
+                    <\frac{2k+s-n-1}{n+s-1}.
+\end{equation}
+For each $E$ both constants are suprema. Neither set of strict
+bounds suffices for symmetric existence, even with just $n+1$
+pairs of directions in general position.
+\end{theorem}
+
+Henk and Pollehn \cite[Theorems 1.7 and 1.11]{HP} proved
+\eqref{c-dualbound} for $q\ge n+1$ and for all $q>2$ in the
+plane. Their Proposition 1.8 gives sharpness for all $q>n$.
+Their inequality (1.11) for moments of Minkowski combinations
+fails in the remaining range. See also Eller and Henk \cite{EH}.
+For the chord problem Liu, Lu and Sun \cite[Theorem 1.3]{LLS}
+treated $1<s<n+1$. The upper indices in
+Theorem~\ref{c-th:upper} concern increasing weights.
+
+We also study how many bodies can give the same data.
+For $p\ge0$ write
+$d\widetilde C_{p,q}(K)=h_K^{-p}\,d\widetilde C_q(K)$.
+
+\begin{theorem}[Many solutions above the dimension]\label{c-th:many}
+For each $q>n$ there is a strictly positive smooth even density
+on $\Sph$ giving at least $2^n-1$ distinct solutions to the
+even dual Minkowski problem. The same density works for
+$\widetilde C_{p,q}$ for all sufficiently small $p>0$.
+For every $0<p<1$ and $q>n$ there is a strictly positive
+smooth even density giving at least three distinct solutions
+for $\widetilde C_{p,q}$.
+\end{theorem}
+
+Here the count is of bodies in fixed coordinates. Some solutions
+are related by symmetries of the data. Xiong and Yang
+\cite[Theorem 1.2 and Remark 4.2]{XY} proved nonuniqueness
+for every $q>n$ with smooth positive data for $p=0$.
+The new count comes from separate extrema indexed by nonempty
+subsets of coordinates.
+
+\section{A tail comparison for a single coordinate}\label{c-sec:tail}
+
+The key estimate is a bound on how much mass can lie far above
+a hyperplane in terms of the number of endpoints there. The
+constant is the half-length of the central vertical chord.
+In this section let $C\subset\R^k\times\R$ have projection
+$D$ onto the first factor and write
+\[
+  C=\{(x,s):x\in D,\ g(x)\le s\le f(x)\},\qquad
+  g(x)=-f(-x),\qquad H=f(0)>0.
+\]
+By concavity of $f$, $f(x)-g(x)\le2H$.
+
+\begin{lemma}[Endpoint tails]\label{c-tails}
+For almost every $y\ge0$ one has
+\begin{equation}\label{c-tail}
+ \vol_{k+1}\{(x,s)\in C:s>y\}
+ \le H\int_D\big(\ii_{\{f(x)>y\}}+\ii_{\{g(x)>y\}}\big)\,dx.
+\end{equation}
+For every $\alpha>0$,
+\begin{equation}\label{c-endpoint}
+ \int_C |s|^\alpha\,dx\,ds
+      <H\int_D \big(|f(x)|^\alpha+|g(x)|^\alpha\big)\,dx .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First let $k=1$ and write $D=[-R,R]$. Reflect the base if needed
+so that $f$ has a supporting line $H+cr$ at zero with $c\ge0$.
+Columns strictly above $y$ contribute at most $2H$ apiece.
+Columns crossing $y$ constitute an interval $[a,b]$ and it
+suffices to prove
+\begin{equation}\label{c-average}
+        \frac1{b-a}\int_a^b f(r)\,dr\le H+y .
+\end{equation}
+Empty or singleton intervals contribute nothing. Levels with
+a positive length of endpoints exactly at $y$ may be discarded.
+If $a+b\le0$, the supporting line proves \eqref{c-average}.
+Assume henceforth $a+b>0$, so $b>0$, $a>-R$ and $-b<a$.
+We may also discard $y=H$.
+
+If $y<H$, zero is interior to the slice and $a<0$.
+Here $0<-a<b$. Concavity between $0$ and $b$ gives
+$f(-a)>y$ and hence $g(a)<y$. The left endpoint must therefore
+satisfy $f(a)=y$. Put $d=(H-y)/(-a)\ge c$.
+Concavity on the left of $a$ and feasibility at $b$ give
+\[
+             -y\le f(-b)\le H-db .
+\]
+Thus $d(a+b)\le 2y$ and the supporting line gives
+\eqref{c-average}. If $y>H$, feasibility forces $a>0$, and
+$f(-b)\ge-y$ together with $f(0)=H>-y$ ensures
+$g(a)<y$ (use $-b\le-a<0$ and $a<b$).
+Again $f(a)=y$. Put $d=(y-H)/a>0$. Concavity through $0,a$
+gives $f(r)\le H+dr$ both for $r\ge a$ and $r\le0$.
+In particular $db\le H+y$, and averaging gives
+\eqref{c-average}. This proves the planar estimate.
+
+For $k>1$ take a supporting affine upper bound $H+\ell(x)$
+for $f$ at zero. Choose orthonormal coordinates $x=(r,z)$
+so that $\ell(x)=cr$, allowing any direction if $\ell=0$.
+Then $|s-cr|\le H$ in $C$. Let
+\[
+ B(r,s)=\vol_{k-1}\{z:(r,z,s)\in C\}.
+\]
+Its positive superlevel sets in the $(r,s)$ plane are symmetric
+convex sets by Brunn--Minkowski on fibers, and their central
+vertical chords have half-length at most $H$. Apply the planar
+estimate to the closed sets $\{B\ge t\}$ and integrate in $t>0$.
+The maximal level and exceptional horizontal levels can be
+ignored by Fubini. The left side becomes the left side of
+\eqref{c-tail}.
+
+To compare the endpoint counts, fix $r$ and a generic $y$.
+The integral in $t$ of the number of endpoints above $y$ is
+\[
+       2\sup_{s>y}B(r,s)-B(r,y).
+\]
+Indeed each interval meeting $(y,\infty)$ has one upper
+endpoint there, and a second endpoint there precisely if it
+misses $y$. This identity holds for almost every $(r,y)$
+by ignoring endpoints on the level. Now
+$\sup_{s>y}B(r,s)\le\int\ii_{\{f(r,z)>y\}}\,dz$, integrating
+over $(r,z)\in D$. Also $B(r,y)$ counts exactly the columns
+crossing $y$, up to null sets. The last display is therefore
+at most the endpoint count in the original columns over $r$.
+This proves \eqref{c-tail}. The choice of the projection using
+$\ell$ is what preserves the constant $H$.
+
+Finally \eqref{c-tail} is strict whenever $y$ is sufficiently
+close to $\max f$ from below, outside the exceptional levels.
+Each nonempty tail has height at most $\max f-y<H$ and the set
+of contributing columns has positive measure. Integrating
+against $\alpha y^{\alpha-1}\,dy$ and using symmetry gives
+\eqref{c-endpoint}.
+\end{proof}
+
+\section{Positive moments and two sharp rank inequalities}
+
+\begin{proposition}\label{c-positive}
+Let $\ell$ be a linear functional outside a $k$-dimensional
+normal subspace $E$, $0<k<n$, and $w=|\ell|^\alpha$, $\alpha>0$.
+Then
+\begin{equation}\label{c-moment}
+       \C_w(K,E)<(k+\alpha)\M_w(K).
+\end{equation}
+For nonzero $\ell\in E$ the non-strict inequality holds.
+\end{proposition}
+
+\begin{proof}
+Identify the normal space with the dual of the ambient space.
+Under an invertible linear change of variables, normal lines
+transform by the inverse transpose, and the cone element
+$\langle x,N_K\rangle\,d\HH^{n-1}$ gains the absolute determinant.
+This follows by taking the volumes of cones to boundary patches.
+Use coordinates $(x,s,z)$ with $x\in\R^k$ the measurements
+in a basis of $E$, $s=\ell$ and $z\in\R^{n-k-1}$, cancelling
+the common determinant. Thus we count exactly normals supported
+in the $x$ coordinates.
+
+First suppose $n=k+1$. The upper and lower graphs over the
+interior of the projection have vertical normal components
+different from zero. On each graph the support number at its
+unit normal $N$ is at least $H|N_s|$, by the two points
+$(0,\pm H)$. Since $|N_s|\,d\HH^k$ projects to $dx$, these
+graphs contribute together at least the right side of
+\eqref{c-endpoint}, strictly more than $\M_w(K)$.
+The total is $(k+1+\alpha)\M_w(K)$, proving the assertion.
+
+If $n>k+1$, let $B(x,s)$ denote the volume in $z$ of the
+corresponding fiber of $K$. Write $D=\pi_x K$, and
+$C_t=\{(x,s):B(x,s)\ge t\}$. By Brunn--Minkowski the
+nontrivial levels are symmetric convex bodies apart from
+a possible last level. The exact contribution of $E$ is
+\begin{equation}\label{c-walls}
+ \int_{\partial D}\langle x,N_D(x)\rangle
+       \int_{\R}|s|^\alpha B(x,s)\,ds\,d\HH^{k-1}(x).
+\end{equation}
+Indeed this is the portion of the boundary on the cylinder
+over $\partial D$. Every point there has an $x$-normal
+supporting $K$, and a regular point has no other normal.
+Conversely an $x$-normal forces $x\in\partial D$. Surface
+area on the cylinder is product measure, which proves
+\eqref{c-walls} even if some fibers collapse.
+Insert the layer representation of $B$ into \eqref{c-walls}.
+At each level the wall over $\partial D$ contributes at most
+the total $x$-normal contribution of $C_t$, since
+$\pi_x C_t\subseteq D$ and regular points on a common
+supporting wall have the same normal. The case already proved
+bounds this by $(k+\alpha)\M_{|s|^\alpha}(C_t)$ strictly.
+Integration gives \eqref{c-moment}. Finally approximate a
+functional in $E$ by ones outside $E$ and use uniform convergence
+on the compact body and boundary.
+\end{proof}
+
+\subsection{Dual curvature and chord measures}
+
+By rotation invariance $|x|^\alpha$ is a positive constant
+times the spherical average of $|\langle v,x\rangle|^\alpha$.
+Use Proposition~\ref{c-positive} with $\alpha=q-n$. Almost all
+functionals are outside $E$, proving \eqref{c-dualbound}.
+
+For chords set $\alpha=s-n-1>0$. Up to a constant depending
+only on $s,n$, the chord integral is
+\begin{equation}\label{c-double}
+      J(K)=\int_{K\times K}|x-y|^\alpha\,dx\,dy .
+\end{equation}
+This follows by polar integration in $y-x$ and integrating
+the two endpoints along a chord, or from \cite{LXYZ,LWZ}.
+The cone chord measure divided by its total is the
+logarithmic support variation of $J$ divided by $(2n+\alpha)J$,
+by \cite[(1.19)--(1.20) and the chord variation formula]{LXYZ}.
+Indeed, varying the two copies gives two identical boundary
+integrals with weight $\int_K |x-y|^\alpha\,dy$.
+Thus its mass fraction on $E$ is the cone mass fraction on
+$E\oplus E$ of $K\times K$ with weight $|x-y|^\alpha$.
+Apply Proposition~\ref{c-positive} in dimension $2n$ to the
+functionals $\langle v,x-y\rangle$. These lie outside
+$E\oplus E$ for almost every $v$. This proves \eqref{c-chordbound}.
+
+For both bounds let $K_R=R B_E\times B_{E^\perp}$ with Euclidean
+unit balls in the indicated spaces. Change variables to the
+fixed product and divide the pulled-back weight by $R^\alpha$.
+The weights converge uniformly to $|x_E|^\alpha$ or
+$|x_E-y_E|^\alpha$. For the limiting weight the side walls
+in the long directions contribute exactly $k+\alpha$ or
+$2k+\alpha$ times the weighted integral, by homogeneity in
+those directions. The limiting integrals are positive,
+proving sharpness.
+
+\subsection{Why the strict tests are insufficient}\label{c-sec:counter}
+
+Use $m=1$ for dual curvature, $m=2$ for chords and let
+$D=mn+\alpha$. The total variation before normalization is
+$D$ times the integral over $K^m$ of $|x|^\alpha$ or
+$|x-y|^\alpha$. For either problem take $n+1$ fixed pairs
+of unit normals $\pm u_i$, any $n$ independent.
+We use the following fact about degenerating solutions.
+
+\begin{lemma}\label{c-thin}
+For solutions with exactly these normal pairs, normalize their
+circumradii to one. Along a sequence with
+$h_{K_j}(u_i)\to0$ for some $i$, and with every listed support
+number convergent, each vanishing pair has limiting mass fraction
+$m/D$.
+\end{lemma}
+\begin{proof}
+The normal support is that of ordinary surface area measure.
+For chords the integrated boundary weight is strictly positive,
+and for dual curvature the same holds on the boundary.
+Hence the bodies are precisely the intersections of the
+corresponding slabs. This uses the standard reconstruction
+from surface area support, which also follows by intersecting
+those halfspaces and applying Minkowski's first inequality
+to the resulting enlargement.
+
+Write $I$ for the indices with vanishing supports. Then
+$0<r=|I|\le n-1$, since $n$ of these slabs would force the
+circumradius to vanish. Choose linear coordinates
+$(y,z)$, $y_i=\langle u_i,x\rangle$ for $i\in I$, with inverse
+$x=Ay+Bz$. Put $h_i=h_{K_j}(u_i)$ and set $y_i=h_i t_i$.
+In $(t,z)$ coordinates the bodies have $|t_i|\le1$ and the
+other constraints tend to
+\[
+        |\langle u_l,Bz\rangle|\le h_l^\infty,\qquad l\notin I.
+\]
+They define a bounded body $P$ with interior in $\R^{n-r}$.
+The transformed sets are uniformly bounded, and their indicators
+converge almost everywhere to those of $[-1,1]^r\times P$.
+The same is true on each face $t_i=\pm1$ with its own area
+measure, since the surviving constraints have nonzero
+$z$ components. The weights converge uniformly on bounded
+sets to $|Bz|^\alpha$ or $|B(z-z')|^\alpha$, independent
+of the $t$ coordinates.
+
+The volume and cone integrals gain the same Jacobian per copy.
+In the limit the two faces in coordinate $t_i$ contribute
+exactly one copy of the full integral, since each has support
+one and the interval has length two. Summing over the $m$
+copies and dividing by the total gives $m/D$. The denominator
+after removing the Jacobian has a positive limit.
+\end{proof}
+
+Assign the first pair mass $(m+\alpha)/D-\eps$, and each of
+the remaining $n$ pairs mass $m(n-1)/(nD)+\eps/n$, equally
+divided between signs. For all small $\eps>0$ every $k$-space
+carries strictly less than $(mk+\alpha)/D$, by general position.
+If there were solutions for a sequence $\eps\downarrow0$,
+normalize and pass to a subsequence with convergent supports.
+No limiting pair mass equals $m/D$, so Lemma~\ref{c-thin}
+excludes collapse. The limit has interior and the normalized
+measures converge to its normalized measure. For example,
+use radial coordinates on each copy and almost everywhere
+convergence of normals at regular limit points. The limit
+attains the strict line bound, a contradiction. This finishes
+Theorem~\ref{c-th:upper}.
+
+\section{Symmetry breaking and the number of solutions}\label{c-sec:multi}
+
+We prove Theorem~\ref{c-th:many}. The first construction also
+applies to the chord problem above its upper critical index.
+
+\subsection{The variational argument}
+
+Let $J$ be either the dual integral or \eqref{c-double} with
+$\alpha>0$ and degree $D=mn+\alpha$. Denote its logarithmic
+support variation by $S_J(K)$, of mass $DJ(K)$. For an even
+probability $P$ put
+\[
+  L_p(K,P)=
+  \begin{cases}
+     (\int h_K^p\,dP)^{1/p}, &p>0,\\
+     \exp\int\log h_K\,dP, &p=0,
+  \end{cases}
+  \qquad
+  \Phi_p(K,P)=J(K)/L_p(K,P)^D .
+\]
+This objective is invariant under dilation.
+
+We record the variation used here and later. For a positive
+continuous function $h$ on the sphere set
+$[h]=\{x:\langle u,x\rangle\le h(u)\ \text{for all }u\}$.
+If $K_t=[h_K e^{t z}]$ for continuous even $z$, then
+\begin{equation}\label{c-var}
+    \left.\frac{d}{dt}\right|_{0}\M_w(K_t)
+                      =\int z\,d\C_w(K).
+\end{equation}
+Indeed, for almost every radial direction $v$ the minimum of
+$h_K(u)/\langle u,v\rangle$ over positive denominators has
+unique minimizer $N_K(\rho_K(v)v)$. Taking the first derivative
+of the log minimum gives $z$ there. The difference quotients
+are bounded by $\|z\|_\infty$, and
+$\M_w(K)=q^{-1}\int_{\Sph}\rho_K^q w\,dv$.
+Dominated convergence proves \eqref{c-var}, also for locally
+integrable singular homogeneous weights.
+For \eqref{c-double} vary the radial limits in the two copies
+successively. Uniform continuity of the kernel on a common
+compact set gives the sum of the two first variations.
+
+Let a finite orthogonal group preserve $P$ and $J$.
+At a local maximum among invariant bodies, varying by
+invariant $z$ and using $h_{K_t}\le h_K e^{tz}$ gives
+\begin{equation}\label{c-station}
+   \frac{dS_J(K)}{DJ(K)}
+      = \frac{h_K^p\,dP}{\int h_K^p\,dP}.
+\end{equation}
+In detail, replacing actual supports by the prescribed upper
+bounds in $L_p$ can only decrease the quotient. Equality at
+zero permits differentiation in both directions. Averaging
+tests over the group and the two signs gives the measure
+identity since both sides are invariant. Thus
+$h_K^{-p}dS_J(K)$ is proportional to $P$. As $D>p$ in this
+section, a dilation of each maximizer gives the very same
+prescribed measure, including any fixed choice of normalization
+such as $\widetilde C_{p,q}$ or $G_s$.
+
+For a fixed smooth strictly positive $P$ all the maxima on
+closed symmetry and width-order classes used below exist.
+Normalize the circumradius to one. Then $h_K\ge|\langle
+v,\cdot\rangle|$ for some unit $v$ and $h_K\le1$.
+Integrability of $\log|\langle v,\cdot\rangle|$ against spherical
+area uniformly in $v$ bounds $L_0$ away from zero, hence also
+$L_p$ for $p>0$. On a lower-dimensional limit the numerator
+tends to zero. Compactness and continuity at bodies with
+interior now suffice. For fixed $p>0$ and atomic spanning $P$
+the same reasoning applies using
+$\min_v\int|\langle v,u\rangle|^p dP(u)>0$ over unit $v$.
+This last compactness argument is uniform under weak convergence
+to any spanning $P$, since the functions of $u$ indexed by $v$
+are uniformly equicontinuous.
+
+\subsection{One solution for each nonempty coordinate subset}
+
+Let $P_0$ give mass $1/n$ to each pair of coordinate normals.
+For every nonempty proper subset $A$ of the coordinates take
+the group generated by sign changes and permutations within
+$A$ and $A^c$. In its invariant class impose
+\[
+          h_K(e_i)\ge h_K(e_j)\qquad(i\in A,\ j\notin A).
+\]
+Within a block these supports are equal. If the two block
+widths tie at $r$, the body lies in $r[-1,1]^n$ and contains
+$r\,\operatorname{conv}\{\pm e_i\}$ by sign symmetry. Hence
+for \emph{every} probability $P$ and $p\ge0$,
+\begin{equation}\label{c-tie}
+          \Phi_p(K,P)\le n^{D/2}J([-1,1]^n)=:B_*.
+\end{equation}
+The box of radii $R$ on $A$ and one elsewhere has
+$L_0=R^{|A|/n}$ for $P_0$. Its $J$ is asymptotic to a positive
+constant times $R^{m|A|+\alpha}$ as in the sharpness example.
+Thus its quotient grows as $R^{\alpha(1-|A|/n)}$.
+
+Choose finite boxes beating \eqref{c-tie} strictly for all
+these finitely many ordered partitions. Replace $P_0$ by one
+smooth strictly positive probability $P$ invariant under all
+signed permutations and sufficiently close weakly. For instance
+use densities proportional to $\sum_i\cosh(Tu_i)$ for large
+$T$. The finitely many strict comparisons persist, and persist
+also for $0\le p<\delta$ with some $\delta>0$ by continuity at
+each fixed box. Consequently each constrained maximum has a
+strict gap in its widths. The order constraint is locally
+inactive, so \eqref{c-station} applies. The set of maximally wide
+coordinates is exactly $A$, which is unchanged by dilation.
+
+A last maximum among all signed-permutation invariant bodies
+gives the full set of coordinates. We obtain $2^n-1$ distinct
+solutions for the same $P$. This argument works for both
+$\widetilde C_{p,q}$, $q>n$, and $h_K^{-p}G_s(K)$, $s>n+1$.
+In particular it includes the ordinary cone chord problem.
+
+\subsection{Three solutions for every positive \texorpdfstring{$p<1$}{p below one}}\label{c-sec:three}
+
+Fix $q=n+\alpha$, $\alpha>0$, and $0<p<1$.
+The thin parallelogram mechanism for the failure of planar
+$L_p$ interpolation appears in Tao \cite[Theorem 4.2]{Tao}.
+Here we use it to create a strict gap between two maximization
+problems in any dimension.
+
+Let $T_\eps$ have columns $e_1+\eps e_2,e_1-\eps e_2$,
+and $\eps e_j$ for $3\le j\le n$, $\eps>0$.
+Let $v_i$ be the rows of $T_\eps^{-1}$. On the unit directions
+$\pm v_i/|v_i|$ put pair masses proportional to $|v_i|^p$.
+This probability $P_\eps$ is invariant under reflection $R$
+in the second coordinate. The reflection interchanges the first
+two slab coordinates. For $a_i=h_K(v_i)$ one has
+\[
+  K\subseteq T_\eps\prod_i[-a_i,a_i],\qquad
+  L_p(K,P_\eps)^p=\frac{\sum_i a_i^p}{\sum_i |v_i|^p}.
+\]
+Enlarging to the parallelotope preserves the cost and preserves
+reflection invariance if present. Its numerator increases
+strictly under proper enlargement. Normalize $\sum_i a_i^p=1$.
+After dropping a common determinant the numerator becomes
+\[
+  \int_{\prod[-a_i,a_i]} |T_\eps t|^\alpha\,dt
+   \ \longrightarrow\
+   \frac{2\big((a_1+a_2)^{\alpha+2}
+                    -|a_1-a_2|^{\alpha+2}\big)}
+        {(\alpha+1)(\alpha+2)}
+             \prod_{j=3}^n (2a_j).
+\]
+Convergence is uniform on the closed parameter set by uniform
+convergence of the integrands on the unit cube. The right side
+is obtained by two integrations. A maximum subject to $a_1=a_2$
+has every coordinate positive. At such a point put
+$a_1=a(1+t)^{1/p}$, $a_2=a(1-t)^{1/p}$, holding the remaining
+coordinates fixed. The sum constraint is unchanged. The power
+of the sum gains a strictly positive quadratic term because
+$1/p>1$, whereas the subtracted power of the difference is
+$O(|t|^{2+\alpha})$. The unrestricted maximum is strictly larger.
+
+For small fixed $\eps>0$ the strict gap persists. Replace
+$P_\eps$ by a smooth strictly positive even $R$-invariant
+approximation. The two maxima converge to their atomic values
+by the compactness argument after \eqref{c-station} and comparison
+with fixed maximizers. Choose an approximation retaining the gap.
+One unrestricted maximizer, its distinct reflection, and a
+reflection-invariant maximizer give three solutions by
+\eqref{c-station}. The two reflected shapes cannot be dilates,
+since $R^2$ is the identity. This proves Theorem~\ref{c-th:many}.
+
+\section{Two initial values in the plane}\label{sec:plane}
+
+For this section use \eqref{dc} with $n=2$. Prescribe
+$\eta=(N_K\circ(\rho_K\,\mathrm{id}))_\#(\rho_K^q\dd\theta)$
+in radial coordinates, so $\eta=2\widetilde C_q$.
+One may take $\eta=P$ by choosing scale.
+In normal angle $\theta$, let $v=(\cos\theta,\sin\theta)$,
+$\tau=v'$, and put
+\[
+ g(t)=\int_0^t(1+z^2)^{(q-2)/2}\,dz,\quad
+ u=\log h,\qquad p=h^q g(h'_+/h).
+\]
+Choose a non-atomic starting angle for $\eta$. Run for $T=2\pi$
+or, in the symmetric problem, for $T=\pi$ with the restriction
+of the even measure to that interval, keeping its original mass.
+
+\begin{theorem}[Return map]\label{th:flow}
+All solutions with this normalization are in bijection with the
+fixed points of the following two-dimensional time-$T$ map $R$:
+\begin{equation}\label{ode}
+ du=t\dd\theta,\qquad dp=(qtp-e^{qu}(1+t^2)^{q/2})\dd\theta+d\eta,
+ \qquad t=g^{-1}(p e^{-qu}).
+\end{equation}
+Use right-continuous representatives. The domain of finite
+trajectories is open, $R$ is smooth there and $\det DR=1$.
+In particular a nondegenerate fixed point has index
+$\operatorname{sign}(2-\operatorname{tr}DR)$.
+\end{theorem}
+\begin{proof}
+Write $y=h'_+$. The support criterion is $dy+h\dd\theta\ge0$,
+with $h$ positive and periodic \cite{Sch}. The face with normal
+$v$ runs from $hv+y_-\tau$ to $hv+y\tau$. On the continuous
+part the boundary element in this parametrization is
+$(dy+h\dd\theta)_c$. Indeed the vector differential of
+$hv+y\tau$ is $\tau(dy+h\dd\theta)$, with straight segments
+inserted at the jumps. Radial change of variables gives
+\[
+ d\eta_c=h(h^2+y^2)^{(q-2)/2}(dy+h\dd\theta)_c,\qquad
+ \eta\{\theta\}=h^q[g(y/h)-g(y_-/h)] .
+\]
+This follows also by multiplying the arclength element by
+$\langle x,v\rangle |x|^{q-2}$ and integrating the segment.
+The continuous chain rule for functions of bounded variation,
+applied to $h^qg(y/h)$, gives \eqref{ode}. In reverse, subtract
+the cumulative mass from $p$. The resulting ordinary system has
+measurable time dependence and locally bounded smooth state
+derivatives of all orders, uniformly on compact sets.
+A finite solution has $y=ht$ of bounded variation and $h'=y$
+almost everywhere. The same identities give
+$dy+h\dd\theta\ge0$, including at jumps. Periodicity gives
+a support function on the circle, repeated twice in the
+half-period case. This proves both implications even for
+singular continuous data.
+
+The integral equation after subtraction gives smooth dependence
+on initial values by differentiation and Gronwall's inequality.
+At fixed $p$, $\partial_u t=-qt'_* g(t)$ where
+$t'_*=1/g'(t)$. The $p$ derivative of the second drift is
+$qg(t)/g'(t)$, which cancels this derivative. Liouville's formula
+gives the determinant assertion. Atoms act by translations of $p$.
+\end{proof}
+
+For a smooth parameter family of maps write $F=R_\lambda-I$.
+At a fixed point with
+$\operatorname{rank}D_xF=1$, take a kernel vector $k$ and
+a left null vector $\ell$. If
+$\ell F_\lambda\ne0$ and $\ell D_x^2F[k,k]\ne0$, one obtains
+a fold. Indeed, solve the range equation by the implicit
+function theorem. The remaining scalar equation has zero first
+and nonzero second kernel derivative and nonzero parameter
+derivative. Its two regular roots have opposite indices.
+For finite data the intervening flow just rotates $(h,y)$
+according to $h'=y$, $y'=-h$. Positivity of $h$ is required
+throughout each arc.
+
+\subsection{An exact bifurcation diagram at degree zero}
+
+Take $q=4$, $s=1/10$ in this subsection only. Use three pairs
+with representatives $(1,0),(s,1),(-s,1)$, normalized to unit
+length, of respective total masses $b,(1-b)/2,(1-b)/2$.
+Count centrally symmetric solutions in fixed coordinates.
+
+\begin{theorem}\label{th:diagram}
+Let $c=s(1+s^2)$ and define
+\begin{align*}
+ D(r)&=\frac{c+3s^2r-3r^3}{c+(1+4s^2)r},\\
+ W(r,x)&=\frac{3r(1+s^2x)+r^3}
+ {4r^3+6sr^2+4(1+s^2)r+c-6sr^2x-cx^2},\\
+ Z(r)&=W(r,0),\qquad Y(r)=W(r,D(r)).
+\end{align*}
+Write $r_*$ for the positive zero of $D$. For every $0<b<1$
+the exact number is
+\begin{equation}\label{branches}
+ \#\{r>0:Z(r)=b\}+2\#\{0<r<r_*:Y(r)=b\}.
+\end{equation}
+$Z$ increases, decreases and increases on three successive
+intervals separated by $r_1\in(.239,.240)$ and $r_2\in(26,27)$.
+It starts at zero and tends to $1/4$. The function $Y$ increases
+from $1/2$ to its maximum at $r_0\in(.203,.204)$ and then decreases
+to $Z(r_*)$. Put
+\[
+ b_*=Z(r_*)\simeq .62381,\qquad b_Z=Z(r_1)\simeq .63236,
+ \qquad b_Y=Y(r_0)\simeq .64086 .
+\]
+In the entire interval $1/2<b<1$ the degree of
+the paired problem is zero. The counts there are
+\[
+\begin{array}{c|ccccccc}
+ b&(\tfrac12,b_*)&b_*&(b_*,b_Z)&b_Z&(b_Z,b_Y)&b_Y&(b_Y,1)\\ \hline
+ \#&4&4&6&5&4&2&0 .
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+The density multiplying arclength is strictly positive, so
+finite normal support forces a polygon with exactly these sides.
+Rescale the first strip to width two. All such polygons are
+\[
+ |x|\le1,\qquad |y\pm sx|\le h\pm sd,\qquad
+ h=s+r,\quad r>0,\quad |d|<1 .
+\]
+Indeed the upper graph is $h-s|x-d|$, the lower graph its
+central reflection. The sides at $\pm1$ have length $2r$ when
+both slanted pieces occur. Up to the same factor two the three
+masses are
+\[
+ V=2r(1+s^2d^2+r^2/3),\quad
+ A(d)=(h+sd)\int_d^1[x^2+(h+sd-sx)^2]\,dx,\quad A(-d).
+\]
+The normal length cancels the slope factor in arclength.
+Integration gives
+\[
+ A(d)-A(-d)=\tfrac{2d}{3}
+ [c+3s^2r-3r^3-(c+(1+4s^2)r)d^2].
+\]
+Also $V/(V+A(d)+A(-d))=W(r,d^2)$. This proves
+\eqref{branches}, since $D(r)<1$ for $r>0$ and its numerator
+has just one positive root, in $(.333,.334)$.
+
+For reproducibility, the sign polynomial of $Z'$ is
+$600r^4-15920r^3-1497r^2+303$. It changes sign on each of
+the two stated brackets and has at most two positive roots by
+Descartes' rule. To check $Y'$ with small expressions, write
+$Y=U_0/(2V_0)$, where
+\begin{align*}
+ U_0&=(1040r+101)(95000r^3+10100r^2+312090r+30603),\\
+ V_0&=48150000r^5+225410000r^4+74437000r^3\\
+    &\hspace{20mm}+226644000r^2+47893695r+3090903.
+\end{align*}
+The signs of $U_0'V_0-U_0V_0'$ in ascending powers are
+$+,+,+,-,-,-,-,-,-$, and its signs at $.203,.204$ are $+,-$.
+Thus all three extrema are simple folds in the indicated
+branches. At $r_*$ the factor $d(D(r)-d^2)$ gives a pitchfork:
+$D'(r_*)<0$ and both $Z',Y'$ are strictly negative there.
+The ordering follows from $r_1<r_*<r_2$, $Z(.33)>.62$
+and $Y(r_1)>Z(r_1)$ (the latter also follows by inspection
+of $W$). In particular $b_*>.62$ by substitution on
+$(.333,.334)$. Counting the monotone pieces gives the table.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=25cm,y=54cm,font=\small]
+\begin{scope}
+\clip (.08,.595) rectangle (.46,.647);
+\foreach \level in {.623807,.632359,.640856}
+ \draw[gray!50,dashed] (.08,\level)--(.46,\level);
+\draw[ink,very thick] plot[smooth] coordinates {
+(.10,.584466)(.12,.601525)(.14,.613263)(.16,.621318)
+(.18,.626696)(.20,.630052)(.22,.631833)(.23962,.632359)
+(.26,.631861)(.28,.630521)(.3,.628475)(.32,.625834)
+(.33322,.623807)(.34,.622689)(.36,.619115)(.38,.615175)
+(.4,.610923)(.42,.606406)(.44,.601664)(.46,.596734)};
+\draw[accent,very thick] plot[smooth] coordinates {
+(.06,.593395)(.08,.609049)(.1,.620433)(.12,.628603)
+(.14,.634283)(.16,.637985)(.18,.640079)(.20314,.640856)
+(.22,.640487)(.24,.639177)(.26,.637047)(.28,.634203)
+(.3,.630737)(.32,.626726)(.33322,.623807)};
+\end{scope}
+\draw[->] (.08,.595)--(.47,.595) node[right]{$r$};
+\draw[->] (.08,.595)--(.08,.649) node[above]{$b$};
+\foreach \x in {.1,.2,.3,.4}
+ \draw (\x,.595)--(\x,.594) node[below]{$\x$};
+\foreach \x/\lab in {.623807/b_*,.632359/b_Z,.640856/b_Y}
+ \node[left] at (.08,\x) {$\lab$};
+\fill[accent] (.20314,.640856) circle (1.8pt);
+\fill[ink] (.23962,.632359) circle (1.8pt);
+\fill[ink] (.33322,.623807) circle (1.8pt);
+\node[accent] at (.283,.642) {$Y$ (two)};
+\node[ink] at (.235,.626) {$Z$ (one)};
+\end{tikzpicture}
+\caption{A detail of the branches. Each intersection with the
+green curve gives two reflected polygons up to the junction,
+which is counted only on the blue curve.}
+\end{figure}
+
+\paragraph{Degree in the example.}
+For clarity, degree refers to the Brouwer degree of the
+negative gradient of the log moment minus the prescribed
+linear form in log widths modulo a common shift. In the plane
+the paired degree formula of \cite{degree} is $1-H$ when no
+pair has mass $1/q$, where $H$ counts pairs of mass exceeding
+$1/q$. Here $H=1$ throughout $1/2<b<1$. The count of
+individual preimages below is obtained directly by integration.
+
+\section{A concavity estimate on small cones}\label{sec:local}
+
+We now work simultaneously with the two inverse problems. Set
+$m=1$ for dual curvature and $m=2$ for chords, $N=mn$,
+$\alpha>0$, $q=N+\alpha$. Use
+\[
+ A(x)=x\quad(m=1),\qquad A(x,y)=x-y\quad(m=2),\qquad
+ M(K)=\int_{K^m}|AX|^\alpha\,dX .
+\]
+For chords $s=n+1+\alpha$ and $q=n+s-1$.
+The cone chord measure $G_s$ divided by its total is the
+logarithmic support variation of $M$ divided by $qM$. Indeed
+the chord integral is a constant multiple of $M$ by integrating
+over pairs of points on lines, and the normalization is
+\cite[(1.19)--(1.20), (1.23)]{LXYZ}. Equivalently, on each
+copy the boundary integrand uses
+$\int_K|x-y|^\alpha\dd y$. Both copies contribute equally.
+
+For an $n$ by $n$ nonzero matrix $B$ put
+$M_B(K)=\int_{K^m}|BAX|^\alpha\dd X$. We will even use
+singular $B$. For $z\in C(\Sph)$ define
+\[
+ K_z=\{x:\langle x,v\rangle\le e^{z(v)}\ \text{for all }v\in\Sph\}.
+\]
+It contains $\B^n$ and lies in $e^\ell\B^n$ for $0\le z\le\ell$,
+where $\B^n$ is the Euclidean unit ball. Write $v^{(i)}$
+for $v$ placed in block $i$ and zeros elsewhere. In any
+orthonormal coordinates in $\R^N$, use the faces of the cube
+$[-1,1]^N$ as charts. A point $d(x)$ has one fixed component
+$\pm1$ and remaining coordinates $x\in[-1,1]^{N-1}$.
+Transform face and block vectors into the same frame. Put
+\begin{equation}\label{fz}
+ f_z(x)=-\log\max_{i,v}(\langle d(x),v^{(i)}\rangle)_+e^{-z(v)}.
+\end{equation}
+Thus $e^{f_z(x)}d(x)$ lies on the boundary of $K_z^m$.
+Choose axes diagonalizing $(BA)^T BA$. Cut each face along
+the coordinate sign boundaries and then into cubes of diameter
+at most $\delta$. Write $Q_j$ for these cubes and define
+\begin{equation}\label{vols}
+ V_j(z)=\int_{Q_j}|BA d(x)|^\alpha e^{q f_z(x)}\,dx,\qquad
+ J_j=\log V_j,\qquad \sum_{j=1}^J V_j=qM_B(K_z).
+\end{equation}
+The last equality uses $X=t d(x)$ with Jacobian $t^{N-1}$.
+All $V_j$ are positive since $BA\ne0$. Let
+\begin{equation}\label{constants}
+ C=2\sqrt m\, e^\ell,\qquad
+ \eps=\tfrac12\delta(2C+C^2\delta)\,2^{q-1}e^{qC\delta}.
+\end{equation}
+Take $q\eps\le1/2$. For instance bisect each free unit interval
+repeatedly until this holds with $\delta$ equal to the cube
+diameter. The number of cubes is then
+$2N(2\cdot 2^k)^{N-1}$ after $k$ bisections.
+
+\begin{theorem}[Angular concavity]\label{th:concave}
+On the entire box $0\le z\le\ell$, each $J_j$ is concave.
+If equality holds at one interior interpolation time for the
+chord joining $z_0,z_1$, then $f_{z_1}-f_{z_0}$ is constant
+on $Q_j$. Consequently equality on every cube implies
+$K_{z_1}$ is a dilation of $K_{z_0}$.
+\end{theorem}
+\begin{proof}
+Let $z_t=(1-t)z_0+tz_1$, $a=z_1-z_0$. Approximate \eqref{fz}
+by the negative logarithm of the $k$-norm of its maximand
+for the probability law uniform on blocks and on the sphere.
+In this proof $k>2$ tends to infinity independently of the
+mesh. Write this approximation as $f$. Convergence is uniform
+in $(x,t)$ by compactness, continuity and monotonicity of the
+norms. The maximum is at least $e^{-\ell}/\sqrt m$ because
+one block of $d$ has length at least $1/\sqrt m$.
+
+Use expectation with density proportional to the $k$th power
+of the maximand. For a unit spatial derivative $\partial_s$
+let $b=(\partial_s\langle d,v^{(i)}\rangle)/
+\langle d,v^{(i)}\rangle$ on the positive part. Direct
+differentiation gives
+\[
+ f_t=\E a,\quad f_s=-\E b,\quad f_{tt}=-k\Var a,\quad
+ f_{ss}=\E b^2-k\Var b,\quad f_{st}=k\Cov(a,b).
+\]
+Indeed the denominator at zero is harmless after multiplying
+by the $k$th power. By H\"older, $\E b^2$ is bounded by the
+inverse square of the $k$-norm since
+$e^{-z_t}|\partial_s\langle d,v^{(i)}\rangle|\le1$.
+For all sufficiently large $k$ it follows that
+\begin{equation}\label{mixed}
+ |\nabla_x f|\le C,\qquad
+ |f_{st}|^2\le(C^2-f_{ss})(-f_{tt}).
+\end{equation}
+For $x,y$ in one cube, integrate along their segment
+$x_u=(1-u)x+uy$. Cauchy--Schwarz and the endpoint bound on
+$f_s$ give
+\begin{equation}\label{segment}
+ |f_t(x)-f_t(y)|^2\le
+ \delta(2C+C^2\delta)\int_0^1(-f_{tt})(x_u)\,du .
+\end{equation}
+
+Let $\nu$ be the probability on this cube with density
+proportional to $|BA d|^\alpha e^{qf}$. For independent
+$x,y\sim\nu$, the law of $x_u$ is bounded by
+$2^{q-1}e^{qC\delta}\nu$. In fact, for $u\le1/2$ fix $y$.
+The inverse Jacobian is $(1-u)^{-(N-1)}$. Signs agree in
+the diagonalizing coordinates, hence
+$|BA d(x_u)|\ge(1-u)|BA d(x)|$. The exponential ratio is
+bounded by \eqref{mixed}. Exchange $x,y$ for the other half.
+This argument is uniform down to rank one. Averaging
+\eqref{segment} proves
+\[
+ \Var_\nu f_t\le\eps\,\E_\nu(-f_{tt}),\qquad
+ J_{j,k}''=q\E_\nu f_{tt}+q^2\Var_\nu f_t
+ \le-\frac{q}{2\eps}\Var_\nu f_t ,
+\]
+where $J_{j,k}$ uses the approximating $f$.
+The limit is concave.
+
+For the equality assertion, equality at one interior time
+forces affinity on the interval. Integrate the last inequality
+against a nonnegative smooth test function equal to one on
+$[\eta,1-\eta]\subset(0,1)$ and supported in $(0,1)$.
+Uniform convergence and integration by parts make the integral
+of the variance there tend to zero. The measures $\nu$ dominate
+a fixed positive multiple of the probability proportional to
+$|BA d|^\alpha$ on the cube, since $f$ is uniformly bounded.
+Cauchy--Schwarz in time therefore makes
+$f_{z_{1-\eta}}-f_{z_\eta}$ constant almost everywhere for this
+fixed probability. It has full support. Pass to $\eta=0$ by
+continuity. On adjacent cubes the constants agree by continuity
+of the ratio of radial functions, including across chart seams.
+The sphere is connected and a product determines its factors.
+\end{proof}
+
+\section{A test using only values of concave programs}\label{sec:criterion}
+
+Write $P_{B,K}$ for the probability obtained by taking the
+weighted cone measure on $K^m$ with weight $|BAX|^\alpha$
+and reading a boundary normal in its unique nonzero block.
+The exceptional set of simultaneous boundary hits has zero
+surface measure. At $B=I$ this is the target map for the
+respective problem. We will apply the test to a probability
+$\mu$ in the reference coordinates. In the symmetric version
+use even $\mu$ and only even $z$.
+
+\begin{lemma}[First variation]\label{lem:variation}
+For $z=\log h_K$ and every continuous $\psi$,
+\begin{equation}\label{var}
+ \left.\frac{d}{dt}\right|_{0}\log\sum_j V_j(z+t\psi)
+       =q\int\psi\dd P_{B,K}.
+\end{equation}
+The same formula for $J_j$ uses the conditional normal law
+from cube $j$. For any $z$ the derivative with the active
+normal exists almost everywhere in the radial variable.
+\end{lemma}
+\begin{proof}
+At almost every ray the boundary has a unique normal, by
+regularity almost everywhere and radial projection. The
+maximizing block and direction in \eqref{fz} must give that
+normal. The derivative of $f$ in the imposed variation is the
+value of $\psi$ there, by compactness of the maximizing set.
+Difference quotients are bounded by $\|\psi\|_\infty$.
+Integration gives the formulas. The underlying radial weight
+is exactly the cone weight by the change of variables in
+\eqref{vols}.
+\end{proof}
+
+Set $\ell=L+1$ and fix the same mesh \eqref{constants} for both
+box sizes $l=L,\ell$. Let $\Delta$ be the closed probability
+simplex on the $J$ cubes. Use
+\begin{equation}\label{profile}
+ F_l(a)=\max_{0\le z\le l}
+ \left\{\sum_j a_j J_j(z)-q\int z\dd\mu\right\},
+ \qquad a\in\Delta .
+\end{equation}
+The dependence on $B,\mu$ is suppressed. A compact, strictly
+interior part of the simplex is
+\[
+ A_\ell=\left\{a\in\Delta:
+ a_j\ge e^{-q\ell} V_j(0)/\textstyle\sum_i V_i(0)\right\}.
+\]
+Define
+\begin{align}
+ H(a)&=\max_{b\in\Delta}
+ \{F_\ell(a)-F_\ell(b)-\langle\log a,a-b\rangle\},\notag\\
+ \D_L(B,\mu)&=\min_{a\in A_\ell}
+ \{F_\ell(a)-F_L(a)+H(a)\}.\label{test}
+\end{align}
+Use $\D_L(P)=\D_L(I,P)$ in Theorem~\ref{th:main}.
+The two gaps are nonnegative by box inclusion and by $b=a$.
+In particular $H$ only asks if the affine function with
+slope $\log a$ through $(a,F_\ell(a))$ lies below $F_\ell$.
+
+\begin{proposition}[Computing the inputs of the test]\label{prop:profiles}
+The functions $F_l$ are finite, continuous and convex on
+$\Delta$ and continuously differentiable in its relative
+interior. There the maximizing body is unique up to scale.
+For an atomic law $\mu=\sum_i p_i\delta_{v_i}$, use in
+\eqref{vols} the formula
+\begin{equation}\label{program}
+ e^{-f(x)}=\max\left\{e^{-l}\max_k|d_k(x)|,\
+    \max_{k,i}e^{-z_i}\langle d_k(x),v_i\rangle_+\right\}.
+\end{equation}
+Here $d_k$ denotes the $k$th $n$-dimensional block of $d$ in
+the original coordinates. Maximize $\sum a_jJ_j-q\sum p_i z_i$
+on $[0,l]^{\#\{i\}}$, tying antipodal variables in the even
+case. This is a concave program with value $F_l(a)$.
+
+For an arbitrary law replace every cell of a finite Borel
+partition of the normal sphere of diameter at most $\gamma$
+by its mass at a representative point, respecting symmetry
+when required. The resulting errors satisfy
+\begin{equation}\label{error}
+ |\Delta F_l|\le qe^l\gamma,\qquad
+ |\Delta\D_L|\le 4qe^\ell\gamma .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Replace $z$ by $\log h_{K_z}\le z$ without changing the body.
+The objective can only increase. These actual supports form
+a compact family, since $1\le h\le e^l$ and $h$ is
+$e^l$-Lipschitz. Thus the maximum exists and the value is
+a maximum of affine functions of $a$ with bounded coefficients.
+For positive $a$ two maximizers give equality for every
+$J_j$ at their midpoint by Theorem~\ref{th:concave}.
+Dilations add the same scalar to every $J_j$. For $\sum u_j=0$
+the derivative is consequently
+\begin{equation}\label{envelope}
+ dF_l(a)[u]=\sum_j u_j J_j(z_a)
+\end{equation}
+at any maximizer $z_a$. Indeed the corresponding linear
+forms at maximizers before and after the increment bound the
+difference quotient. Compactness makes their restrictions to
+the tangent space converge to the same limit. It gives
+continuity of this derivative as well.
+
+For atomic data, retaining the sampled constraints and the
+ball of radius $e^l$ can only enlarge the body at fixed costs.
+Conversely take actual supports of this intersection. All
+sampled costs can only decrease. This proves \eqref{program}.
+The preceding concavity proof applies to the maximum there
+by using a mixture of the uniform law with fixed height $l$
+and the finite constraints with variable heights in the
+$k$-norm approximation. Finally $\log h$ is $e^l$-Lipschitz
+on the compact family. Transporting mass by at most $\gamma$
+proves \eqref{error} by comparing the same competitors, then
+the four values in \eqref{test}.
+\end{proof}
+
+\paragraph{A formulation entirely in scalar data.}
+For clarity, one can take regular refinements of the cube
+charts for the input law. Use integrals of the explicit
+maximum in \eqref{program}, or ordinary Riemann sums tending
+to them. They converge uniformly over the compact height box
+for each finite input. Maxima over the height box and both
+simplex extrema can be taken as limits over finite nets by
+continuity. For example $A_\ell$ is an affine image of
+$\Delta$ by adding its lower bounds to a rescaled simplex.
+Thus \eqref{test} can be specified by a fixed sequence of
+operations on numbers obtained from the input. No support
+or curvature derived from a putative solution occurs in
+these operations. In particular, if $P_i$ uses cells of diameter at
+most $1/i$, the size-$L$ condition is equivalent to the
+countable family of explicit inequalities
+$\D_L(P_i)\le 4qe^\ell/i$ for every $i\ge1$ by \eqref{error}.
+Integration before optimization preserves
+concavity. An arbitrary quadrature at a fixed mesh need
+not preserve it.
+
+\begin{theorem}[Reconstruction]\label{th:recon}
+For every nonzero $B$, the minimizing vectors with value
+zero in \eqref{test} correspond bijectively to the solutions
+of $P_{B,K}=\mu$ of aspect at most $e^L$, up to dilation.
+The correspondence sends $K$ to its normalized vector of
+$V_j$ and recovers $K$ from any optimizer of $F_L$ there.
+\end{theorem}
+\begin{proof}
+For interior $a$, by convexity and \eqref{envelope},
+\begin{equation}\label{match}
+ H(a)=0\quad\Longleftrightarrow\quad
+ a_j=\frac{V_j(z_a)}{\sum_i V_i(z_a)}
+ \quad\text{for an optimizer of }F_\ell(a).
+\end{equation}
+Indeed a supporting slope must agree with the derivative
+modulo a constant. If also $F_L=F_\ell$, an optimizer in the
+smaller box is one in the larger. Replace it by actual log
+support and add $1/2$ to this support to move strictly inside
+the larger box. The objective and the ratios are invariant
+under a common shift. At this point arbitrary variations are
+allowed. By \eqref{match} the first variation of the weighted
+sum of logs is the first variation of the log of the sum.
+Lemma~\ref{lem:variation} now gives $P_{B,K}=\mu$.
+Even tests suffice for two even measures.
+
+Conversely, scale a solution to minimum support one and
+take its normalized $V_j$ as $a$. The ball bounds show
+$a\in A_\ell$. At its log support, \eqref{var} and
+\eqref{match}'s ratio formula give zero derivative of the
+objective in \eqref{profile} along every chord of the larger
+box. Concavity makes this a global maximum in both boxes.
+The same ratio identity then gives $H=0$.
+Uniqueness for fixed $a$ follows from
+Proposition~\ref{prop:profiles}.
+\end{proof}
+
+One consequence is that the solution set in a fixed chart,
+with $\min h=1$, is homeomorphic to its set of zero witnesses.
+Continuity in one direction follows from radial integration,
+and in the other from compactness and uniqueness. In
+particular different solutions of the same inverse problem
+must differ in the masses of these predetermined cones.
+
+\subsection{Stability once the cone masses are recorded}
+
+The same variance bound gives a quantitative inverse estimate.
+Use the diagonalizing frame of Section~\ref{sec:local} and
+normalize $\|B\|_{\rm op}=1$. Let $W_1$ use Euclidean distance
+on the unit sphere.
+
+\begin{theorem}[Stability of reconstruction]\label{th:stable}
+Fix $0<l\le\ell$ and a mesh as in \eqref{constants}.
+Let $K_i$ be maximizing bodies in \eqref{profile} for
+$(a^i,\mu_i)$, $i=0,1$, in the same chart, where
+$a^i\in A_\ell$. Then
+\begin{equation}\label{stable}
+ \inf_{c\in\R}\|\log\rho_{K_1}-\log\rho_{K_0}-c\|_\infty
+ \le C_1\big(W_1(\mu_0,\mu_1)+\|a^0-a^1\|_1\big)^{1/(q+1)} .
+\end{equation}
+The constant depends only on dimension, powers, $\ell$ and the
+mesh. In particular it works for any two actual solutions in
+the box, each with its own normal law and recorded cone masses.
+\end{theorem}
+\begin{proof}
+Use actual log supports $z_i$ in the box, $z_t=(1-t)z_0+tz_1$,
+$\psi=z_1-z_0$, $g=f_{z_1}-f_{z_0}$, and write $J_j'(t)$
+for derivatives along this chord. Let $\omega_j$ be the
+probability on $Q_j$ proportional to $|BA d|^\alpha$.
+The variance estimate in Theorem~\ref{th:concave} yields
+\begin{equation}\label{dergap}
+ J_j'(0)-J_j'(1)\ge c_1\Var_{\omega_j}g .
+\end{equation}
+Indeed, for the smooth approximations the varying probability
+dominates $c_2\omega_j$ since both radial bounds are uniform.
+Integrate the estimate on $[0,1]$ and use convexity of variance
+as a quadratic form on functions, applied to the time average
+of $f_t$. Endpoint derivatives converge: at each regular ray
+the probability on the constraints in the $k$-norm computation
+concentrates on the unique maximizing normal. Boundedness by
+$\|\psi\|_\infty$ then gives dominated convergence.
+
+At the first maximum the forward derivative of the objective
+is nonpositive, and at the second the derivative in the same
+orientation is nonnegative. Subtracting gives
+\begin{align*}
+ \sum_j a^0_j(J_j'(0)-J_j'(1))
+ &\le q\int\psi\dd(\mu_0-\mu_1)
+       +\sum_j(a^1_j-a^0_j)J_j'(1)\\
+ &\le 2qe^\ell W_1(\mu_0,\mu_1)+q\ell\|a^1-a^0\|_1 .
+\end{align*}
+The lower bounds for the $a_j^0$ are uniformly positive by
+compactness of the normalized diagonal singular values in
+the chosen frame. Finally, any intersected ball of sufficiently
+small radius $r$ centered in $Q_j$ has $\omega_j$ mass at
+least $c_3 r^{N-1+\alpha}$. It contains a subcube of side
+comparable to $r$. In a coordinate of largest singular value
+of $BA$ the absolute coordinate of $d$ is either one or at
+least a constant times $r$ on half of that subcube.
+Since $g$ has uniformly bounded Lipschitz constant, at an
+extremum with deviation at least half the oscillation from
+its mean one obtains
+$\Var_{\omega_j}g\ge c_4(\operatorname{osc}_{Q_j}g)^{q+1}$.
+Here one can choose the ball radius a fixed small multiple
+of the oscillation, which is itself uniformly bounded.
+Sum along adjacent cubes and use rays in the first block
+to read off the ratio of the two single-body radial functions.
+This proves \eqref{stable}.
+\end{proof}
+
+In particular the unrecorded shape can be recovered continuously
+from finite input approximations at fixed positive cone weights.
+The estimate leaves open sensitivity in determining the weights
+themselves, as one expects at a fold.
+
+\section{Linear normalization and the singular boundary}\label{sec:john}
+
+Let $B=U\operatorname{diag}(\lambda_1,\dots,\lambda_n)$
+with $U$ orthogonal, $0\le\lambda_i\le1$, $\max_i\lambda_i=1$.
+For invertible $B$ put
+\[
+ T_B(v)=B^Tv/|B^Tv|,\qquad P_B=(T_B)_\#P .
+\]
+Then $BL$ in physical space solves the problem precisely when
+$P_{B,L}=P_B$ in reference space. This follows by the
+change of variables in $M$ and variation of
+$h_{BL}(v)=|B^Tv|h_L(T_Bv)$. For clarity we use $K$ for
+the reference body below. The cube frame is now fixed even
+as $B$ varies. For $m=1$ take the standard frame and for
+$m=2$ take $(x-y,x+y)/\sqrt2$ in block notation.
+
+In the even problem set $L=\log\sqrt n$ and let $\Gamma(P)$
+be the closure of the pairs $(B,P_B)$ for invertible $B$
+as above, using weak convergence for probabilities. Define
+\begin{equation}\label{det}
+ \mathcal T(P)=
+ \max\big(\{|\det B|:(B,\mu)\in\Gamma(P),\
+                   \D_L(B,\mu)=0\}\cup\{0\}\big).
+\end{equation}
+\begin{theorem}\label{th:john}
+An origin-symmetric solution exists exactly when
+$\mathcal T(P)>0$. For fixed $n,m,\alpha$ the number of cone
+weights needed is bounded independently of $P$ and of the
+eccentricity of a solution.
+\end{theorem}
+\begin{proof}
+The quantities $V_j$ on the compact support family are
+jointly continuous and strictly positive even for singular
+$B$ in this family. Formula \eqref{profile} is continuous in
+$(B,\mu,a)$ by compactness. The lower bounds defining $A_\ell$
+vary continuously, so \eqref{test} is continuous as well.
+Hence the maximum exists. At a positive determinant the
+graph is closed by continuity of $T_B$. Theorem~\ref{th:recon}
+therefore gives a physical solution. Conversely, John's theorem
+\cite{John} places a symmetric body between a centered
+ellipsoid and its $\sqrt n$ multiple. Absorb the right
+orthogonal factor of the ellipsoid map into the reference
+body and a common scale into the physical dilation. This
+gives the required chart with positive determinant.
+\end{proof}
+
+Equivalently one can minimize $\D_L(B,P_B)$ over
+$\min_i\lambda_i\ge1/k$ for each integer $k$ and require at
+least one zero minimum. The unrestricted problem uses the
+identity chart and increasing $L$ in Theorem~\ref{th:recon},
+since the center of the normalizing ellipsoid need not be
+zero. This completes the proof of Theorem~\ref{th:main}.
+
+\begin{theorem}[Loss of rank]\label{th:collapse}
+Suppose $B_i\to B$ as above with $B_i$ invertible and
+$B$ singular. Let $E=\ker B^T$, $d=\dim E$. Suppose
+$P_i\to P$ weakly, $P_i(E)\to P(E)$ and
+$(T_{B_i})_\# P_i\to\mu$. If $\D_L(B,\mu)=0$ then
+\begin{equation}\label{wall}
+ qP(E)=m d .
+\end{equation}
+In particular the conclusion holds for every singular zero
+in \eqref{det}. If no proper nonzero subspace satisfies
+\eqref{wall}, all symmetric solutions of the fixed problem,
+normalized to maximum support one, form a compact family of
+full-dimensional bodies.
+\end{theorem}
+\begin{proof}
+Restrictions to $E$ converge weakly to the restriction of
+$P$: each subsequential limit is dominated by $P$, supported
+on $E$, and has its full mass there. Hence the complements
+converge too. Pass to a subsequence so that $B_i^TE$ tends
+to a $d$-plane $G$. On compact sets off $E$ the maps converge
+uniformly to $T_B$, with image in $F=\im B^T$. The limiting
+mass from outside $E$ is thus carried by $F$, and that from
+$E$ by $G$.
+
+By reconstruction $\mu=P_{B,K}$ for a full-dimensional $K$.
+Its support spans. Indeed the boundary weight is positive
+almost everywhere: for $m=1$ the intersection of the boundary
+with $\ker B$ is radially null, and for $m=2$ the integrated
+weight is strictly positive. Surface area normals span and
+their closed support defines the body by its supporting
+halfspaces \cite{Sch}. Thus $F+G=\R^n$, so $F,G$ are
+complementary and $\mu(G)=P(E)$.
+
+In the primal coordinates $x=x_F+x_G$ with
+$x_F\in G^\perp,\ x_G\in F^\perp$, constraints from $F$ and
+$G$ involve only their respective coordinates. Hence $K$
+is a Cartesian product in these coordinates. Since
+$F^\perp=\ker B$, dilating the $x_G$ factor by $e^t$ on all
+copies changes $M_B$ by $e^{mdt}$. The logarithmic normal
+variation is one on $G$ and zero on $F$, so its derivative
+is $q\mu(G)$. Equivalently, integrate the divergence of the
+linear projection $x\mapsto x_G$ in each copy. Its trace
+is $d$, the weight is constant on its fibers and the boundary
+flux is exactly the cone mass on $G$. This proves \eqref{wall}.
+A sequence of symmetric solutions losing interior after
+normalization would have a singular limiting John map.
+Continuity of \eqref{test} would give a singular zero.
+Ordinary compactness and continuity of the cone measures
+under full-dimensional convergence finish the proof. The
+latter follows also by radial convergence and convergence
+of normals at regular limiting rays.
+\end{proof}
+
+The mass-convergence assumption at $E$ matters. Weak
+convergence alone allows mass on moving directions to arrive
+at $E$ at the same rate as a singular value vanishes.
+The test \eqref{det} uses the closed graph of pairs for
+precisely this reason.
+
+\section{Bifurcation and the shape of the range}
+\subsection{How many directions can lose concavity?}
+
+The reduction has a differential consequence that does not
+require isolated solutions. Consider the usual log moment
+minus the linear data term, in any finite collection of log
+support variations about a symmetric solution. Work in a
+John chart as in Section~\ref{sec:john}, with the solution
+strictly inside the larger box after scaling.
+Use $a_j=V_j/\sum V_i$ at that solution.
+
+\begin{proposition}\label{prop:index}
+Whenever the second differential of the log moment exists
+in the chosen variations, its positive index is at most
+$J-1$, with $J$ bounded as in \eqref{constants} for
+$\ell=1+\log\sqrt n$. The same bound holds for variations
+of the log widths of any finite active slab system.
+\end{proposition}
+\begin{proof}
+On a line of variation put $w_j=J_j'(0)$. These derivatives
+exist by Lemma~\ref{lem:variation}. Concavity gives
+$J_j(t)\le J_j(0)+tw_j$. Therefore
+\[
+ \log\sum V_j(t)-\log\sum V_j(0)
+ \le \log\sum a_j e^{tw_j}.
+\]
+The two first derivatives agree. Thus the second differential
+is bounded above by the quadratic form $\Var_a(w)$ of rank
+at most $J-1$. For finite active slabs insert a redundant
+ball constraint in the larger box and use \eqref{program}
+locally. A change of physical coordinates adds fixed constants
+to log supports and to log moment and composes directions
+with a fixed sphere map, preserving the index.
+\end{proof}
+
+There is an exact local comparison where the inner problem
+has an invertible Hessian. In finite log-width coordinates
+modulo constants let $X$ have rows $D J_j$, and let
+$H_0=-\sum a_j D^2J_j$. Assume $C^2$ dependence, all slabs
+active, the truncating ball inactive, and $H_0>0$.
+Then the full Hessian and that of the reduced function
+$F_\ell(a)-\sum_j a_j\log a_j$ on the simplex tangent space
+are respectively
+\[
+ -H_0+X^T(\operatorname{diag}a-aa^T)X,\qquad
+ XH_0^{-1}X^T-\operatorname{diag}(1/a_j)\big|_{\sum u_j=0},
+\]
+where the restriction applies to the whole second form.
+Indeed the implicit function theorem differentiates the
+optimizer equation, and local stationarity is global
+optimality by concavity. Both forms have identical positive
+index and nullity by taking the two Schur complements of
+\[
+ \begin{pmatrix}
+ -H_0&X^T\\ X&-\operatorname{diag}(1/a_j)
+ \end{pmatrix}
+\]
+on the product with the simplex tangent space. The constrained
+inverse of $\operatorname{diag}(1/a_j)$ is
+$\operatorname{diag}a-aa^T$. This comparison indicates where
+a fold can occur. The range test uses no Hessian assumption.
+
+\subsection{The range has a curved, nonconvex boundary}\label{sec:curve}
+
+The fold calculation can be used to rule out a class of
+possible simpler answers to the range problem. Keep the
+three pairs of Theorem~\ref{th:diagram} and allow the two
+sloping masses to differ. They now have totals
+$(1-b+w)/2$ and $(1-b-w)/2$.
+
+\begin{theorem}\label{th:curved}
+Near $(w,b)=(0,b_Y)$ the range for symmetric solutions is
+exactly
+\[
+ b\le\max\{B_+(w),B_+(-w)\}
+\]
+for a real analytic function with $B_+(0)=b_Y$,
+$B_+'(0)<0$ and $B_+''(0)<0$. In particular the range is
+nonconvex. Even with the normals fixed, no finite Boolean
+combination of linear mass inequalities describes it.
+\end{theorem}
+\begin{proof}
+With $s=1/10$ and $c=s(1+s^2)$ put
+\[
+ H=c+3s^2r-3r^3,\quad J=c+(1+4s^2)r,\quad
+ T=d(H-Jd^2),\quad N=3r(1+s^2d^2)+r^3 .
+\]
+Let $U$ be the denominator of $W(r,d^2)$.
+The mass map is $b=N/U,\ w=T/U$ by the side integrals.
+At the upper fold with $d>0$ we have $r=r_0$,
+$d=\sqrt{H/J}$ and $w_d=-2H/U<0$. Thus $(r,w)$ are
+analytic coordinates there. In these coordinates the
+function $b$ at $w=0$ is $Y$, which has a nondegenerate
+maximum. Maximizing locally in $r$ gives the analytic
+function $B_+$. Its slope is
+\[
+ \lambda=B_+'(0)
+   =-\frac{6rs^2d+b_Y(12sr^2d+4cd^3)}{2H}<0.
+\]
+To see strict curvature consider
+$G=N-b_Y U-\lambda T$ with the two multipliers held fixed.
+At this point $G$ and its first derivatives vanish. Its
+second derivatives are
+\begin{align*}
+ G_{rr}&=6r-b_Y(24r+12s-12sd^2)+18\lambda rd,\\
+ G_{dd}&=6rs^2+b_Y(12sr^2+12cd^2)+6\lambda Jd,\\
+ G_{rd}&=6s^2d+24b_Ysrd-\lambda(3s^2-9r^2-3(1+4s^2)d^2).
+\end{align*}
+For explicit rational bounds, the derivative polynomial
+$U_0'V_0-U_0V_0'$ of Section~\ref{sec:plane} has opposite signs at
+$.20314,.20315$. Substitution gives
+$.5121<d<.5124$, $.6405<b_Y<.6412$,
+$-.351<\lambda<-.348$. The three displayed entries lie in
+$(-3.2,-3.0)$, $(-.10,-.08)$ and $(-.24,-.19)$ respectively.
+The Hessian is negative definite. At a critical point the
+Hessian of $b-\lambda w$ is the Hessian of $G$ divided by
+$U$, transformed by congruence in the new coordinates.
+Its Schur complement gives $B_+''(0)<0$.
+
+The negative-$d$ fold is obtained by reflection. These
+are all preimages at $(0,b_Y)$ by \eqref{branches}. None
+can enter from infinity near these data: Lemma~\ref{c-thin} excludes collapse since none of
+the three masses equals $1/4$. Compactness therefore
+excludes other branches in a neighborhood. Each fold fills
+the region just below its maximum, which proves the local
+description. For small $w>0$ the two upper boundary points
+at $\pm w$ have equal heights strictly above $b_Y$.
+Their midpoint is outside the range. On either side of zero
+a strictly curved arc is present, whereas the boundary of
+a finite Boolean combination of linear inequalities lies in
+a finite union of lines.
+\end{proof}
+
+\section{Two extensions and limits of the criterion}
+
+\subsection{Positive powers in the prescribed measure}
+For $p>0$ prescribe the probability proportional to
+$h_K^{-p}\dd P_K$, with $P_K$ denoting either normalized
+measure. On the identity chart replace the linear penalty
+in \eqref{profile} by
+\[
+ \frac{q}{p}\log\int e^{p z}\dd P .
+\]
+This is convex by H\"older, increasing, and changes by $qc$
+on adding $c$ to $z$. Its derivative is $q$ times expectation
+against the probability proportional to $e^{pz}\dd P$.
+The proof of Theorem~\ref{th:recon} now gives exactly the
+stated prescription. Compactness, uniqueness of the inner
+body and the atomic program follow as before. Under a transport
+of distance at most $\gamma$, actual log supports differ by at
+most $e^l\gamma$ on coupled pairs, so the penalty changes by
+at most $qe^l\gamma$. For the John chart push forward the
+probability proportional to $|B^Tv|^p\dd P(v)$ by $T_B$.
+This is the factor dictated by the transformation of support.
+The assertion here concerns normalized measures. The
+unnormalized measure scales by degree $q-p$, so at $p=q$
+its total must be checked separately.
+
+\subsection{The interpolation threshold}
+We return to the dual index $q$ in the one-copy problem.
+For the range $q\le n$ we use the following input from
+\cite{rankpaper}, the logarithmic interpolation lemma in the
+section on products of singular weights. For symmetric bodies
+and weight $w$ a locally integrable product of inverse norm
+powers of linear images, including the empty product,
+\[
+ \M_w([h_K^{1-t}h_L^t])\ge
+             \M_w(K)^{1-t}\M_w(L)^t,\qquad 0<t<1 .
+\]
+This covers $w(x)=|x|^{q-n}$ in the indicated range.
+The preceding supercritical results do not use this input.
+
+For the Euclidean integral $M_q(K)=\int_K |x|^{q-n}dx$ define
+$K+_{p,\lambda}L=[((1-\lambda)h_K^p+\lambda h_L^p)^{1/p}]$.
+
+\begin{corollary}\label{c-transition}
+Fix $0<p<1$. For every $q>0$ every even spanning probability
+is the probability normalization of some $\widetilde C_{p,q}$.
+The following properties are equivalent.
+\begin{enumerate}
+\item $q\le n$.
+\item The normalized problem has a unique shape up to dilation
+for every such probability.
+\item For every pair of bodies and $0<\lambda<1$ one has
+\[
+  M_q(K+_{p,\lambda}L)^{p/q}\ge
+          (1-\lambda) M_q(K)^{p/q}+\lambda M_q(L)^{p/q}.
+\]
+\end{enumerate}
+In the valid range equality in the last display requires
+dilates, and dilates give equality. For $p\ne q$ unnormalized
+data fix the dilation as well. If $p=q$, dilation does not
+change the measure.
+\end{corollary}
+
+\begin{proof}
+The maximization leading to \eqref{c-station} works for $M_q$
+at every $q>0$. Local integrability gives continuity along
+degenerations by dominated convergence. The cost is bounded
+below on circumradius-one bodies by spanning.
+
+For $q\le n$ use just the inequality in the interpolation input above,
+with no equality classification. Normalize both bodies to
+$M_q=1$ by rescaling. If
+$A=M_q(K)^{1/q}$, $B=M_q(L)^{1/q}$ and
+$C^p=(1-\lambda)A^p+\lambda B^p$, the defining support data
+divided by $C$ are the $p$-mean of the normalized supports
+with parameter $\lambda B^p/C^p$. Bound this mean below by the
+geometric mean, apply logarithmic interpolation and rescale.
+
+For uniqueness, assume the interpolation inequality in item 3.
+By \eqref{c-var} in $h^p$ coordinates, its tangent at $K$ yields
+\begin{equation}\label{c-powerfirst}
+ \left(\frac{M_q(L)}{M_q(K)}\right)^{p/q}
+ \le\frac{\int h_L^p\,d\widetilde C_{p,q}(K)}
+          {\int h_K^p\,d\widetilde C_{p,q}(K)} .
+\end{equation}
+Thus a solution maximizes $\Phi_p$ for its own probability
+data. For $q\le n$ any two maximizing shapes can be scaled
+to equal $M_q$ and equal cost. Interpolating logarithmically
+preserves the lower bound on $M_q$ while decreasing the cost
+strictly by the arithmetic-geometric mean inequality unless
+the supports agree on the data. In that case reconstruction
+from normal support gives the same body. For equality in item 3,
+the normalized $p$-interpolant and log interpolant must coincide
+by inclusion and positivity. At regular normals of this common
+body both support bounds must be attained, since some constraint
+in each description is active by compactness, and the supporting
+normal is unique. Hence normalized endpoint supports agree
+there. Both normalized bodies lie inside the common body by
+reconstruction and have its mass. They coincide.
+
+For $q>n$ Theorem~\ref{c-th:many} rules out item 2. In the
+construction of Section~\ref{c-sec:three} the reflection-invariant
+stationary body does not maximize $\Phi_p$ without symmetry.
+This contradicts \eqref{c-powerfirst} and rules out item 3.
+\end{proof}
+
+\subsection{Finite decision at even integral excess}
+\begin{proposition}\label{prop:algebra}
+For $\alpha=q-mn$ a positive even integer and atomic input
+with algebraic directions and weights, existence in both
+problems is decidable by finite real algebraic operations
+and order tests with quantifier elimination. The solution set
+up to scale has a semialgebraic description, including all
+degenerate branches. For a finite set of directions the
+parameter space of positive masses admits a finite
+semialgebraic partition on which the solution fibers have
+constant semialgebraic homeomorphism type.
+\end{proposition}
+\begin{proof}
+Use positive supports at the specified unit normals,
+requiring that their positive hull is the whole space and
+tying opposite supports in the symmetric case. Exact
+realization forces a polytope with these facets by equivalence
+to surface area measure. Fix one support to one. Each vertex
+is obtained from an invertible subsystem of $n$ equalities.
+Feasibility, coincidences and incidences are decided by
+finitely many polynomial sign conditions. Triangulate the
+faces on each resulting type, for example by barycentric
+subdivision, and cone from zero to triangulate the body.
+The boundary masses integrate support times a polynomial
+over facet simplices for $m=1$, and over products of facet
+and body simplices for $m=2$. Affine substitution reduces
+these to monomial integrals on standard simplices times
+algebraic Jacobians. Equate them to the specified fractions
+of the positive total. This is a finite semialgebraic system.
+Real quantifier elimination and semialgebraic triviality
+\cite{BCR,Hardt} give the claims.
+\end{proof}
+
+The general criterion has a different scope. Its outer
+variables have a uniform dimension bound for symmetric data
+even when the support is infinite. Its value functions need
+limits for general data. We do not obtain a finite list of
+linear subspace inequalities, an a priori bound on the
+number of solutions, or a finite precision decision at a
+zero gap. The explicit diagram in Section~\ref{sec:plane}
+illustrates why degree alone leaves part of the range
+undetermined.
+
+\par\medskip
+\noindent\textbf{Use of AI.}
+OpenAI Codex was used extensively for literature searches,
+mathematical exploration, argument development and writing.
+AI generated substantial parts of the mathematics and text
+under human direction. Parts of this work have been checked
+and understood by a human. This preprint has not undergone
+independent peer review or formal verification.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{HLYZ}
+Y.~Huang, E.~Lutwak, D.~Yang and G.~Zhang.
+Geometric measures in the dual Brunn--Minkowski theory and their
+associated Minkowski problems. \emph{Acta Math.} 216 (2016).
+\href{https://doi.org/10.1007/s11511-016-0140-6}{doi:10.1007/s11511-016-0140-6}.
+\bibitem{XY}
+G.~Xiong and K.~Yang. The uniqueness and non-uniqueness of
+solutions to the even dual Minkowski problem.
+\href{https://arxiv.org/abs/2608.01912}{arXiv:2608.01912}.
+\bibitem{LXYZ}
+E.~Lutwak, D.~Xi, D.~Yang and G.~Zhang. Chord measures in
+integral geometry and their Minkowski problems.
+\href{https://arxiv.org/abs/2502.08082}{arXiv:2502.08082}.
+\bibitem{BLYZZ}
+K.~J.~B\"or\"oczky, E.~Lutwak, D.~Yang, G.~Zhang and Y.~Zhao.
+The dual Minkowski problem for symmetric convex bodies.
+\href{https://arxiv.org/abs/1703.06259}{arXiv:1703.06259}.
+\bibitem{CL}
+S.~Chen and Q.-R.~Li.
+\href{https://maths-people.anu.edu.au/~liq/papers/Planar-Dual-Mink.pdf}{On the planar dual Minkowski problem}.
+\emph{Adv. Math.} (2018).
+\bibitem{Mon}
+C.~Monahan. A topological approach to the discrete dual
+Minkowski problem.
+\href{https://arxiv.org/abs/2611.13375}{arXiv:2611.13375}.
+\bibitem{degree}
+K.~Yang and X.~Ma. \href{https://github.com/yollsplus/maths/tree/main/publications/minkowski-degree}{Topological degree and discrete existence in dual Minkowski problems}. Preprint (2026).
+\bibitem{DM}
+A.~Delalande and Q.~M\'erigot. Quantitative stability of
+optimal transport maps under variations of the target measure.
+\href{https://arxiv.org/abs/2103.05934}{arXiv:2103.05934}.
+\bibitem{LM}
+C.~Letrouit and Q.~M\'erigot. Gluing methods for quantitative
+stability of optimal transport maps.
+\href{https://arxiv.org/abs/2411.04908}{arXiv:2411.04908}.
+\bibitem{Ber}
+J.~Bertrand.
+\href{https://www.math.univ-toulouse.fr/~bertrand/GGaussImageP.pdf}{On the Gauss image problem}.
+\bibitem{HP}
+M.~Henk and H.~Pollehn. Necessary subspace concentration
+conditions for the even dual Minkowski problem.
+\href{https://arxiv.org/abs/1703.10528}{arXiv:1703.10528}.
+\bibitem{EH}
+K.~Eller and M.~Henk. On subspace concentration for dual
+curvature measures.
+\href{https://arxiv.org/abs/2302.09917}{arXiv:2302.09917}.
+\bibitem{LLS}
+Y.~Liu, X.~Lu and Q.~Sun. A unified approach to logarithmic
+Brunn--Minkowski inequalities and logarithmic Minkowski
+problems for geometric functionals.
+\href{https://arxiv.org/abs/2611.33043}{arXiv:2611.33043}.
+\bibitem{LWZ}
+H.~Li, Y.~Wan and Y.~Zhang. Brunn--Minkowski inequalities for
+chord integrals. \href{https://arxiv.org/abs/2611.34385}{arXiv:2611.34385}.
+\bibitem{Tao}
+J.~Tao. On the $L_p$ Brunn--Minkowski inequality for planar
+dual quermassintegrals.
+\href{https://arxiv.org/abs/2610.09636}{arXiv:2610.09636}.
+\bibitem{Sch}
+R.~Schneider. \emph{Convex Bodies: The Brunn--Minkowski
+Theory}. Second edition, Cambridge University Press, 2014.
+\bibitem{John}
+F.~John. Extremum problems with inequalities as subsidiary
+conditions. In \emph{Studies and Essays Presented to R. Courant
+on His 60th Birthday}, 187--204 (1948).
+\bibitem{rankpaper}
+K.~Yang and X.~Ma. \href{https://github.com/yollsplus/maths/tree/main/publications/rank-constraints}{Rank constraints in convex geometry and weighted integration}. Preprint (2026).
+\bibitem{BCR}
+J.~Bochnak, M.~Coste and M.-F.~Roy. \emph{Real Algebraic
+Geometry}. Springer, 1998.
+\bibitem{Hardt}
+R.~M.~Hardt. Semi-algebraic local-triviality in semi-algebraic
+mappings. \emph{Amer. J. Math.} 102 (1980), 291--302.
+\end{thebibliography}
+\end{document}

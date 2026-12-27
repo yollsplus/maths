@@ -1,0 +1,683 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.09in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdfauthor={Kezhuo Yang and Xiaobin Ma},pdftitle={Optimal adaptive sampling for a recommendation list}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Adaptive recommendation}
+\fancyhead[R]{\small\color{ink}K. Yang and X. Ma}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Optimal adaptive sampling for a recommendation list\par}
+\vspace{9pt}
+\begin{tabular}{@{}c@{\hspace{1.4em}}c@{}}
+\href{https://orcid.org/0009-0008-8261-0596}{\textbf{Kezhuo Yang}} &
+\href{https://orcid.org/0009-0009-4551-1916}{\textbf{Xiaobin Ma}}\\[2pt]
+{\small Shanghai Jiao Tong University} &
+{\small South China University of Technology}
+\end{tabular}\\[6pt]
+{\small Preprint \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+
+\begin{abstract}
+A pool of $K$ items has an unknown relevant subset. Each query
+reveals one membership bit with an independent symmetric error.
+After $T$ queries the learner recommends $r$ items. Under an
+exchangeable prior a single rule simultaneously maximizes every
+upper tail of the hit count at every finite budget. Query either
+rank $r$ or rank $r+1$ by signed feedback count, and recommend the
+top $r$. The rule is also minimax after random relabeling.
+For a fixed number $m$ of relevant items we determine the exact
+optimal error exponent for every nontrivial hit threshold. The
+formula has three regimes. It includes the known three-message
+feedback exponent and gives a strict gain over every
+nonadaptive design for exact support
+recovery whenever $K>2$. We also derive an optimal policy and
+exponent for Brownian observations at a deterministic deadline,
+allowing heterogeneous prior weights for the policy theorem.
+\end{abstract}
+
+\section{Model and statements}
+
+Let $S\subset[K]=\{1,\ldots,K\}$ be the relevant set.
+A query to $i$ gives $+1$ with probability $q=1-p$ if $i\in S$
+and with probability $p$ otherwise, where $0<p<1/2$. The other
+outcome is $-1$. There is fresh independent noise at each query.
+The learner adaptively chooses $T$ queries, with repetitions
+allowed, and returns a set $A$ of size $1\le r<K$. Its hit count
+is $|S\cap A|$. Scores start at zero and the queried score is
+incremented by the signed outcome. Rank one has the largest score.
+
+This is a binary relevance model. Sampling an item amounts to
+requesting another noisy assessment of that item. It is also a
+controlled multiple hypothesis test, with hypotheses indexed by
+subsets. It permits randomization in all decisions. The noise rate
+is common to all items and independent of the history.
+
+\begin{theorem}[Finite-budget optimality]\label{finite}
+Suppose $\Pr(S)=c_{|S|}$, with arbitrary nonnegative coefficients
+normalized to give a probability distribution. At each step query
+an item of current rank $r$ or $r+1$, choosing freely between
+the two ranks and among ties. Return a highest-scoring set of
+size $r$. This rule maximizes
+\[
+             \E\, U_{|S|}(|S\cap A|)
+\]
+for every family of nondecreasing real functions $U_m$ and every
+$T\ge0$. With a uniform random permutation of labels applied to
+a fixed such rule, it is also minimax separately for every support
+size $m$. Neither $m$ nor $p$ is needed to run it.
+\end{theorem}
+
+Thus, for example, the same policy maximizes expected hits,
+the chance of at least one hit, and the chance of returning only
+relevant items. It does so simultaneously, without selecting a
+utility in advance. The proof uses the one-step size of a score
+change and commutation of operators for different items.
+
+Let $P_T$ be the smallest possible worst-case probability of
+fewer than $\ell$ hits over sets of size $m$. Assume
+\[
+ 1\le m<K,\qquad \max(0,m+r-K)<\ell\le\min(m,r)
+\]
+to exclude deterministic answers. Write $\rho=q/p$ and use
+natural logarithms. Define
+\begin{equation}\label{chern}
+ c(s)=-\log\big(p\rho^s+q\rho^{-s}\big),\qquad 0\le s\le1 .
+\end{equation}
+This strictly concave function satisfies $c(s)=c(1-s)$.
+
+\begin{theorem}[Reliability of a list]\label{exp}
+With $K,m,r,\ell,p$ fixed,
+\begin{equation}\label{formula}
+ \lim_{T\to\infty}-T^{-1}\log P_T=c(\lambda),\qquad
+ \lambda=\max\left\{\frac12,\frac{\ell}{r+1},
+                       1-\frac{m-\ell+1}{K-r+1}\right\}.
+\end{equation}
+For exact support recovery, $r=m=\ell$, the answer is
+$c(1/(\max(m,K-m)+1))$. For a single relevant item and a list
+of size $r$ it is $c(1/(K-r+1))$.
+\end{theorem}
+
+\paragraph{Relation to controlled sensing.}
+The example of \cite[Section~V]{NAV} has $K=3$ and $m=r=\ell=1$,
+up to the names of the two outcomes. Its open-loop exponent is
+$2c(1/2)/3$. Equation (26) of that paper achieves $c(1/3)$
+adaptively, with upper bound $c(1/2)$. Theorem~\ref{exp} gives
+$c(1/3)$ as the optimum. This special case is already known
+in feedback coding. For a single target a query isolates one
+message on a binary symmetric channel with feedback. For three
+messages every nonconstant binary partition is of this form up
+to swapping the outputs. Mergen \cite{GM} studies this
+correspondence and the single-target endpoints $r=1,K-1$,
+including arbitrary prior weights, a Bellman exchange and sharp
+prefactors for singleton decoding. Our focus is the full range
+of list sizes, multiple relevant items, and the dependence on
+the required overlap. For general active simple tests see the
+differential-game formulation of \cite{V} and the PDE bounds of
+\cite{VM}. Our finite-horizon comparison and the proof of
+\eqref{formula} use only the special response structure above.
+
+\section{A commuting-operator argument}
+
+Use a reference law under which every query has positive outcome
+with probability $p$. At a score vector $x\in\mathbb Z^K$ the
+likelihood of a path under $S$ relative to this reference is
+$\rho^{\sum_{i\in S}x_i}$. This remains true under adaptive choices
+because the action kernels cancel. For a terminal list $A$ set
+\[
+ f_A(x)=\sum_{S\subset[K]} c_{|S|}
+    \rho^{\sum_{i\in S}x_i} U_{|S|}(|S\cap A|),\qquad
+ f(x)=\max_{|A|=r} f_A(x).
+\]
+If $j\in A$, $i\notin A$ and $x_i\ge x_j$, exchanging $j$ for
+$i$ cannot decrease $f_A$. Pair sets differing by that same
+exchange. For a fixed remainder the utility difference is
+nonnegative and multiplied by a nonnegative factor proportional
+to $\rho^{x_i}-\rho^{x_j}$. Thus any top $r$ is optimal.
+
+For a function $v$ on the score lattice define
+\[
+ L_i v(x)=p v(x+e_i)+q v(x-e_i),\qquad
+ v_0=f,\qquad v_{n+1}(x)=\max_i L_i v_n(x).
+\]
+The optimum Bayes utility is $v_T(0)$. All the $v_n$ are
+permutation invariant. Each $f_A$ is harmonic under every $L_i$
+because $p\rho+q/\rho=1$. The operators are positive and commute.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+For one step, $L_i f\ge f$ for every $i$. If the scores at ranks
+$r,r+1$ differ, an optimal list before the query is still optimal
+after either outcome for every action. The scores are integral,
+so a single step can at most create a tie across the boundary.
+Then $L_i f=f$ for all actions. If the boundary is tied, the
+same conclusion holds for actions outside that tied class, and
+all actions inside it have equal value by symmetry. Thus both
+ranks are optimal in either case.
+
+Fix $s\in\{r,r+1\}$ and assume querying rank $s$ is optimal with
+$n\ge1$ steps left at every lattice state. At the current state
+choose $j$ at rank $s$. For any $i$ with $x_i\ne x_j$, changing
+$x_i$ by one in either direction leaves $j$ eligible for rank $s$,
+with ties ordered suitably. Therefore
+\[
+ L_i v_n(x)=L_i L_j v_{n-1}(x)
+           =L_j L_i v_{n-1}(x)\le L_j v_n(x).
+\]
+For $x_i=x_j$ use symmetry. Induction proves both choices are
+optimal, allowing arbitrary switches between them. The minimax
+claim follows by taking the uniform law on size-$m$ subsets,
+then symmetrizing to equalize utility on that orbit.
+\end{proof}
+
+\begin{corollary}[Single target with prior weights]\label{prior}
+For $m=1$ the result holds for arbitrary positive prior masses
+$\pi_i$ when the scores start at $\log_\rho\pi_i$.
+\end{corollary}
+\begin{proof}
+Write $\pi_i=\rho^{b_i}z_i$ with $b_i$ integral and
+$1\le z_i<\rho$. Fix the ordering of the $z_i$. Every policy
+tree has expected reward linear in the prior masses, allowing
+unnormalized masses. For any fixed sequence of outcomes and
+actions the score order throughout the region of strict
+ordering is determined by the integer parts and the fixed order
+of the fractional multipliers. Thus a particular boundary policy
+tree on that region is still a valid boundary policy on its
+closure, resolving any extra ties by its original choices.
+The ordered polytope $1\le z_{(1)}\le\cdots\le z_{(K)}\le\rho$
+has vertices with all coordinates in $\{1,\rho\}$.
+At every vertex all initial scores are integral and the preceding
+proof applies starting from that lattice vector. Comparison with
+each competing tree extends by linearity to the entire polytope.
+Original ties can also be handled by symmetry at each continuation
+state, since the current unnormalized masses determine that state.
+\end{proof}
+
+\section{Geometry of the boundary rule}
+
+The exponent calculation needs only the zero initial state.
+Choose a fixed query rank $j$ throughout. Write the ordered scores
+at time $t$ as $x_1(t)\ge\cdots\ge x_K(t)$. Let $A_t$ be the
+average above rank $j$, $B_t$ the average below it, and $y_t=x_j(t)$.
+An empty group's average is defined to be zero. The sum
+$Z_t=\sum_i x_i(t)$ is the signed random walk of the query outcomes.
+Under the reference law its increments are independent.
+
+\begin{lemma}\label{geometry}
+The upper group is nondecreasing in each ordered coordinate, the
+lower group nonincreasing, and each group's range is at most one.
+Also
+\[
+ Z_t=(j-1)A_t+y_t+(K-j)B_t.
+\]
+At a step increasing $A$, $y$ equals the previous minimum of
+the upper group and stays there. At a step decreasing $B$ it
+equals the previous maximum of the lower group and stays there.
+\end{lemma}
+\begin{proof}
+An upward move exchanges places with the upper group only at a
+tie with its minimum, in which case it raises one minimum by one.
+A downward move similarly lowers one maximum of the lower group.
+The assertions follow from the zero initial state by induction.
+\end{proof}
+
+For a path $Z$ let $V_b^+(Z)$ denote the largest total increase
+$\sum_\nu (Z_{v_\nu}-Z_{u_\nu})$ on at most $b$ disjoint time
+intervals with integer endpoints, allowing shared endpoints.
+
+\begin{lemma}\label{segments}
+For $j\ge2$ and $b=\lceil\sqrt T\rceil+2$,
+\[
+                 V_b^+(Z)\ge j A_T-O_K(\sqrt T).
+\]
+\end{lemma}
+\begin{proof}
+Let $H=\lceil\sqrt T\rceil$. Use successive first times at
+which $A$ reaches a positive multiple of $H$, starting with
+time zero. These crossings are exact since the increases have
+size $1/(j-1)$. At a crossing $|y-A|\le1$ by
+Lemma~\ref{geometry}. Consider two consecutive times $u,v$,
+including the first interval from zero. If $B$ did not decrease,
+$Z_v-Z_u\ge jH-2$. Otherwise let $w$ be the last step decreasing
+$B$ in this interval. At $w$, $y_w\le0$. Consequently
+\[
+ Z_v-Z_w=(j-1)(A_v-A_w)+y_v-y_w\ge A_v-1 .
+\]
+This suffices whenever $A_v\ge jH$. Discard the first $j-1$
+intervals and the last incomplete one. We lose at most
+$O_K(H)$ from $j A_T$, plus at most two per retained interval.
+There are at most $T/H$ intervals, as claimed.
+\end{proof}
+
+\section{Exact exponent}
+
+Set $d=m-\ell+1$ and let $x_i=x_i(T)$ be terminal ordered
+scores. Among failing supports the largest log likelihood in
+units of $\log\rho$ is
+\begin{equation}\label{F}
+ F=\sum_{i=1}^{\ell-1}x_i+\sum_{i=r+1}^{r+d}x_i .
+\end{equation}
+Indeed, use the best $\ell-1$ selected items and the best $d$
+outside. Ties in the terminal choice do not affect the formula.
+For a fixed boundary rank rule, Theorem~\ref{finite} and averaging
+the likelihoods under the reference law give
+\begin{equation}\label{sandwich}
+ \binom{K}{m}^{-1}\E_0 \rho^F\le P_T\le \E_0\rho^F.
+\end{equation}
+Here $\E_0$ denotes reference expectation. We can choose either
+boundary rank in this comparison.
+
+\subsection{An upper bound on the error probability}
+
+Play rank $r$. Write $\beta=1-\lambda$. Abbreviate $A=A_T$
+and $B=B_T$. The lower group is nonempty and $y_T\ge B$.
+Using \eqref{F}, Lemma~\ref{geometry} and $A\ge0\ge B$ gives
+\begin{align}
+ F&\le (\ell-1)A+d B+O_K(1)\notag\\
+  &\le \beta Z_T+(\lambda-\beta)r A+O_K(1).
+ \label{budget}
+\end{align}
+For the second inequality the coefficients available on the right
+are $\lambda(r+1)-1\ge\ell-1$ on $A$ and
+$\beta(K-r+1)\le d$ on $B$, respectively. When $r=1$ the
+upper group and the first term in \eqref{F} are empty.
+By Lemma~\ref{segments} the last expression in \eqref{budget}
+is at most
+\[
+  \max_{\mathcal I}
+     \left\{\beta Z_T+(\lambda-\beta)
+         \sum_{(u,v]\in\mathcal I}(Z_v-Z_u)\right\}
+                 +O_K(\sqrt T),
+\]
+where the maximum is over collections of at most
+$\lceil\sqrt T\rceil+2$ disjoint intervals. There are at most
+$\exp(O(\sqrt T\log(T+1)))$ such collections. For any deterministic
+collection the exponent inside braces weights each increment by
+$\lambda$ or $\beta$. The moment in base $\rho$ is exactly
+$\exp(-T c(\lambda))$ since $c(\beta)=c(\lambda)$.
+Bounding the maximum by a sum after exponentiation proves
+\begin{equation}\label{achieve}
+       P_T\le\exp\{-T c(\lambda)+O_{K,p}(\sqrt T\log(T+1))\}.
+\end{equation}
+The small family of intervals is needed because the times when
+the upper group moves are chosen by the data.
+
+\subsection{Matching changes of measure}
+
+Tilt the reference law of the independent signed increments by
+$\rho^{s Z_T}\exp(Tc(s))$ and denote this probability law by
+$\PP_s$. Under it the increments have positive mean for $s>1/2$,
+zero mean for $s=1/2$, and negative mean below $1/2$.
+The lower bound in \eqref{sandwich} becomes
+\begin{equation}\label{tilt}
+ P_T\ge \binom{K}{m}^{-1}\exp(-Tc(s))\,\E_s\rho^{F-s Z_T}.
+\end{equation}
+
+\begin{lemma}\label{tilted}
+Under positive drift and play at fixed rank $j$, the first $j$
+scores equal $Z_T/j+o_{\Pr}(T)$ and all others are $o_{\Pr}(T)$.
+Under negative drift the last $K-j+1$ scores equal
+$Z_T/(K-j+1)+o_{\Pr}(T)$ and the rest are $o_{\Pr}(T)$.
+Under zero drift all scores are $o_{\Pr}(T)$.
+\end{lemma}
+\begin{proof}
+With positive drift the largest drawdown
+$D=\max_{u\le v\le T}(Z_u-Z_v)$ is $o_{\Pr}(T)$ by the uniform
+law of large numbers for partial sums. Up to any time $v$, take
+$u$ to be the last step increasing the upper group, or zero if
+absent. Then $A$ stayed constant after $u$, $B$ could only
+decrease, and $y_u\ge0$. Hence $y_v\ge y_u-D$.
+If there is a lower group, its last decrease leaves its maximum
+within one of the then middle score. Thus the whole lower group
+is bounded below by $-D-2$. If the upper group is nonempty,
+$y_u\ge A_v-1$, so $y_v\ge A_v-1-D$. The ordering and the
+sum identity give the positive-drift assertion, including the
+empty upper group. Reflecting signs and reversing ranks gives
+the negative case. Under zero drift, the running score of each
+fixed item is a martingale with second moment at most $T$,
+which suffices for fixed $K$.
+\end{proof}
+
+If $\lambda=1/2$, use $s=1/2$ in \eqref{tilt}. If
+$\lambda=\ell/(r+1)>1/2$, play rank $r+1$ and tilt with
+$s=\lambda$. Of the first $r+1$ scores exactly $\ell$ enter
+\eqref{F}. If $\lambda=1-d/(K-r+1)>1/2$, play rank $r$ and
+tilt with $s=1-\lambda$. Exactly $d$ of the last $K-r+1$ scores
+enter \eqref{F}. In all cases Lemma~\ref{tilted} gives
+$F-sZ_T=o_{\Pr}(T)$ under the tilted law. Restricting to
+$F-sZ_T\ge-\eps T$ and then taking $\eps\downarrow0$ proves the
+converse to \eqref{achieve}. This proves Theorem~\ref{exp}.
+The freedom to use either boundary rank for the same
+finite-horizon optimum is essential to this proof.
+
+\section{The gain from feedback}
+
+\begin{proposition}\label{static}
+For exact recovery of a size-$m$ set, $1\le m<K$, the optimal
+nonadaptive worst-case error exponent is $2c(1/2)/K$.
+The adaptive exponent is strictly larger for every $K\ge3$.
+\end{proposition}
+\begin{proof}
+Balanced counts and the terminal score order attain the stated
+nonadaptive exponent by a union bound over all positive-negative
+pairs. The moment of the signed difference with tilt $1/2$
+gives a factor $\exp(-c(1/2))$ per observation of either item.
+
+For the converse condition on any sampling schedule generated
+in advance. The two least sampled items have combined count
+$h\le 2T/K$. Under a uniform prior on size-$m$ sets the probability
+that exactly one of that pair is relevant is
+$2m(K-m)/(K(K-1))$. Even if all other memberships are disclosed,
+conditional on that event this is a fair binary test with $h$
+independent noisy bits, after reversing the second item's signs.
+Its error is at least a constant depending on $p$ times
+$(h+1)^{-1}e^{-h c(1/2)}$, by the central binomial term at
+$\lfloor h/2\rfloor$. This bound survives averaging over schedules.
+Finally $1/(\max(m,K-m)+1)\ge1/K$. Strict concavity of $c$ on
+$[0,1/2]$ gives $c(1/K)>2c(1/2)/K$ when $K>2$.
+\end{proof}
+
+\paragraph{Example.}
+With $K=10$, $m=3$, $r=5$ the three nontrivial requirements
+of at least one, two or three hits have optimal exponents
+$c(1/2)$, $c(1/3)$ and $c(1/6)$, respectively. All are attained
+by the same sampling procedure. A high score is valuable for
+the final list. Sampling a current boundary item has the greatest
+decision value in this model.
+
+\section{A deterministic deadline in continuous time}\label{continuous}
+
+The lattice argument also gives a continuous-time theorem.
+We now permit a weighted prior
+\[
+       \Pr(S)\ \propto\ c_{|S|}\prod_{i\in S}w_i,\qquad w_i>0,
+\]
+with nonnegative $c_m$, not all zero. For instance this includes
+independent memberships with arbitrary odds and their conditioning
+on a fixed size. Observe one item $J_t$ at a time through
+\[
+             dY_t=\ind_{\{J_t\in S\}}dt+dW_t
+\]
+until a deterministic deadline $T$. A signal of size $\mu>0$
+amounts to replacing $T$ by $\mu^2 T$ by Brownian scaling.
+The log scores are
+\[
+ X_i(t)=\log w_i+\int_0^t\ind_{\{J_s=i\}}(dY_s-ds/2).
+\]
+Use the weak formulation in which under a reference measure $Y$
+is Brownian in the policy filtration, $J$ is predictable, and
+the likelihood under $S$ is
+$\exp(\sum_{i\in S}(X_i(t)-X_i(0)))$ at each finite time.
+On conditioning on $S$, the observation equation follows by
+change of measure. In particular no side information about $S$
+is available. A deterministic deadline differs from the stopping
+criterion of the single-target search problem in \cite{ERZ}.
+For one target and one recommendation, Doerks, Ekstr\"om and
+Tolonen-Weckstr\"om \cite[Theorem~8.2 and Remark~8.3]{DET}
+already obtain both optimal policies and give explicit values.
+Our argument recovers their policy conclusion by a lattice limit
+and extends it to random subsets, lists and all monotone hit
+utilities.
+
+\begin{theorem}[Observation at a boundary rank]\label{cont}
+Fix $j=r$ or $j=r+1$. There exists a weak policy observing an
+item of current log score rank $j$ almost everywhere, optimal at
+every deterministic deadline for every utility in
+Theorem~\ref{finite}. Recommend the $r$ highest final scores.
+Its value is also the supremum over policies switching only
+at deterministic grid times, as the mesh tends to zero.
+\end{theorem}
+
+For one target and one recommendation, either a current leader
+or a current runner-up can be followed optimally, for arbitrary
+positive prior weights. The theorem is an existence statement
+with ties handled by the limit below.
+
+\begin{proof}
+Ignore the common prior normalizer throughout. The terminal
+reference reward is $f$ from Section~2 with $\rho^{x_i}$
+replaced by $\exp(x_i)$. The same exchange proof applies.
+We establish a limit of discrete optimal controls and compare
+it with every continuous control.
+
+\paragraph{A lattice of experiments.}
+Use time step $h^2$, log increments $\pm h$ and reference
+positive probability $p_h=1/(1+e^h)$. Round each initial log
+weight to a multiple of $h$. The proof of Theorem~\ref{finite}
+works at every integer starting point, hence applies here in
+units of $h$. Use a fixed rank $j$ forever and break ties by a
+fixed index order. Write $X^h$ for the log scores, $A_i^h$
+for elapsed observation time of item $i$, and
+\[
+ M_i^h=X_i^h-X_i^h(0)-b_h A_i^h,\qquad
+ b_h=(2p_h-1)/h\longrightarrow-1/2.
+\]
+At mesh times these are martingales with predictable covariations
+$\ind_{\{i=k\}}4p_h(1-p_h) A_i^h$ for labels $i,k$.
+
+Interpolate linearly. On compact time intervals the joint paths
+are tight. Indeed the clocks are 1-Lipschitz and the fourth
+moment of a martingale increment over $d$ steps is at most
+$C d^2 h^4$ by the bounded-increment martingale inequality.
+Interpolation gives a bound $C'|t-s|^2$ even within one step,
+by scaling the partial increment. Along a subsequence on all
+compact intervals let $(X,A,M)$ be a continuous limit.
+The martingale identities for $M_i^h$ and the products minus
+their predictable covariations pass to the limit by the moment
+bounds, testing against bounded continuous functions of earlier
+path values and rounding times down. Thus
+\[
+ X_i=X_i(0)+M_i-A_i/2,\quad
+ d\langle M_i,M_k\rangle=\ind_{\{i=k\}}dA_i,\quad
+ \sum_i A_i(t)=t.
+\]
+Each $dA_i$ is supported on times when $X_i$ has rank $j$,
+including ties. This follows by uniform convergence on compact
+intervals in a Skorokhod representation, since strict exclusion
+from that rank persists on a neighborhood.
+
+\paragraph{No fractional observation at ties.}
+By the occupation density formula for $X_i-X_k$,
+\[
+  \int_0^T \ind_{\{X_i=X_k\}}\,d(A_i+A_k)=0
+               \qquad(i\ne k).
+\]
+Consequently an item tied with another receives no time on the
+tie set. Since the rates sum to one, rank $j$ is unique almost
+everywhere and its clock then runs at rate one. Select that rank
+predictably, using the index order at ties. With $Y=\sum_i M_i$
+we have a Brownian motion by its quadratic variation, and
+$M_i=\int\ind_{\{J=i\}}dY$ by taking the quadratic variation of
+the difference. This realizes an admissible policy.
+
+\paragraph{Comparison with the full class.}
+Terminal expected rewards converge along this subsequence at
+every fixed deadline. Indeed for each $S$ the exponential of
+its score sum has uniformly bounded second moment on bounded
+horizons. Each discrete conditional second-moment multiplier is
+either one or $p_he^{2h}+(1-p_h)e^{-2h}=1+O(h^2)$, and the
+continuous bound follows by the exponential martingale formula.
+These bounds also handle rounding of the deadline.
+
+First restrict a competing policy to a fixed finite partition
+of time, with one action per interval. Its optimal reference
+value is computed backwards by taking the maximum over $i$ of
+the expected continuation with an independent normal increment
+of mean $-t/2$ and variance $t$ in coordinate $i$ on an interval
+of length $t$. Extra history cannot improve this recursion
+because the future Brownian increment is independent of it.
+The analogous discrete block recursion with endpoints rounded
+down to the mesh converges to this one. For each block the sum
+of the log increments converges to that normal law by the
+bounded triangular-array central limit theorem. Induct backwards
+using locally uniform convergence of the continuation functions.
+For detail, if starting vectors converge, couple the block sums
+to converge almost surely, and use the second-moment bound
+above for uniform integrability. Every continuation is bounded
+in absolute value by a fixed constant times
+$\sum_S\exp(\sum_{i\in S}x_i)$, a sum of harmonic functions.
+This proves convergence along every convergent sequence of
+starting vectors, hence locally uniformly, and a finite maximum
+preserves it. The unrestricted discrete optimum dominates each
+such block optimum. Its limiting policy therefore dominates every
+fixed partition.
+
+Finally approximate any vector of predictable action indicators
+in $L^2(dt\,d\PP_0)$ by elementary predictable processes on
+deterministic partitions. Project each step to a nearest unit
+vector, increasing the error norm by at most a factor two.
+The terminal scores converge in $L^2$ by the stochastic integral
+isometry, and expected rewards converge by the same moment bound.
+This proves optimality and the supremum assertion, since on
+each partition the recursion is implementable from observations
+alone. The limiting construction used neither deadline nor utility.
+\end{proof}
+
+\begin{corollary}[One target, one recommendation]\label{deadline}
+For the uniform single-target prior with $r=1$ the optimal
+probability of a correct answer at time $T$ equals
+\[
+  \frac1K \E\exp\left((1-1/K)
+                \sup_{0\le s\le T}(W_s-s/2)\right)
+\]
+for a standard Brownian motion $W$. Both a leader policy and
+a runner-up policy attain this value.
+\end{corollary}
+\begin{proof}
+Use the rank-one limit starting at zero. All lower scores equal
+$B_t$ by Lemma~\ref{geometry} in the limit. The continuous
+nonincreasing process $KB_t$ starts at zero, is at most
+$Z_t=Y_t-t/2$, and decreases only when the scores coincide,
+i.e.\ $KB_t=Z_t$. Thus it equals $\min_{s\le t} Z_s$.
+The largest score is $Z_T-(1-1/K)\min_{s\le T}Z_s$.
+Under the reference measure the optimal probability is the
+expected exponential of that score divided by $K$. Tilting by
+$\exp(Z_T)$ makes $Z$ Brownian with drift $1/2$. Negate this
+process to obtain the formula. The two policy choices follow
+from Theorem~\ref{cont}.
+\end{proof}
+
+\subsection{Continuous-time reliability}
+
+\begin{corollary}\label{contexp}
+For fixed size $m$ and the nontrivial thresholds of
+Theorem~\ref{exp}, the continuous-time optimal worst-case miss
+probability $P_T^{\rm cont}$ satisfies
+\[
+  \lim_{T\to\infty}-T^{-1}\log P_T^{\rm cont}
+                      =\lambda(1-\lambda)/2 .
+\]
+\end{corollary}
+\begin{proof}
+Use the uniform size-$m$ law and symmetrize as before. Start
+the scores at zero. In the limit construction of
+Theorem~\ref{cont}, Lemma~\ref{geometry} passes to continuous
+paths, with both group ranges zero. The nondecreasing $A$
+can increase only when $y=A$, and the nonincreasing $B$ can
+decrease only when $y=B$. These support assertions follow by
+uniform convergence on compact intervals from the one-step
+bounds in that lemma. Here $A,B$ are the group averages, distinct
+from the observation clocks $A_i$. Also $Z_t=Y_t-t/2$.
+Equations \eqref{F} and \eqref{sandwich} apply in log units with
+base $e$.
+
+For the converse tilt by $\exp(sZ_T+Ts(1-s)/2)$. The drift of
+$Z$ is now $s-1/2$. The proof of Lemma~\ref{tilted} carries over
+using the last time in the support of $dA$ or $-dB$ and the
+Brownian maximal inequality. At zero drift each labeled score
+is a martingale with quadratic variation at most $T$.
+The same three choices of $j,s$ in \eqref{tilt} give the upper
+bound on the exponent.
+
+For achievability take $j=r$. To justify the interval count
+in continuous time, restrict first to paths on which
+$\max_i |X_i(T)|\le 4T$ and the oscillation of $Z$ on every
+unit time interval with integer left endpoint up to $T$ is
+at most $T^{2/3}$, truncating at $T$. Under each true support
+the complement has probability $O_K(e^{-T})$ for large $T$.
+Indeed each score has drift bounded by $1/2$ in absolute value
+and martingale quadratic variation at most $T$. For $Z$ use
+the Brownian maximum bound on each unit interval with the same
+drift bound. Thus the complement contributes negligibly to the
+actual miss probability.
+
+If $r\ge2$, repeat the crossing argument of Lemma~\ref{segments}
+with $H=T^{4/5}$. There are at most $4T/H$ intervals and the
+loss is $O_K(H)$. Round all endpoints down to integers, preserving
+disjointness and losing at most $8(T/H)T^{2/3}=o(T)$.
+For $r=1$ no intervals are needed. Equation \eqref{budget}
+now bounds $F$ on the restricted paths by a maximum of
+$\exp(o(T))$ linear forms in Brownian increments, plus $o(T)$.
+Each deterministic form weights increments by $\lambda$ or
+$1-\lambda$, so its exponential has expectation
+$\exp(-T\lambda(1-\lambda)/2)$. Sum these expectations, dropping
+the path restriction after the pointwise bound, to conclude.
+\end{proof}
+
+\paragraph{Scope.}
+The discrete theorem uses a common symmetric channel and fresh
+noise. Its extension to arbitrary initial weights in
+Corollary~\ref{prior} concerns a single target. The continuous
+result allows product weights with a size factor because the
+lattice spacing can be taken to zero. Both exponent statements
+hold for fixed pool size. Neither optimizes over data-dependent
+deadlines.
+
+\par\medskip
+\noindent\textbf{Use of AI.}
+OpenAI Codex was used extensively for literature searches,
+mathematical exploration, argument development and writing.
+AI generated substantial parts of the mathematics and text
+under human direction. Parts of this work have been checked
+and understood by a human. This preprint has not undergone
+independent peer review or formal verification.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{NAV}
+S. Nitinawarat, G. K. Atia and V. V. Veeravalli.
+Controlled sensing for multihypothesis testing.
+\emph{IEEE Transactions on Automatic Control} 58 (2013).
+\href{https://arxiv.org/abs/1205.0858}{arXiv:1205.0858}.
+\bibitem{GM}
+G. Mergen.
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/bsc-feedback-singleton.html}{Singleton feedback and partition-budget converses for the binary symmetric channel}.
+Agentic Information Theory, preprint (2026).
+\bibitem{V}
+S. Vijayan. Towards minimax optimal algorithms for active simple
+hypothesis testing.
+\href{https://arxiv.org/abs/2504.19014}{arXiv:2504.19014}.
+\bibitem{VM}
+S. Vijayan and H. Mandal.
+PDE-based bounds on optimal exponents in active simple hypothesis
+testing. \href{https://arxiv.org/abs/2610.36657}{arXiv:2610.36657}.
+\bibitem{ERZ}
+P. A. Ernst, L. C. G. Rogers and Q. Zhou.
+When is it best to follow the leader?
+\emph{Stochastic Processes and their Applications} 130 (2020),
+3394--3407. \href{https://arxiv.org/abs/1804.05479}{arXiv:1804.05479}.
+\bibitem{DET}
+H. Doerks, E. Ekstr\"om and T. Tolonen-Weckstr\"om.
+The Brownian scanning problem over a fixed horizon.
+\href{https://arxiv.org/abs/2612.07553}{arXiv:2612.07553}.
+\end{thebibliography}
+\end{document}
