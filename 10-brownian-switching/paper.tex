@@ -1,0 +1,1416 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.09in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdftitle={Optimal switching in Brownian search}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Optimal switching in Brownian search}
+\fancyhead[R]{\small\color{ink}Sequential decisions}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Optimal switching in Brownian search\par}
+\vspace{7pt}
+{\small Research manuscript \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+
+\begin{abstract}
+A searcher observes one of $n$ cells at a time until a posterior
+probability reaches a given level. Exactly one cell has a Brownian
+signal with drift. We solve the minimum mean time problem explicitly
+for three cells with arbitrary prior. Two scalar differential
+equations give a unique pair of switching thresholds. In one region
+a leader must be observed, in a second a runner-up must be observed,
+and on an intervening region either is optimal. A strict third is
+never optimal. For each fixed dimension the same three regions,
+with tail-dependent thresholds, solve the problem for every
+prior once the confidence level is sufficiently high. We compute
+the exponential scale and its prior-dependent multiplicative
+factor. For any number of cells we give a necessary and
+sufficient condition for pooling all but two cells to preserve the
+optimal value. This yields an exact dimension reduction on a region
+with nonempty interior. More generally, we transform the value for
+arbitrary positive cost matrices into a separately convex envelope
+and give finite linear programs with two-sided error bounds and
+implementable single-cell policies. The general construction gives
+arbitrarily accurate policies. Exact single-cell attainment outside
+the regions solved explicitly remains open in higher dimensions.
+\end{abstract}
+
+\section{The problem and the switching rule}
+
+There is one hidden cell $H$ with prior $\pi$. At any instant the
+searcher selects one index $J_t$ and observes
+\[
+        dY_t=\mu\ind_{\{H=J_t\}}\,dt+dW_t,\qquad \mu>0 .
+\]
+The goal is to minimize the mean time until
+$\max_i p_i(t)\ge b$, where $p_i$ is the posterior probability
+of cell $i$. We take $b<1$. Delete cells of zero prior and stop
+immediately if a cell already qualifies. In the nontrivial case
+$\max_i\pi_i<b$ and $b>1/n$.
+
+Use units of time $\mu^2/2$ and rescale observations so that the
+signal size is $\sqrt2$. Throughout, $V_n$ denotes the infimum
+of mean time in these units. Multiply by $2/\mu^2$ for the
+original clock. The strategy is unchanged. For example, with
+two cells and $p=p_1$ the answer is
+\[
+     V_2(p,1-p)=f(b)-f(p),\qquad f(u)=(2u-1)\log(u/(1-u)).
+\]
+Indeed $f''(u)=1/[u^2(1-u)^2]$ and both actions give this function
+unit drift up to exit from $(1-b,b)$.
+
+\paragraph{Context.}
+The scanning problem goes back to Posner and Rumsey and to
+Zigangirov in 1966 \cite{PR,Z}. Ernst, Rogers and Zhou \cite{ERZ}
+show why a policy always observing a leader can be suboptimal.
+Their three-cell examples use a competing policy that starts on
+the second cell. Murtinu \cite[Chapter~3]{M} investigated switching
+surfaces numerically. Doerks, Ekstr\"om and Tolonen-Weckstr\"om
+\cite{DET} solve a different problem with a fixed deadline and
+discuss the confidence criterion separately. A companion
+manuscript \cite{uniform} treats the uniform prior and the case
+of equal nonleaders in every dimension. The present paper is
+independent of its verification argument.
+
+\subsection{Three cells}
+
+Write the sorted positive likelihood weights as $(X,Y,Z)$,
+$X\ge Y\ge Z$, with any common normalization. In formulas for
+the ordered state $Y$ denotes the second weight. Set
+\[
+     x=X/Z,\qquad y=Y/Z,\qquad q=\frac b{1-b},\qquad
+     t(v)=q(v+1),\qquad d(v)=t(v)-v .
+\]
+Thus $q>1/2$ and the continuation chamber is
+$1\le y\le x<t(y)$. Put $U=\infty$ for $q\ge1$ and
+$U=q/(1-q)$ otherwise. All scalar arguments below lie in
+$[1,U)$, where $d>0$. Define
+\begin{equation}\label{J}
+ J(v)=\frac{2v+q+1}{2q v^2(v+1)},\qquad
+ Q(v)=\int_v^U J(s)\frac{2}{d(s)}
+        \exp\left(-\int_v^s\frac{2}{d(w)}\,dw\right)ds .
+\end{equation}
+Use $P$ for the solution of the scalar initial value problem
+\begin{equation}\label{PQ}
+   dP'=2q(J-P),\qquad P(1)=-1/2 .
+\end{equation}
+Here and below $dP'$ means multiplication by $d(v)$.
+The curves cross just once. Denote the crossing by $a$ and set
+$B=t(a)$. In particular $1<a<B<U$.
+
+\begin{theorem}[Three cells, every prior]\label{three}
+In the open continuation chamber the optimal observation rule
+is given by the following table, with weak implementation at
+ties described in Section~\ref{attain}.
+\[
+\begin{array}{c|c|c}
+ \text{condition} & \text{action} & \text{region}\\ \hline
+ y<a & \text{observe a leader} & \mathcal L\\
+ a<y\le x<B & \text{observe either of the first two}
+                                             & \mathcal M\\
+ x>B & \text{observe a runner-up} & \mathcal R
+\end{array}
+\]
+On $y=a$ continue with the leader rule. On $x=B$ use the
+runner-up rule. A strict third is excluded almost everywhere.
+In $\mathcal L$ and $\mathcal R$ with distinct ranks the stated
+choice is necessary almost everywhere for any optimal policy.
+The mean time is given by \eqref{H3}--\eqref{answer3} below.
+\end{theorem}
+
+The middle region has positive area for every threshold.
+Inside it one may track one fixed label until leaving the square
+$[a,B]^2$ in the two ratios, even if its rank changes. Once a
+side is reached there is an optimal continuation that stays in
+the corresponding outer region up to termination. In particular
+one need not estimate a general switching curve numerically.
+
+\subsection{More cells}
+
+For any partition of the cells into groups, let $\bar p$ denote
+the vector of total probabilities of the groups. We show that
+$V_n(p)\ge V_k(\bar p)$ for $k$ groups. For three groups of sizes
+$1,1,n-2$ the following converse is sharp.
+
+\begin{theorem}[Exact pooling]\label{pool}
+Take $n\ge4$, all probabilities positive, $\max p_i<b$ and
+$b>1/3$. Fix any two distinct cells $i,j$ and put
+$R=1-p_i-p_j$. Then
+\begin{equation}\label{pooltest}
+ V_n(p)=V_3(p_i,p_j,R)
+       \quad\Longleftrightarrow\quad
+             \max(p_i,p_j)\ge B R .
+\end{equation}
+When equality holds, observe the less likely of the two singles,
+re-evaluating the order continuously. This policy is optimal
+and never observes a cell in the pooled group.
+\end{theorem}
+
+For $b\le1/3$ the pooled problem stops immediately, so equality
+is impossible under the stated continuation assumption.
+For $b>1/3$ the condition itself forces the two singles to be
+the two largest cells. The threshold is independent of the number
+and relative weights of the remaining cells. The proof of strict
+inequality outside this region must control infima over policies,
+including arbitrarily rapid switching.
+
+There is a second, uniform-in-prior result in all dimensions.
+Write the ordered weights as $(X,Y,z_3,\ldots,z_n)$, put
+$R=\sum_{i\ge3}z_i$, $w=(z_3,\ldots,z_n)/R$, and now normalize
+$x=X/R$, $y=Y/R$. The second ratio can be less than one.
+Let $a_3(q)$ denote the three-cell threshold $a$ above.
+
+\begin{theorem}[Uniform high-confidence solution]\label{high}
+For each $n\ge3$, every $q\ge100n$ and \emph{every} positive
+prior in the
+continuation domain, the three-region rule of Theorem~\ref{three}
+is optimal with thresholds $a_n(q,w)$ and
+$B_n(q,w)=q(a_n(q,w)+1)$ in the new ratios.
+The thresholds and value are given by scalar integrations in
+Section~\ref{highsec}. Uniformly over the open tail simplex,
+\begin{equation}\label{highas}
+              \log a_n(q,w)=\frac{\log 2}{2}\,q+O_n(1).
+\end{equation}
+Always observing a leader is optimal precisely when
+$y\le a_n(q,w)$. In particular for every fixed positive prior
+it is exactly optimal for all sufficiently high confidence levels.
+\end{theorem}
+
+This is an exact policy statement on a range of finite thresholds.
+The sufficient bound $100n$ is conservative. Section~\ref{explicit}
+gives constants. The initial prior can change with $b$. The exponential
+scale explains how counterexamples survive as $b$ tends to one.
+
+For unrestricted $n$ we give the value as an envelope in
+Theorem~\ref{envelope}, and as a limit of finite linear programs
+with explicit error and policy guarantees in Theorem~\ref{grid}.
+The latter results also allow a positive observation cost
+depending jointly on the action and the hidden cell.
+
+\section{From observation costs to separate convexity}\label{principle}
+
+We use the weak formulation. Under a reference law, the
+observation is a standard Brownian motion in the policy
+filtration and the chosen action is predictable. Under $H=i$
+the likelihood on finite horizons, multiplied by its initial
+weight $z_i>0$, is
+\[
+ Z_i(t)=z_i\exp\left(\sqrt2\int_0^t\ind_{\{J_s=i\}}dY_s
+                     -\int_0^t\ind_{\{J_s=i\}}ds\right).
+\]
+Write $S(z)=\sum_i z_i$. The posterior is $p=Z/S(Z)$ and the
+mixture density is $S(Z)/S(z)$. A fixed positive matrix
+$(c_{ik})$ charges $c_{ik}$ per unit time for observing cell
+$i$ under truth $k$. Its posterior mean is
+$c_i(p)=\sum_k c_{ik}p_k$. Write $V_c$ for the infimum of
+expected accumulated cost up to the confidence time $\tau$.
+
+For lower bounds it is useful to allow fractions $\alpha_i\ge0$
+with $\sum_i\alpha_i=1$. The posterior is a continuous martingale
+with covariance rate
+\begin{equation}\label{posterior}
+       2\sum_i\alpha_i p_i^2(e_i-p)(e_i-p)^{\mathsf T}
+\end{equation}
+and cost rate $\sum_i\alpha_i c_i(p)$. For a single action this
+follows by the likelihood quotient and the innovation Brownian
+motion. Fractional controls can equally be realized by independent
+reference Brownian motions with log weight increments
+$\sqrt{2\alpha_i}\,dW_i-\alpha_i\,dt$. To see the converse from
+\eqref{posterior}, represent the posterior martingale using the
+columns $\sqrt{2\alpha_i}\,p_i(e_i-p)$ and Brownian innovations.
+One may use the predictable pseudoinverse of the column matrix,
+adding independent Brownian noise on its kernel. The inverse
+change of measure with bounded integrands $\sqrt{2\alpha_i}p_i$
+then gives the reference description, by the quotient formula
+and uniqueness for the resulting Lipschitz equation with the
+given adapted rates. Coordinates stay positive on finite
+intervals since their stochastic logarithms have bounded
+quadratic variation rates. Processes stopped at a finite random
+time can be extended with a fixed action for this argument.
+
+\paragraph{The primitive.}
+For positive weights define
+\begin{equation}\label{G}
+ G_c(z)=\sum_i\left(c_{ii}z_i-\sum_{k\ne i}c_{ik}z_k\right)
+                    \log z_i,\qquad
+        z_i^2(G_c)_{ii}= S(z)c_i(z/S(z)).
+\end{equation}
+The subscript $ii$ denotes an ordinary second derivative.
+Each term outside the $i$th is affine in $z_i$. Thus one
+primitive absorbs all the running costs at once.
+For unit costs we use $G(z)=\sum_i(2z_i-S(z))\log z_i$.
+The primitive itself need not be homogeneous.
+
+Let $\mathcal D=\{z>0:\max_i z_i<bS(z)\}$. It is a convex cone.
+Separate convexity means convexity on every coordinate segment
+in this cone. Write $c_-,c_+$ for the minimum and maximum
+entries of the cost matrix.
+
+\begin{lemma}[Verification]\label{verify}
+Suppose $H$ is continuous up to the confidence boundary in the
+positive orthant, separately convex on $\mathcal D$, and
+$H\le G_c$ on that boundary. Suppose
+$|H-G_c|\le C S$ in $\mathcal D$. Then
+\[
+                 H(z)\le G_c(z)+S(z)V_c(z/S(z)).
+\]
+This holds also for the fractional infimum. For equality with
+a given policy it suffices to have boundary equality, finite
+mean time and $H(Z)$ a local martingale up to exit under the
+reference law.
+\end{lemma}
+\begin{proof}
+On compact interior subdomains convolution with positive smooth
+kernels preserves separate convexity. It\^o's formula and local
+uniform approximation show that $H(Z)$ is a local submartingale.
+For a bounded time $\sigma$ localized in the interior, apply
+\eqref{G} and change measure to obtain
+\begin{equation}\label{verifyeq}
+ \frac{H(z)-G_c(z)}{S(z)}
+ \le \E\left[\int_0^\sigma\sum_i\alpha_i c_i(p)\,dt+
+              \frac{H(Z_\sigma)-G_c(Z_\sigma)}{S(Z_\sigma)}\right].
+\end{equation}
+Here and later expectations without subscripts are in the
+mixture law. Exhaust the interior and stop at $\tau\wedge t$,
+then let $t\to\infty$. The difference quotient is bounded,
+and finite cost implies finite mean time. In the martingale
+case each localized inequality is an equality.
+\end{proof}
+
+\begin{theorem}[Envelope]\label{envelope}
+On $\mathcal D$ the function
+\[
+              H_c(z)=G_c(z)+S(z)V_c(z/S(z))
+\]
+is the largest function satisfying the conditions of
+Lemma~\ref{verify}. The two infima, fractional and single-cell,
+are equal.
+\end{theorem}
+\begin{proof}
+Here are elementary bounds used several times. Select a current
+leader and observe it until its probability hits $b$ or
+$A=1/(2n)$, restarting on failure. During a phase the selected
+probability $u$ has variance rate $2u^2(1-u)^2$. For endpoints
+$L<U$ in a compact subinterval of $(0,1)$ its mean exit time
+from $(L,U)$ is bounded by
+\begin{equation}\label{probe}
+ \frac{(u-L)(U-u)}{2\min_{[L,U]}v^2(1-v)^2},
+\end{equation}
+by applying It\^o to the numerator. The probability of upper
+exit is $(u-L)/(U-L)$. Each phase therefore succeeds with
+probability at least $A$ and has bounded mean. Stopping earlier
+if any other cell qualifies can only help. This proves a uniform
+bound on $V_c$ and $V_c=O(b-\max_i p_i)$ near exit.
+
+Fix a coordinate segment with two interior endpoints. Observe
+that coordinate until the corresponding weight hits either
+endpoint. It is a bounded stopped reference martingale, so the
+reference exit probabilities are the linear interpolation weights.
+The mean time is finite by \eqref{probe}, as the posterior
+endpoints are strictly interior to $(0,1)$. At each endpoint
+attach an arbitrarily accurate policy for that endpoint.
+Equation \eqref{G} now bounds $H_c$ above by the linear
+interpolation of its endpoint values. Thus it is separately
+convex. A locally bounded separately convex function is locally
+Lipschitz by bounding slopes on a slightly larger box, one
+coordinate at a time. The near-exit estimate supplies continuity
+at the confidence boundary. Apply Lemma~\ref{verify} first to
+all competitors and then to $H_c$ itself for fractional policies.
+\end{proof}
+
+This is a Dirichlet form of directional convexification, related
+to the envelope equations of Oberman and Ruan \cite{OR}.
+The lift to unnormalized coordinates in \eqref{G} is important.
+On the simplex a common cost primitive need not exist.
+
+\section{Solving the three-cell envelope}
+
+Here costs are one. Normalize $Z=1$ temporarily and set
+\[
+  g(v)=G(t(v),v,1),\qquad
+  g''(v)=\frac{q-1}{v+1}+\frac{(q+1)(v+1)}{v^2}-\frac{2q}{v}
+          =2qJ(v).
+\]
+The two outer regions will extend these boundary data by
+straight lines, in different directions. To see the matching
+problem, suppose the extension is affine in $x$, of slope $k(y)$.
+Then it must be $g(y)+(x-t(y))k(y)$. Symmetry of the first
+derivatives at $x=y$ requires
+\begin{equation}\label{matchL}
+         (1+q)k=g'-d k' .
+\end{equation}
+Differentiation gives \eqref{PQ} for $P=k'$. In the opposite
+direction a $y$-affine extension with slope $l(x)$ satisfies
+\begin{equation}\label{matchR}
+      (1+q)l(t(v))=g'(v)+q d(v) l'(t(v)).
+\end{equation}
+The corresponding equation for $Q(v)=l'(t(v))$ is
+$d Q'=2(Q-J)$. In both cases the mixed derivative is a function
+of the coordinate held fixed. This suggests joining the two
+solutions where their mixed derivatives agree, using a bilinear
+function in between. The following construction verifies the
+result without assuming any shape for the true policy.
+
+\begin{lemma}\label{cross}
+There is exactly one $a\in(1,U)$ with $P(a)=Q(a)$.
+On $[1,a]$ the function $P$ is strictly increasing, and
+$0<Q<J$ with $Q'<0$ on $[1,U)$.
+\end{lemma}
+\begin{proof}
+The density in \eqref{J} integrates to one since
+$\int_v^U 2/d=\infty$. The function $J$ is strictly positive
+and strictly decreasing. Differentiating the integral gives
+the stated differential equation for $Q$ and its sign.
+Now $P(1)<Q(1)$. Write $I(v)=\exp(\int_1^v 2q/d)$.
+Then
+\[
+                 (I(P-J))'=-I J' .
+\]
+The integral of the right side up to $U$ diverges. For $q>1$,
+$I$ grows as a constant times $v^{2q/(q-1)}$ and $-J'$ as a
+positive constant times $v^{-3}$. For $q=1$ the integrating
+factor is exponential. For $q<1$ it grows as a constant times
+$(U-v)^{-2q/(1-q)}$, with $-J'(U)>0$.
+Consequently $P$ reaches $J$, hence crosses $Q$ first.
+At every crossing of $P$ and $Q$, $P'>0>Q'$, giving uniqueness.
+\end{proof}
+
+Define $k$ by the right side of \eqref{matchL} with $k'$ replaced
+by $P$, divided by $1+q$. Define $l$ by \eqref{matchR} with
+$l'(t(v))$ replaced by $Q(v)$ in the same manner.
+The two differential equations verify $k'=P$,
+$l'(t(v))=Q(v)$. Put $m=P(a)=Q(a)$, $B=t(a)$, and
+$w(x)=x/q-1$. Define
+\begin{equation}\label{H3}
+\begin{split}
+ h(x,y)&=
+ \begin{cases}
+  g(y)+(x-t(y))k(y), & y\le a,\\
+  g(a)+(x-B)k(a)+(y-a)l(B)\\
+  \qquad{}+m(x-B)(y-a),& y\ge a,\ x\le B,\\
+  g(w(x))+(y-w(x))l(x), &x\ge B .
+ \end{cases}\\
+ \mathcal H(X,Y,Z)&= Z h(x,y)-(X+Y+Z)\log Z .
+\end{split}
+\end{equation}
+Extend by permutation. The promised formula is
+\begin{equation}\label{answer3}
+           V_3=\frac{h(x,y)-G(x,y,1)}{x+y+1}.
+\end{equation}
+The functions depend on $b$ through $q$ only.
+At $x=t(y)$ the boundary value is $g(y)$ on both sides of
+the junction $(B,a)$. At that junction the middle expression
+is interpreted by continuity.
+
+\subsection{Matching and the two leading directions}
+
+On the middle square $l(B)-k(a)=(B-a)m$ by
+\eqref{matchL}--\eqref{matchR}. Thus the middle polynomial is
+symmetric in $x,y$. On $y=a$ both extensions have $x$-slope
+$k(a)$, and their $y$-slopes equal $k(a)+(x-a)m$.
+On $x=B$ they have $y$-slope $l(B)$ and $x$-slope
+$l(B)+(y-B)m$. The values agree as well. On $x=y$ the matching
+of first derivatives follows from the same two identities.
+
+At a tie for last, $y=1$, the normalized derivatives are
+$h_x=k(1)$ and $h_y=k(1)+(x-1)P(1)$. The derivative of the
+lift with respect to the last weight at $Z=1$ is
+$h-xh_x-yh_y-(x+y+1)$. Equality with $h_y$ for all $x$ requires
+$P(1)=-1/2$, explaining the initial condition, and the constant
+identity $g(1)-2(q+1)k(1)=3$. The latter follows from
+$g(1)=(2q-2)\log(2q)$ and
+$g'(1)=(q-1)\log(2q)-q-1$.
+Consequently the lift is $C^1$, with locally Lipschitz gradient
+in the positive continuation cone. Indeed the finitely many
+pieces have locally bounded second derivatives up to their
+interfaces, which lie in planes in the original weights.
+
+Differentiation on each piece gives the following diagonal and
+mixed derivatives in normalized coordinates:
+\begin{equation}\label{table}
+\begin{array}{c|ccc}
+ & h_{xx}& h_{yy}&h_{xy}\\ \hline
+ \mathcal L &0 &(x-y)P'(y)&P(y)\\
+ \mathcal M &0 &0 &m\\
+ \mathcal R &(y-x)l''(x)&0&Q(w(x)).
+\end{array}
+\end{equation}
+For instance $h_{yy}$ in the first row is affine in $x$ and
+vanishes on the diagonal by differentiating $h_x=h_y$ along
+that diagonal. In the last row $l''(x)=Q'(w(x))/q<0$.
+The two leading diagonal derivatives are nonnegative.
+
+\subsection{Why a third cell cannot improve the answer}
+
+The extension has the scaling law
+$\mathcal H(cz)=c\mathcal H(z)-cS(z)\log c$ for $c>0$.
+Differentiate this law first in scale and then in each weight.
+It gives $D^2\mathcal H(z)z=-\mathbf 1$. Eliminating the two
+mixed entries involving the last coordinate at $Z=1$ gives
+\begin{equation}\label{third}
+ \mathcal H_{33}(x,y,1)=
+ x+y-1+x^2h_{xx}+2xyh_{xy}+y^2h_{yy}.
+\end{equation}
+This is strictly positive if $h_{xy}\ge0$. For the remaining
+case we are in $\mathcal L$, with $P(y)<0$.
+The right side is affine in $x$ with value at $x=y$ and slope
+respectively
+\[
+       2y-1+2y^2P(y),\qquad 1+2yP(y)+y^2P'(y).
+\]
+The first is nonnegative, and strictly positive for $y>1$.
+Indeed $P_0(y)=-1/y+1/(2y^2)$ agrees with $P$ at one and
+\[
+ dP_0'+2qP_0\le q(y+1)(y-1)/y^3+2qP_0
+                          \le0<2qJ .
+\]
+The scalar comparison gives $P>P_0$ for $y>1$.
+For the slope, use \eqref{PQ} to obtain the strict lower bound
+$1+2yP(y)(q-y)/d(y)$. If $q\le y$ this is at least one.
+Otherwise $2yP(y)\ge-2+1/y$ and $d(y)=q-y+qy>2(q-y)$,
+so it is positive again. This proves separate convexity in all
+directions. The $C^1$ matching prevents additional singular
+curvatures across the interfaces. On compact subregions with
+a strict third, its one-sided curvatures have a positive lower
+bound, including at the internal seams.
+
+\subsection{Boundedness and verification}\label{attain}
+
+The quotient in \eqref{answer3} is bounded. For finite $U$ the
+only endpoint requiring attention is $x,y\to U$ in the last
+piece, where $0<Q<J$ keeps $l$ bounded. For $U=\infty$ the
+unbounded part also belongs to the last piece. There $x/y$ is
+bounded, $G(x,y,1)=(x-y)\log(x/y)-\log(xy)$ grows at most
+linearly, and $g'$ is bounded since $g''=O(v^{-2})$ at infinity.
+Equation \eqref{matchR} and $Q<J$ bound $l$. Thus $h$ grows at
+most linearly. This proves the claimed bound, with zero boundary
+quotient. Lemma~\ref{verify} gives the lower bound.
+
+For clarity about nondifferentiable second derivatives, under
+the reference law a plane $\beta\cdot Z=0$ has
+\[
+   \int \ind_{\{\beta\cdot Z=0\}}\sum_i
+                 \beta_i^2 Z_i^2\alpha_i\,dt=0
+\]
+on finite intervals by the occupation density formula.
+At almost every time on a seam, every direction used is
+tangent to that seam. Tangential second derivatives agree by
+restriction of the smooth pieces. Local convolution of
+$\mathcal H$ therefore gives the ordinary diagonal drift formula
+along the process by dominated convergence. This also applies
+at intersections, taking directions tangent to all incident
+planes. In particular for any finite-mean policy the excess over
+\eqref{answer3} equals
+\begin{equation}\label{excess}
+     \E\int_0^\tau
+        \sum_i\alpha_i(t)\frac{Z_i(t)^2}{S(Z(t))}
+                           \mathcal H_{ii}(Z(t))\,dt .
+\end{equation}
+Use \eqref{verifyeq} with the drift retained and monotone
+convergence for the nonnegative integral. The integrands are
+scale invariant. This proves necessity wherever a curvature
+is strictly positive.
+
+\paragraph{Constructing an attaining policy.}
+Start in $\mathcal L$ or on $y=a$. Observe a leader continuously.
+Before all three cells tie, the lowest weight stays fixed and
+the second largest cannot increase. Indeed observe the sole
+leader until it joins the second, and subsequently use the
+two-leader process until the remaining cell is reached.
+From a common level the leader process keeps all but one log
+weight at a common nonincreasing floor. This is precisely
+\cite[Theorem~1, (24)--(25)]{ERZ}, applied to the tied group
+after translation, scaling and the finite-time drift change.
+After a three-way tie the ratio $y$ stays at one. Thus the rule
+remains in the closed leader region.
+
+In $\mathcal R$ or on $x=B$, observe the smaller of the two top
+weights. In negative log coordinates this is the two-leader
+construction, now with the sign of the driver reversed. The
+larger weight cannot decrease, so $x\ge B$ persists. Before exit
+the smaller satisfies $y>w(x)\ge a>1$, keeping the third
+fixed. Both constructions use one cell at a time in the weak
+formulation. At an interior starting point of the middle square
+observe either of the two fixed labels until its ratio reaches
+$a$ or $B$, and continue by the indicated outer rule. A path
+cannot cross the confidence boundary inside the square since
+$t(y)\ge B$ for $y\ge a$.
+
+For these policies all charged curvatures vanish.
+Apply the localized equality in \eqref{verifyeq} up to
+$\tau\wedge t$. Boundedness of the quotient gives a uniform
+bound on $\E(\tau\wedge t)$, hence finite mean. Letting
+$t\to\infty$ gives \eqref{answer3} and proves Theorem~\ref{three}.
+
+\subsection{The five examples of Ernst, Rogers and Zhou}
+
+For comparison, take $\mu=1$, $b=1-\varepsilon$ and initial
+weights $(e^{u},e^{v},1)$ as in \cite[Table~1]{ERZ}.
+The following are rounded evaluations of \eqref{J},
+\eqref{PQ} and \eqref{answer3}. The last column is in the
+original time units, multiplied by $100$. None of these
+numerical values is used to establish a theorem.
+\[
+\begin{array}{c|cc|rr|r|r}
+ \varepsilon & u & v & a_3 & B_3 & e^u/B_3 &100\inf\E\tau\\ \hline
+ .40 &2.00&1.4&1.8844&4.3266&1.708&3.40857\\
+ .30 &2.70&1.7&2.3785&7.8831&1.888&2.90219\\
+ .20 &4.05&2.6&3.7641&19.0564&3.012&1.78991\\
+ .10 &6.20&4.0&15.4700&148.2304&3.324&3.73671\\
+ .05 &10.30&7.4&420.8604&8015.3472&3.709&10.64756
+\end{array}
+\]
+All five points lie in the runner-up region. The alternative
+in \cite{ERZ} starts on the second cell and reverts to a
+leader on reaching a top tie. The optimal action after that
+tie is to keep observing the lower of the two, updating which
+one that is. Reaching the tie first has positive probability.
+A leader policy there has strictly positive excess cost by
+\eqref{table} and \eqref{excess}, since it can make a positive
+excursion while the larger ratio remains above $B_3$.
+Thus the alternative also leaves a strict improvement, even
+when rounding hides the difference.
+
+For numerical evaluation one can use the variable
+$s=\int_v^r 2/d(u)\,du$ in \eqref{J}. The integral becomes
+an exponentially weighted average of $J(r)$ with
+$r=v+d(v)(e^{(q-1)s/2}-1)/(q-1)$, interpreted continuously at
+$q=1$. The analogous backward integral in \eqref{PQ} uses an
+exponential weight of rate $q$. Bisection then locates the
+unique crossing.
+
+\section{When can cells be pooled?}
+
+\begin{lemma}\label{compact}
+For positive bounded costs as above, a fractional optimizer
+exists for every prior.
+\end{lemma}
+\begin{proof}
+Take a minimizing sequence and stop the posteriors and the
+clocks $A_i(t)=\int_0^t\alpha_i\,ds$ at the first qualifying
+time $\tau$. The expected times are uniformly bounded. The
+stopped laws of $(p,A,\tau)$ are tight on continuous path space
+with local uniform convergence and the ordinary time coordinate.
+Indeed clocks are 1-Lipschitz and the bounded covariance rates
+give fourth moments of increments at most $C|t-s|^2$.
+Pass to a weak limit $(p,A,T)$. The identities
+$\sum_i A_i(t)=t\wedge T$ and $\max_i p_i(T)=b$ persist.
+In the usual filtration of $(p,A)$, $T$ is a stopping time by
+the clock identity. The martingale identities for the coordinates
+and their products compensated by the integrated covariance
+\eqref{posterior} pass to the limit by testing against continuous
+bounded functions of the past. The integrals against $dA_i$
+converge on compacts by uniform convergence and monotonicity of
+the clocks. Predictable versions of the rates are obtained by
+backward differences. Hence up to $T$ this is a fractional law.
+Expected cost through $T$ is at most the limiting infimum by
+first restricting to bounded horizons. Its first qualifying time
+is at most $T$. Stopping there proves the claim by
+Theorem~\ref{envelope}.
+\end{proof}
+
+For a partition into groups $D$, put $r_D=\sum_{i\in D}p_i$.
+The projected covariance is \eqref{posterior} in the group
+coordinates with rates
+\[
+           \beta_D=\sum_{i\in D}\alpha_i(p_i/r_D)^2,\qquad
+           \beta=\sum_D\beta_D\le1 .
+\]
+Up to the first group exit $\sigma\le\tau$,
+\begin{equation}\label{groupbound}
+              V_k(r(0))\le \E\int_0^\sigma\beta\,dt
+                              \le \E\sigma\le \E\tau .
+\end{equation}
+For instance, time change by $\int\beta\,dt$ gives a fractional
+law with rates $\beta_D/\beta$. The clock is strictly increasing
+and bounded away from zero in rate on each compact interval of
+positive posterior paths. Equivalently one can apply the
+verification lemma to the sums of unnormalized weights.
+
+\begin{proof}[Proof of Theorem~\ref{pool}]
+Label the singles 1 and 2. If their larger initial weight is at
+least $B$ times the combined remainder, the smaller is strictly
+above $a$ times that remainder by the continuation condition.
+The optimal three-cell runner-up rule never samples the group.
+It can be run on the original cells with the same observations
+and the same exit. Equation \eqref{groupbound} proves equality.
+
+For necessity let the larger single be strictly below $B R$.
+If the grouped problem has already stopped, strict inequality
+follows from continuity and Lemma~\ref{compact}. Otherwise,
+suppose equality holds and use that lemma to take a fractional
+optimizer of the full problem. Equality in \eqref{groupbound}
+forces $\tau=\sigma$ almost surely, and $\beta=1$ almost everywhere
+up to exit. Since the group contains at least two strictly positive
+cells, it receives no observation time. The projected strategy
+is optimal for three cells. The terminal qualifying cell has to
+be a single, since at $\sigma$ the whole group has probability
+at most $b$.
+
+Divide both single weights by the unobserved group weight, and
+call the resulting labeled processes $U_1,U_2$. The group now
+has weight one. We will use the following consequence of
+\eqref{table} and \eqref{excess}:
+\begin{equation}\label{freeze}
+       U_j<\min(U_i,a)\quad\Longrightarrow\quad
+                     \alpha_j=0\quad\text{a.e. before exit}.
+\end{equation}
+If $U_j<1$ it is a strict third. If $1<U_j<a$ it is second in
+the strict leader region. At $U_j=1$ with $U_i>1$ it cannot
+receive time on the tie by the occupation formula. Thus on every
+open time interval of strict inequality in \eqref{freeze},
+$U_j$ is constant, by the quadratic variation of its log.
+
+Suppose single $i$ qualifies at the first exit. Then
+$U_i=t(U_j)$. On a path where both singles stay below $B$,
+one has $U_j<a$ at exit and $U_i>U_j$, because
+$\min_{[0,a]}d>0$. Go back to the start $s$ of the final
+interval on which $U_j<\min(U_i,a)$. On this interval $U_j$
+is constant. At its left endpoint either $s=0$ or the singles
+are tied, since the constant is strictly below $a$. Therefore
+$U_i$ must have made an upward move of size at least
+\begin{equation}\label{rise}
+ \Delta=\min\{t(U_2(0))-U_1(0),\ t(U_1(0))-U_2(0),
+                    \ \min_{0\le v\le a} d(v)\}>0 .
+\end{equation}
+
+It remains to show that with positive probability both singles
+stay below $B$ and neither has an upward increment as large as
+$\Delta$ on any subinterval. This step must allow arbitrary
+adaptation. Condition on the truth being in the group, an event
+of positive probability. Since it receives no time, the log
+ratios up to exit have the form
+\[
+  \log U_i(t)=\log U_i(0)+M_i(t)-A_i(t),\qquad
+  d\langle M_i,M_j\rangle=2\ind_{\{i=j\}}dA_i.
+\]
+Indeed this conditional measure agrees with the reference law
+up to each bounded stopped horizon, by the group likelihood.
+Stop the processes at exit. Exit is still almost surely finite.
+
+For completeness let $L=\max_i U_i(0)<B$. Choose $\eta>0$ with
+$Le^\eta<B$ and $Le^\eta(e^{2\eta}-1)<\Delta/2$.
+For a small $s_0>0$ change measure by the stochastic exponential
+of $-K\sum_i\int\ind_{\{A_i<s_0\}}dM_i$ with $K>0$.
+Its bracket before exponentiation is bounded by $4K^2s_0$,
+so this gives an equivalent probability even on the full
+stopped horizon. Under it, until its own clock reaches $s_0$,
+each log ratio has drift $-(1+2K)dA_i$ and martingale part of
+total bracket at most $2s_0$ on this initial portion.
+By the maximal inequality choose $s_0$ small enough that both
+initial martingale parts stay within $\eta$ with probability
+at least $3/4$, independently of $K$. Upward increments on
+these portions are then below $\Delta/2$. Choose $K$ so large
+that on the same event each single reaching $s_0$ is then below
+$\min(B,\Delta)/32$. After its own cutoff that single is a
+nonnegative local martingale, by orthogonality. Conditional
+on its cutoff history with this small value, the chance of
+subsequently reaching $\min(B,\Delta)/2$ is at most $1/16$.
+A union bound leaves positive probability of the required paths,
+including for increments straddling a cutoff. Equivalence returns
+this event to the conditional law. This contradicts \eqref{rise}
+and proves strict inequality.
+\end{proof}
+
+The condition is sharp for preserving the value under the
+specified pooling. It is not a classification of all possible
+ways an optimal policy could omit individual cells.
+
+\section{An exact high-confidence solution in every dimension}
+\label{highsec}
+
+We prove Theorem~\ref{high}. Constants in $O_n$ are independent
+of the positive weights and of $q\ge2$ unless a larger lower
+bound on $q$ is stated. The key issue is uniformity when some
+cells have arbitrarily small probabilities.
+
+\subsection{The extension along a leader}
+
+Use ordered weights $(X,v)$ with $v=(Y,z_3,\ldots,z_n)$,
+$T=\sum v_i$ and $S=X+T$. Set
+\[
+  \psi(s)=\int_{1/n}^s\frac{s-r}{r^2(1-r)^2}\,dr,\qquad
+  f_*(u)=\psi'\left(\frac{u}{1+u}\right).
+\]
+In particular $f_*(1/(n-1))=0$ and $f_*'(u)=(1+u)^2/u^2$.
+A candidate affine in the leader and matching the boundary is
+\begin{equation}\label{HL}
+ H_L(X,v)=G(X,v)+S[\psi(b)-\psi(X/S)]
+                           +(X-qT)\,\frac{K(v)}{q+1}.
+\end{equation}
+Indeed the $XX$ derivatives of $G$ and $S\psi(X/S)$ coincide.
+We construct a symmetric degree-zero function $K$ so the
+first derivatives match on all tie faces. At $X=Y$, equality
+of the derivatives in those two slots requires
+\begin{equation}\label{Ktie}
+ K(v)+\frac{qT-Y}{q+1}\,K_Y(v)=f_*(Y/T).
+\end{equation}
+
+The construction starts with all $n-1$ entries of $v$ at their
+minimum. Raise the tied largest entries together to their
+prescribed levels, leaving an entry behind when its level is
+reached. Equivalently move along $(\min(v_i,A))_i$ as $A$
+increases. Initialize $K=0$. On a piece with $h$ capped
+coordinates equal to $A$ and the remaining coordinates fixed,
+use the scalar equation
+\begin{equation}\label{cap}
+ \frac{dK}{d\log A}=L_h\,[f_*(A/T)-K],\qquad
+ T=hA+\sum_{\rm fixed}v_i,\qquad
+ L_h=\frac{h(q+1)A}{qT-A}.
+\end{equation}
+There are at most $n-2$ nontrivial intervals. Holding all
+coordinates tied gives the same initial value at every scale.
+The equation is invariant under common scaling.
+
+\begin{lemma}\label{Kbound}
+The function $K$ satisfies \eqref{Ktie} and is $C^2$ on the
+positive orthant. In log coordinates all derivatives through
+order two, including the value itself, are bounded by constants
+depending only on $n$.
+\end{lemma}
+\begin{proof}
+On each ordered chamber, including its faces, dependence on
+the log coordinates is smooth by the scalar flow. On the capped
+path $1/(n-1)\le A/T\le1$, and $L_h$ is bounded above and
+bounded below by a positive constant depending only on $n$.
+The coefficients and their log derivatives through order two
+are uniformly bounded. This follows by dividing the denominators
+by $qT$ and differentiating the ratios. In particular very small
+fixed coordinates create no large log derivatives.
+
+Here are details on uniformity over long intervals. In the log
+variable $s$ a step has form $K'=-LK+F$. Its solution propagates
+initial data by $\exp(-\int L)$, and a forcing bounded by $C$
+contributes at most $C/\inf L$. The solution is bounded. A
+derivative in a fixed log coordinate solves the same equation
+with forcing $F_j-L_j K$. Second derivatives have additional
+bounded terms involving first derivatives. Moving a lower
+endpoint contributes the initial derivative minus the initial
+velocity times the derivative of that endpoint. The velocity,
+its parameter derivatives and the derivative in $s$ are bounded
+by the same equation. Each endpoint is itself a log coordinate.
+This proves the bounds by induction through the finitely many
+steps, also for derivatives at the upper endpoint.
+
+For matching, denote the function for $h$ tied maxima by
+$K_h(A,v_{h+1},\ldots)$ in an ordering local to this proof.
+At $A=v_{h+1}$ it agrees with $K_{h+1}$ by construction.
+Writing $D=(q+1)(f_*(A/T)-K)/(qT-A)$, its $A$ derivative
+there is $hD$ by \eqref{cap}. Differentiating the matching
+identity along the face gives
+$\partial_{v_{h+1}}K_h=(h+1)D-hD=D$.
+In particular for $h=1$ the first two derivatives agree
+in the sense of equal first partials in the two tied slots.
+For ties among coordinates left behind, this equality persists
+through later flows. Indeed their difference satisfies the
+homogeneous equation since the coefficients depend on fixed
+entries through their sum. More explicitly, on releasing a
+cap of size $h$ from an $(h+1)$-fold tie, derivatives in the
+other fixed tied entries equal their derivatives in the
+$(h+1)$-cap initial data. At a multiple tie these equal $D$
+by the same calculation, inducting down from the full tie.
+Thus normal first derivatives vanish on every reflection face.
+Tangential differentiation makes the mixed normal-tangential
+second derivatives vanish as well. The chamber Hessians match
+under adjacent transpositions, including their intersections.
+This proves the lemma, with \eqref{Ktie} from the final step.
+\end{proof}
+
+The same reflection argument using \eqref{Ktie} makes $H_L$
+a $C^2$ symmetric function of all weights. Its formula extends
+smoothly within each ordered chamber beyond the confidence
+boundary. For $j$ in the tail $v$, differentiation gives
+\begin{equation}\label{mixedK}
+       (H_L)_{Xj}=\frac1T-\frac1{v_j}+\frac{K_j}{q+1}.
+\end{equation}
+This identity also follows from
+$G_{Xj}=-1/X-1/v_j$ and
+$(S\psi(X/S))_{Xj}=-1/X-1/T$.
+
+\begin{lemma}\label{lowercells}
+For sufficiently large $q$ depending only on $n$, if $c$ is
+any weight outside the leading two, then
+\[
+              c^2 (H_L)_{cc}\ \ge\ (X-c)/2 .
+\]
+The same bound holds for the second weight if $Y\le R$.
+\end{lemma}
+\begin{proof}
+Decrease the tied leading prefix in stages until its level
+reaches $c$. If $h$ leading weights are tied at $A>c$, the
+derivative of $H_L$ along this move, taken in the increasing
+direction, is $h(H_L)_X$ by symmetry. Differentiating twice
+in the target coordinate and using \eqref{mixedK} gives
+\[
+     \frac{d}{dA}\big[c^2 (H_L)_{cc}\big]
+        =h\left(1-\frac{c^2}{T^2}+
+                      \frac{c^2 K_{cc}}{q+1}\right).
+\]
+Here $T$ excludes one copy of $A$ and includes the target.
+One-sided chamber derivatives suffice, or integrate the first
+identity on a fixed stage before differentiating in $c$.
+Until the target is reached, $c/T\le1/2$. This holds on the
+first stage by hypothesis and on successive stages because
+$T$ then contains another copy of $A$. By Lemma~\ref{Kbound}
+the last term is $O_n(1/q)$. At the final tie the required
+curvature is zero since the target is now a leader. Integrating
+and using continuity gives the bound.
+\end{proof}
+
+\subsection{One tail parameter determines the switching thresholds}
+
+Normalize $R=1$ for now. Hold the vector $w$ of the remaining
+weights fixed, of sum one. For $y\ge1$ define the affine
+correction
+\[
+     E_w(x,y)=G(x,y,w)-G(x,y,1).
+\]
+Here $G$ is always evaluated in its indicated dimension.
+The terms involving $\log x$ and $\log y$ cancel.
+Subtract $E_w$ from $H_L$ on this slice. The resulting function
+is affine in $x$, symmetric at the leading tie, and has boundary
+data $g(y)$ from Section~3. It therefore has the first form
+in \eqref{H3}, with slope $k_w$ satisfying \eqref{matchL} and
+\begin{equation}\label{tailP}
+ dP_w'=2q(J-P_w),\qquad P_w=k_w',\qquad
+ P_w(1)=-\frac12+\frac{K_Y(1,w)}{q+1}.
+\end{equation}
+The initial value follows from \eqref{mixedK} because $E_w$
+has zero mixed derivative. The key reduction is that all
+dependence of this scalar problem on $w$ enters through one
+number. For large $q$, $P_w(1)=-1/2+O_n(1/q)<0$. The argument
+of Lemma~\ref{cross} gives exactly one crossing $a=a_n(q,w)$
+with the same $Q$ as before. Set $B=t(a)$.
+
+\paragraph{The candidate.}
+If $Y\le aR$ use $H_L$ in \eqref{HL}. Otherwise, at $R=1$,
+use \eqref{H3} plus $E_w$, with $a,B,k_w$ in place of
+$a_3,B_3,k$, and $m=Q(a)$. For general $R$, scale by
+\begin{equation}\label{hscale}
+       H(cz)=cH(z)+(2-n)cS(z)\log c.
+\end{equation}
+The proposed mean time is $(H-G)/S$. Thus in the middle and
+runner-up regions one may simply use \eqref{answer3} with the
+new thresholds. The unmodified $H_L$ covers $y<1$ as well.
+At fixed $w$ the computations of Section~3 match both leading
+partials. The tail partials then match by differentiation along
+the moving interfaces. In this calculation the threshold is
+smooth even at tail ties. Indeed \eqref{Ktie} expresses $K_Y(1,w)$
+through $K(1,w)$, which is $C^2$, and the scalar crossing is
+transverse. The middle and runner-up regions have $Y>R$, so
+there are no ties with a lower cell there.
+
+\subsection{The location of the switch}
+
+In fact the constant factor in \eqref{highas} has a tail formula.
+For the vector $(1,w)$ define
+\[
+  T(s)=s+\sum_{j\ge3}\min(s,w_j),\qquad
+  D(w)=\frac14\int_0^1
+         [f_*(1/2)-f_*(s/T(s))]\,dT(s).
+\]
+It is nonnegative because $T(s)\ge2s$. For three cells it
+vanishes. For more than three positive cells it is strictly
+positive. We claim, uniformly over $w$,
+\begin{equation}\label{factor}
+ \log a_n(q,w)=\frac{q-1}{2}\log 2+
+                     \frac{\log 2-1}{4}-D(w)+O_n(q^{-1}).
+\end{equation}
+
+First replace $L_h$ in \eqref{cap} by its limit $hA/T$. The
+difference is $O_n(1/q)$ uniformly. The stable scalar equation,
+using the same bounded-forcing estimate as in Lemma~\ref{Kbound},
+changes $K$ by $O_n(1/q)$ over the entire capped path. The
+limiting equation is $d(TK)=f_*(s/T(s))\,dT(s)$.
+Since $T(1)=2$, \eqref{Ktie} gives
+$K_Y(1,w)=D(w)+O_n(1/q)$.
+
+Write $\gamma=2/(q-1)$ and $c=1+\gamma/2$. Integrating
+\eqref{tailP} up to the crossing gives
+\begin{align}
+ (a+c)^{2+\gamma} Q(a)
+   &=(1+c)^{2+\gamma}P_w(1)+a^\gamma-1+
+                                     \int_1^a B_\gamma(v)\,dv ,
+ \label{power}\\
+ B_\gamma(v)
+   &=\left(\frac{\gamma}{v}+\frac{1+\gamma}{v^2}\right)
+                 \frac{(v+c)^{1+\gamma}}{v+1}
+                    -\gamma v^{\gamma-1}. \notag
+\end{align}
+For $0\le\gamma\le1/4$, $B_\gamma$ and its first two derivatives
+in $\gamma$ are bounded by $C v^{-7/4}(1+\log^2 v)$ on
+$[1,\infty)$. Factor $v^\gamma$ and use
+$(1+c/v)^{1+\gamma}/(1+1/v)=1+O(1/v)$, with derivatives of
+the remainder also $O(1/v)$. At zero the integrand is $v^{-2}$
+and its derivative is
+$v^{-2}(1+\log(v+1)+1/[2(v+1)])$. Thus
+\begin{equation}\label{Bint}
+ \int_1^\infty B_\gamma(v)\,dv
+       =1+\tfrac32(1+\log 2)\gamma+O(\gamma^2).
+\end{equation}
+
+The crossing tends to infinity uniformly. Otherwise a bounded
+subsequence in \eqref{power} would have a negative right side
+in the limit. Also $J(v)\le C(1/q+1/v)/v^2$. The integral
+\eqref{J} with $d(v)=(q-1)(v+c)$ implies
+\[
+  0<Q(v)\le C\gamma(1/q+1/v)/v^2
+\]
+by integrating the kernel
+$\gamma(v+c)^\gamma(s+c)^{-1-\gamma}$ against that bound.
+Consequently \eqref{power} first gives $a^\gamma=2+o_n(1)$.
+The omitted integral beyond $a$ is now exponentially small and
+the left side of \eqref{power} is $O_n(\gamma^2)$.
+Substitute \eqref{Bint} and
+$P_w(1)=-1/2+\gamma D(w)/2+O_n(\gamma^2)$ back into
+\eqref{power}. This yields
+\[
+        a^\gamma=2+\gamma\big[(\log 2-1)/2-2D(w)\big]
+                            +O_n(\gamma^2).
+\]
+Taking logarithms proves \eqref{factor}.
+
+We also need a derivative bound for the moving junction.
+Let $A(z_3,\ldots,z_n)=R\,a_n(q,w)$. For an individual tail
+coordinate $z_j$,
+\begin{equation}\label{ader}
+         |z_j\partial_j A|\le C_n A.
+\end{equation}
+Indeed, by \eqref{Ktie} and Lemma~\ref{Kbound}, the log-coordinate
+derivatives of $P_w(1)$ after normalization are $O_n(1/q)$.
+At fixed $v=a$ variations of the initial datum propagate by
+$((1+c)/(a+c))^{2+\gamma}$, giving $O_n(1/(qa^2))$ for
+the resulting derivative of $P_w(a)$ with the argument held
+fixed. On the other hand
+\[
+        P_w'(a)-Q'(a)=\frac{2(q+1)(J(a)-Q(a))}{d(a)}
+                        \ \ge\ \frac{c_0}{q a^3}
+\]
+for a numerical $c_0>0$ and all sufficiently large $q$, by
+the bounds just obtained and the formula for $J$. Implicit
+differentiation and rescaling give \eqref{ader}. This argument
+does not differentiate an asymptotic remainder.
+
+\subsection{Verifying all directions across a moving square}
+
+In the leader part, Lemma~\ref{lowercells} treats every lower
+coordinate other than a possibly dominant second. For $y\ge1$
+the curvature in that second coordinate follows from
+$(x-y)P_w'(y)\ge0$ at $R=1$. The runner-up piece at $R=1$
+equals the corresponding expression in \eqref{H3} plus $E_w$.
+Even if its switch occurs earlier than the three-cell switch,
+the runner-up formula is separately convex there. Indeed
+\eqref{table} and \eqref{third} use only $Q>0$, $Q'<0$ for
+that piece. For a lower coordinate, before normalization, its
+curvature is
+\[
+             S(1/z_j^2-1/R^2)+(\mathcal H_R)_{RR}(X,Y,R),
+\]
+where $\mathcal H_R$ here denotes the lifted three-cell
+runner-up expression. This follows by subtracting the grouped
+primitive and adding the individual one. Both terms are
+nonnegative.
+
+The key check is inside the middle square. For fixed lower
+weights $H_M$, the middle formula, is a bilinear polynomial
+in $X,Y$ (allowing constant and linear terms). Its coefficients
+include the scaling and affine corrections. The same holds for
+$z_j^2(H_M)_{jj}$, so it suffices to check the four corners.
+At a smooth interface $Y=A$ the difference of the two extensions
+and of their gradients vanishes. The Hessian difference is
+therefore a scalar multiple of the outer product of the normal
+to $Y-A=0$ with itself, since it kills all tangent vectors.
+In particular along that side,
+\begin{equation}\label{corner}
+ z_j^2(H_M)_{jj}
+      =z_j^2(H_L)_{jj}-(H_L)_{YY}(z_j\partial_j A)^2.
+\end{equation}
+The statement extends to the corner by one-sided limits.
+At $(A,A)$ the subtracted term vanishes by \eqref{table}.
+At the opposite diagonal corner $(RB,RB)$ the same comparison
+with the runner-up piece across $X=RB$ gives zero subtraction
+because its $XX$ curvature there is zero.
+
+At $(RB,A)$ normalize $R=1$. The cost of the subtraction
+in \eqref{corner} is bounded by
+\[
+       d(a)P_w'(a)\, C_n^2 a^2
+           \le 2q J(a) C_n^2 a^2=O_n(1),
+\]
+using \eqref{ader} and \eqref{factor}. The positive term is at
+least $(B-z_j)/2$ by Lemma~\ref{lowercells}, which diverges
+uniformly. The fourth corner follows by symmetry. Thus the
+lower curvatures are positive throughout the square for
+sufficiently large $q$. Both leading curvatures vanish there.
+This corner comparison is needed because differentiating a
+solution on a fixed two-dimensional slice alone gives no control
+of variations in the remaining cells.
+
+The matched function is locally $C^{1,1}$. On compact interior
+sets its gradient is a continuous selection of finitely many
+smooth gradients with bounded derivatives, hence locally
+Lipschitz by restriction to lines. The piecewise curvature
+inequalities give distributional separate convexity, hence
+ordinary separate convexity by convolution. The quotient
+$(H-G)/S$ is bounded for each fixed $n,q$. In the leader part
+this follows from \eqref{HL}. In the other parts the affine
+correction cancels, the middle ratios stay in a bounded set
+by \eqref{factor}, and the runner-up bound of Section~3
+applies. At confidence exit the quotient is zero.
+
+\paragraph{Attainment and the leader criterion.}
+The leader construction of Section~\ref{attain} applies to any
+number of cells by successively merging tied leaders as their
+common floor decreases \cite{ERZ}. While $Y>R$, the tail is
+fixed and the second weight cannot increase. Once $Y\le R$
+it stays so. Indeed until another tie the other weights remain
+fixed while the second weight can only fall, and with three
+or more cells at the floor at least one further copy of the
+second weight is always present. Consequently the entire
+closed leader region is invariant up to exit. There $H_L$
+has zero curvature in each played direction. In the runner-up
+region $X$ cannot decrease, the tail stays fixed and the second
+cannot drop below $A$ before exit. In the middle use one
+fixed label to reach a side. These arguments only require the
+smooth outer extensions along the corresponding paths and the
+bilinear formula up to a side. The same bounded stopped
+verification as in Section~\ref{attain} gives finite mean and
+optimality. This proves the claimed value.
+
+Finally suppose $y>a$. Under the leader policy there is
+positive probability of spending positive time in $x>B$
+with a strict leader before exit. From a unique leader this
+follows by increasing its weight to a point below $t(y)$ but
+above $B$, before falling to the second. If the two leaders
+start tied, their common floor may be kept arbitrarily close
+to its starting level while the leading excursion rises to a
+prescribed interior level. This event has positive probability
+by the running-minimum representation in \cite[Theorem~1]{ERZ}
+and Brownian support on a finite interval. On a smaller open
+subregion the leader curvature is strictly positive by
+\eqref{table}. The verification inequality is then strict
+(localize in that subregion, using nonnegative drift elsewhere).
+This proves necessity and completes Theorem~\ref{high}.
+The same argument gives the leader criterion $y\le a_3(q)$
+for all $q>1/2$ in three dimensions.
+
+\subsection{An explicit sufficient range}\label{explicit}
+
+We record constants to make the theorem usable without an
+unspecified asymptotic cutoff. Take $q\ge100n$, hence $q\ge300$.
+The following bounds hold globally in $v$, writing
+$D_j=\partial/\partial\log v_j$:
+\begin{equation}\label{logconstants}
+       |D_j K|\le4n,\qquad |D_j^2 K|\le17n,\qquad
+       v_j^2 |K_{jj}|\le21n .
+\end{equation}
+Here are details. In \eqref{cap} write $s=\log A$, $L=L_h$,
+$u=A/T$, $F=f_*(u)$. Then $0\le K,F\le2n$ since
+$f_*(1)=n-1-1/(n-1)+2\log(n-1)\le2n$.
+One has $L\le1.02$, $|L_s|\le L$, $|F_s|\le2n$.
+While $v_j$ is fixed, $|D_j L|,|D_j^2 L|\le L$ since the
+log derivative of $L$ is $-qv_j/(qT-A)\in[-1,0]$, with
+derivative $-r(1-r)$ for $r=qv_j/(qT-A)$.
+Also $|D_j F|\le2n$ and $|D_j^2 F|\le3n$ by
+$u f_*'(u)=u+2+1/u\le2n$ and
+$|u-1/u|\le n$.
+
+It suffices to take distinct inputs and pass to limits.
+At the instant a coordinate $v_j$ is left behind, its partial
+log derivative at fixed cap height, viewed from the next
+interval, is $L_{h+1}(F-K)/(h+1)$ by the matching proof, where
+$h+1$ entries were capped just before release. Its absolute
+value is at most $2.04n$. Subsequently, writing $D=D_j K$
+at fixed cap height, we have
+\[
+           D_s=-L D+L D_j F+(D_jL)(F-K).
+\]
+The forcing is bounded by $4n L$, giving $|D|\le4n$ and
+$|D_s|\le8.16n$. The derivative of the release value along
+the moving release time is bounded by
+$1.02(2+2+2.04)n<6.2n$ using the incoming equation.
+Subtracting the outgoing $D_s$ therefore bounds the initial
+fixed-height second derivative by $14.36n$. Its subsequent
+equation has damping $L$ and forcing bounded by
+$[3+2(2+4)+2]nL=17nL$. Later switching heights are fixed
+when varying this coordinate. For the last, largest coordinate
+use $K_s=L(F-K)$ and its $s$ derivative at the upper endpoint,
+bounded by $2.04n$ and $6.2n$. This proves \eqref{logconstants}.
+In particular the coefficient in the proof of
+Lemma~\ref{lowercells} is at least $3/4-21n/(q+1)>1/2$.
+
+At $Y=1$ the initial correction in \eqref{tailP} is
+$(f_*(1/2)-K(1,w))/(2q-1)$, bounded in absolute value by
+$2n/(2q-1)$. Thus $P_w(1)<-0.48$.
+In \eqref{power}, replace the left side by
+$(v+c)^{2+\gamma}P_w(v)$ and the upper limits by $v$.
+For $1\le v\le q^2$ the full positive integral before the
+subtraction defining $B_\gamma$ is bounded above by
+\[
+  1.09\cdot1.01\,(\gamma\log(q^2)+1+\gamma)<1.3 ,
+\]
+using $(q^2+c)^\gamma\le1.09$,
+$(v+c)/(v+1)\le1.01$ and $\gamma\log(q^2)\le0.08$.
+The starting term is below $-1.92$. Thus $a>q^2$.
+
+In the derivative calculation for \eqref{ader}, normalizing
+the tail changes the partial log derivative of $K(1,w)$ to
+$D_jK+w_jD_1K$ by homogeneity, with slot one here denoting the
+entry $1$ in $(1,w)$. The resulting derivative of $P_w(1)$
+has absolute value at most $8n/(2q-1)\le5n/q$.
+For $v\ge a$ we have
+$1/(2qv^2)\le J(v)\le 3/(2qv^2)$ and
+$Q(a)\le 4\gamma/(qa^2)$ by direct integration of the kernel
+in \eqref{power}'s notation. In particular the derivative
+gap at the crossing is at least $1/(8qa^3)$.
+The propagation factor is at most $9/a^2$, so
+$|z_j\partial_j A|\le (1+360n)A\le400n A$.
+Finally the negative correction in \eqref{corner} at $(B,a)$
+is at most $3(400n)^2$, while the positive term is at least
+$(B-1)/2>q^3/2$. This proves all required estimates for
+$q\ge100n$. The constants here have been rounded outwards.
+
+\section{A finite policy for every prior}\label{compute}
+
+The envelope also gives a two-sided approximation without
+smoothness assumptions on a free boundary. Fix a positive prior
+$\pi$, a mesh $0<h\le1$ and an integer $m\ge1$. Write
+$\Lambda(u)=\log(u/(1-u))$ and
+$b_s=\Lambda^{-1}(\Lambda(b)+s)$. Use the finite product grid
+\[
+  z_i=\pi_i e^{h k_i},\qquad -m\le k_i\le m,\quad k_i\in\mathbb Z .
+\]
+Mark a node as terminal if any $|k_i|=m$ or if
+$\max z_i/S(z)\ge b_{2h}$. For a nonterminal node write
+$z^{i\pm}$ for its two neighbors in direction $i$ and use the
+interpolation in the \emph{weight}, not in its logarithm:
+\[
+    I_i H(z)=\frac{e^h}{1+e^h}H(z^{i-})
+                       +\frac1{1+e^h}H(z^{i+}).
+\]
+Solve the linear program
+\begin{equation}\label{LP}
+ \max\sum_z H(z),\qquad
+ H=G_c\ \text{at terminal nodes},\qquad
+ H(z)\le I_iH(z)\ \text{at all other nodes for every }i .
+\end{equation}
+Use $H_h$ for the solution and $D_h=(H_h-G_c)/S$ for its
+normalized difference on nodes. At the initial node let
+$D=D_h(\pi)$. Compute an action at a nonterminal node by taking
+any minimizing $i$ in $I_i H_h$. Observe this cell until its
+weight first reaches either neighbor, then repeat. Stop immediately
+on reaching the true threshold $b$, including during a step.
+If the box edge is reached first, discard the grid and use the
+leader probes of Theorem~\ref{envelope} from the actual posterior.
+
+Here are explicit constants, chosen for simplicity. Put
+\[
+ A=\frac1{2n},\quad
+ K=\frac1{2(A/e)^2(1-b_3)^2},\quad M=K/A,\quad
+ F=\frac{c_+ M}{c_-},\qquad
+ L=2c_+(K+M/A)+n c_+ e^7 .
+\]
+\begin{theorem}[Finite bounds and a policy]\label{grid}
+The program has a unique largest feasible vector, the optimizer
+in \eqref{LP}. Its single-cell policy $\mathcal P$ satisfies
+\begin{equation}\label{sandwich}
+ D-Lh\ \le\ V_c(\pi)\ \le\ {\rm cost}(\mathcal P)
+       \ \le\ D+\frac{c_+ M n(F+\sqrt{8F})}{mh}.
+\end{equation}
+In particular $m=\lceil h^{-2}\rceil$ gives absolute error
+$O(h)$ with constants independent of the positive prior. This
+gives the exact value as a limit and a finite policy for any
+prescribed additive accuracy, at fixed dimension.
+\end{theorem}
+
+\begin{proof}
+\textit{Interpretation of the program.}
+For now ignore the true threshold and use only marked grid
+stopping. On a step in direction $i$ the stopped weight is a
+bounded reference martingale, so the two reference probabilities
+are exactly the weights in $I_i$. Under the mixture, multiply
+each by the ratio of terminal to initial totals. The step cost
+has conditional expectation
+\[
+               \frac{I_iG_c(z)-G_c(z)}{S(z)}>0
+\]
+by \eqref{G}. The constant is positive for every step and has
+a positive minimum on the finite nonterminal grid. Every policy
+reaches a terminal node in finite expected steps. Indeed under
+the mixture the conditional chance of each upward step is at
+least $1/(1+e^h)$, and a run of $2mn+1$ upward steps must
+reach the edge. Step durations have finite means by \eqref{probe}.
+Thus backward iteration with increasing finite horizons converges
+to the finite-state optimum, since the geometric tail is uniform
+over all choices. Its Bellman equalities, after adding $G_c$ and
+multiplying the normalized part by $S$, are exactly equality
+with the minimum of the bounds in \eqref{LP}. Conversely every
+feasible vector gives a lower bound after normalization, by
+iterating the inequalities to the marked exit. Hence the
+Bellman vector is largest, and following any minimizing edges
+attains its normalized value.
+
+\paragraph{Uniform and near-boundary estimates.}
+At any unmarked node probe a leader until the selected posterior
+crosses $A$ downwards or $b_{2h}$ upwards at a node, unless the
+grid stops earlier. On failure restart. While the same cell is
+observed its log odds move by the log weight increment. Thus
+without the earlier grid stop the two actual endpoint probabilities
+would satisfy
+\[
+            A/e\le L_0\le A,\qquad b_{2h}\le U_0\le b_{3h}.
+\]
+Here one can extend the line beyond the box for the estimate.
+By \eqref{probe} the mean time per attempt is at most
+$K(U_0-u)$, with $u$ the starting leader probability. The chance
+of upper exit is at least $A$ because $u\ge 2A$. Earlier grid
+termination only reduces the probability of needing another
+attempt. Hence $0\le D_h\le c_+M$. The same time bound $M$
+applies to the off-grid probes at level $b$.
+
+If a node is a corner of a mesh box containing a point with
+maximum posterior $b$, a fixed cell's log odds differ from
+those at the point by at most $2h$. This uses the same
+multiplicative bounds on the sum of all other weights.
+At a nonterminal corner the leader satisfies $u\ge b_{-2h}$.
+The inverse logit has derivative at most $1/4$, so
+$U_0-u\le 5h/4\le2h$. The chance of needing another attempt is
+at most $(U_0-u)/A$. We have shown
+\begin{equation}\label{near}
+         D_h\le 2h c_+(K+M/A)
+\end{equation}
+at all such corners, including marked ones.
+
+\paragraph{Lower bound by interpolation.}
+Extend $H_h$ multilinearly in the original weights on each box.
+It is separately convex inside the intersection of the open
+grid box and $\mathcal D$. Indeed, a possible change of slope
+on a coordinate line occurs at a knot. The jump of slope is a
+convex combination of the corresponding jumps at the transverse
+corners. All those central knots have maximum posterior below
+$b_{2h}$ by the log odds bound. At a knot on a transverse box
+edge marked because $|k_j|=m$ for $j\ne i$, both neighbors and
+the knot have values of $G_c$, again giving a nonnegative jump.
+For all other knots the sign follows from \eqref{LP}.
+This is the reason for the small increase in the grid threshold.
+
+Denote interpolation by $I$. Throughout each box
+\[
+ 0\le IG_c(z)-G_c(z)\le n c_+ e^7 h^2 S(z).
+\]
+For example, interpolate one coordinate at a time. On the box
+the second derivative in direction $i$ is at most
+$c_+ e^3 S(z)/z_i^2$ by \eqref{G} and the side length is at
+most $e h z_i$. The one-dimensional interpolation remainder
+and a telescoping sum give the displayed coarse bound.
+Since $IS=S$, inequality \eqref{near} yields
+$(IH_h-G_c)/S\le Lh$ on the confidence boundary, and also on
+the box boundary where all face nodes are marked. Apply
+\eqref{verifyeq} to the interpolant, up to the earlier of true
+exit and box exit, for any finite-cost policy. Its cost up to
+that point is bounded by the full cost. This proves the first
+inequality of \eqref{sandwich}.
+
+\paragraph{Upper bound by actual observation.}
+The expected time of the optimizing marked-grid policy before
+any early stop is at most $F$, since its cost is at most $c_+M$.
+Under the mixture, each log weight increment has drift rate of
+absolute value at most one and martingale variance rate at most
+two. The expected maximum absolute displacement of any given
+log weight up to marked exit is at most $F+\sqrt{8F}$, by the
+$L^2$ maximal inequality and localization. Box exit requires a
+displacement $mh$ in at least one coordinate. A union bound and
+the off-grid cost bound $c_+M$ give the last inequality.
+The grid policy and its fallback require only the observation
+history and locally finitely many switches. This follows also
+from the finite expected number of steps and fallback attempts.
+\end{proof}
+
+The program uses $(2m+1)^n$ nodes. The rate in
+Theorem~\ref{grid} is a guarantee of accuracy, with exponential
+dependence of storage on dimension. An inflated threshold is
+used for computing the policy only. The physical search always
+stops on the original confidence event.
+
+\section{What the general characterization decides}
+
+The envelope gives an additional exact criterion for a proposed
+policy. For a finite-mean single-cell search with $H_c$ as in
+Theorem~\ref{envelope}, optimality is equivalent to
+$H_c(Z)$ being a reference local martingale up to exit.
+Sufficiency follows from Lemma~\ref{verify}. For necessity,
+localize inside the cone. The expected increase of the stopped
+reference submartingale is nonnegative and nondecreasing along
+any nested exhaustion. By \eqref{verifyeq} with its difference
+retained, the limit of these increases is the excess cost times
+$S(z)$. Here the normalized difference at the terminal time is
+zero and uniformly bounded. Thus under optimality the expected
+increase on every localization is zero, giving the martingale
+property. In particular a whole observation interval along
+an affine coordinate section of the envelope incurs no loss.
+
+For three cells at all levels, and for each fixed dimension
+at all sufficiently high levels, the criterion leads to an
+explicit attaining policy. Outside these ranges the exact
+pooling test \eqref{pooltest} still applies and \eqref{LP}
+gives near-optimal actions. A weak limit of pure grid laws
+can have fractional covariance rates. The envelope equality
+alone does not turn such a limit into an attaining single-cell
+policy in every dimension. Constructing that policy or finding
+an obstruction remains open here.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{PR}
+E. Posner and H. Rumsey.
+Continuous sequential decision in the presence of a finite
+number of hypotheses. \emph{IEEE Transactions on Information
+Theory} 12 (1966), 248--255.
+\bibitem{Z}
+K. Sh. Zigangirov. On a problem in optimal scanning.
+\emph{Theory of Probability and its Applications} 11 (1966), 294--298.
+\bibitem{ERZ}
+P. A. Ernst, L. C. G. Rogers and Q. Zhou.
+When is it best to follow the leader?
+\emph{Stochastic Processes and their Applications} 130 (2020),
+3394--3407. \href{https://arxiv.org/abs/1804.05479}{arXiv:1804.05479}.
+\bibitem{M}
+M. Murtinu. \emph{Stochastic optimal control for problems
+arising in data science}. PhD thesis, University of Bath (2023).
+\href{https://purehost.bath.ac.uk/ws/portalfiles/portal/289631902/ThesisMurtinu.pdf}{Chapters 2--3}.
+\bibitem{DET}
+H. Doerks, E. Ekstr\"om and T. Tolonen-Weckstr\"om.
+The Brownian scanning problem over a fixed horizon.
+\href{https://arxiv.org/abs/2612.07553}{arXiv:2612.07553}.
+\bibitem{OR}
+A. M. Oberman and Y. Ruan.
+A partial differential equation for the rank one convex envelope.
+\href{https://arxiv.org/abs/1605.03155}{arXiv:1605.03155}.
+\bibitem{uniform}
+Optimal Brownian search from a uniform prior.
+Companion research manuscript, round 09 (2026).
+\end{thebibliography}
+\medskip
+\noindent\small\textit{Provenance.} AI-generated research manuscript.
+Internal mathematical review only. Independent review and formal
+verification remain outstanding.
+\end{document}

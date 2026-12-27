@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="694" viewBox="0 0 1090 694" role="img" aria-labelledby="title description">
+<title id="title">三位置布朗搜索的最优观察区域</title>
+<desc id="description">横轴和纵轴分别是第一、二名相对于第三名的后验概率比。置信度要求为百分之六十。较低的区域观察第一名，中间三角区两者皆可，右上区域观察第二名。红点为 Ernst 等人表一的首组先验。</desc>
+<rect width="1090" height="694" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#19384e">
+<text x="54" y="52" font-weight="700" font-size="29">置信度达到 60% 时停止，下一刻该观察谁？</text>
+<text x="54" y="91" font-size="19">纵轴 y 为第二名与第三名的概率比</text>
+<text x="1020" y="91" text-anchor="end" font-size="18">a ≈ 1.8844　　B ≈ 4.3266</text>
+<polygon points="96.00,577.00 596.00,161.00 96.00,161.00" fill="#f5f7fa"/>
+<polygon points="346.00,577.00 971.00,577.00 971.00,230.33" fill="#e0e5ea"/>
+<polygon points="96.00,577.00 346.00,577.00 511.82,485.02 206.55,485.02" fill="#d7f0e9"/>
+<polygon points="206.55,485.02 511.82,485.02 511.82,231.03" fill="#ffebc5"/>
+<polygon points="511.82,485.02 511.82,231.03 596.00,161.00 971.00,161.00 971.00,230.33" fill="#c8e3f7"/>
+<g stroke="#667b8c" stroke-opacity="0.19" stroke-width="1">
+<path d="M96.00,577.00 V161"/><path d="M221.00,577.00 V161"/><path d="M346.00,577.00 V161"/><path d="M471.00,577.00 V161"/><path d="M596.00,577.00 V161"/><path d="M721.00,577.00 V161"/><path d="M846.00,577.00 V161"/><path d="M971.00,577.00 V161"/>
+<path d="M96.00,577.00 H971"/><path d="M96.00,473.00 H971"/><path d="M96.00,369.00 H971"/><path d="M96.00,265.00 H971"/><path d="M96.00,161.00 H971"/>
+</g>
+<g stroke-width="2.1" fill="none">
+<path stroke="#60758a" d="M96.00,577.00 L596.00,161.00 M96.00,161.00 V577 H971"/>
+<path stroke="#19384e" d="M346.00,577.00 L971.00,230.33"/>
+<path stroke="#98722f" stroke-dasharray="7 5" d="M206.55,485.02 L511.82,485.02 L511.82,231.03"/>
+<path stroke="#98722f" stroke-opacity=".6" stroke-dasharray="3 4" d="M96.00,485.02 H206.54974703750003 M511.82,485.02 V577"/>
+</g>
+<g font-size="17" text-anchor="middle" fill="#455b6e">
+<text x="96" y="605">1</text><text x="221" y="605">2</text><text x="346" y="605">3</text><text x="471" y="605">4</text><text x="596" y="605">5</text><text x="721" y="605">6</text><text x="846" y="605">7</text><text x="971" y="605">8</text>
+<text x="70" y="583">1</text><text x="70" y="375">3</text><text x="70" y="271">4</text><text x="70" y="167">5</text>
+<text x="53" y="491.0226104648" fill="#795321">a</text><text x="511.82462055625" y="605" fill="#795321">B</text>
+<text x="535" y="655" font-size="20" fill="#19384e">横轴 x 为第一名与第三名的概率比</text>
+</g>
+<g font-size="22" font-weight="bold">
+<text x="208" y="541" fill="#0b665a">观察第一名</text>
+<text x="355" y="436" fill="#84571c">两者皆可</text>
+<text x="578" y="325" fill="#164b79">观察第二名</text>
+<text x="687" y="505" fill="#43556a">已达标，停止观察</text>
+</g>
+<g font-size="18">
+<text x="702" y="537" fill="#43556a">x ≥ 1.5 (y + 1)</text>
+<text x="155" y="256" fill="#768798">按排名取值，y ≤ x</text>
+<circle cx="894.6320123663313" cy="259.25920344815387" r="7.5" stroke="white" stroke-width="2.2" fill="#ae3729"/>
+<path d="M894.63,259.26 l-24,-36 h-47" fill="none" stroke="#ae3729" stroke-width="1.6"/>
+<text x="812" y="226" text-anchor="end" fill="#883529">历史反例 1　(7.389, 4.055)</text>
+</g>
+</g></svg>

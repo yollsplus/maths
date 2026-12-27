@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="498" viewBox="0 0 1140 498" role="img" aria-labelledby="name description">
+<title id="name">Six solutions of the same planar dual Minkowski problem</title>
+<desc id="description">Each hexagon has the same three normal pairs and normalized pair masses 0.63, 0.185, 0.185. The vertical supports have been fixed to one. The second and third columns each show a reflection pair.</desc>
+<rect width="1140" height="498" fill="#f8fafc"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#143856" font-size="20">
+<text x="36" y="46" font-weight="600" font-size="24">q = 4</text>
+<text x="142" y="46" font-weight="600" font-size="24">s = 0.1</text>
+<path d="M36 72H1104 M380 98V470 M760 98V470 M36 285H1104" fill="none" stroke="#d7e1e9" stroke-width="1.5"/>
+<path d="M346 39h35" stroke-width="5" stroke="#c85b29"/><text x="394" y="46" xml:space="preserve">(1, 0)    0.630</text>
+<path d="M601 39h35" stroke-width="5" stroke="#335b97"/><text x="649" y="46" xml:space="preserve">(0.1, 1)    0.185</text>
+<path d="M856 39h35" stroke-width="5" stroke="#008575"/><text x="904" y="46" xml:space="preserve">(−0.1, 1)    0.185</text>
+<g transform="translate(190 168)">
+<polygon points="-149.000,-29.739 0.000,-44.639 149.000,-29.739 149.000,29.739 0.000,44.639 -149.000,29.739" fill="#e2edf2"/>
+<path d="M-161 0H161 M0 -70V70" stroke="#8ca7b7" stroke-width="1.25" stroke-dasharray="4 5"/>
+<g fill="none" stroke-linecap="round" stroke-width="4">
+<path d="M-149.000,-29.739L0.000,-44.639 M149.000,29.739L0.000,44.639" stroke="#008575"/>
+<path d="M0.000,-44.639L149.000,-29.739 M0.000,44.639L-149.000,29.739" stroke="#335b97"/>
+<path d="M149.000,-29.739L149.000,29.739 M-149.000,29.739L-149.000,-29.739" stroke="#c85b29"/>
+</g>
+<circle cx="0" cy="0" r="3.3" fill="#143856"/>
+<text text-anchor="middle" y="92" font-size="19" xml:space="preserve">r = 0.1996      d = 0</text>
+</g>
+<g transform="translate(570 168)">
+<polygon points="-149.000,-8.745 97.694,-33.414 149.000,-28.283 149.000,8.745 -97.694,33.414 -149.000,28.283" fill="#e2edf2"/>
+<path d="M-161 0H161 M0 -70V70" stroke="#8ca7b7" stroke-width="1.25" stroke-dasharray="4 5"/>
+<g fill="none" stroke-linecap="round" stroke-width="4">
+<path d="M-149.000,-8.745L97.694,-33.414 M149.000,8.745L-97.694,33.414" stroke="#008575"/>
+<path d="M97.694,-33.414L149.000,-28.283 M-97.694,33.414L-149.000,28.283" stroke="#335b97"/>
+<path d="M149.000,-28.283L149.000,8.745 M-149.000,28.283L-149.000,-8.745" stroke="#c85b29"/>
+</g>
+<circle cx="0" cy="0" r="3.3" fill="#143856"/>
+<text text-anchor="middle" y="92" font-size="19" xml:space="preserve">r = 0.1243      d = 0.6557</text>
+</g>
+<g transform="translate(950 168)">
+<polygon points="-149.000,-41.562 37.157,-60.178 149.000,-48.994 149.000,41.562 -37.157,60.178 -149.000,48.994" fill="#e2edf2"/>
+<path d="M-161 0H161 M0 -70V70" stroke="#8ca7b7" stroke-width="1.25" stroke-dasharray="4 5"/>
+<g fill="none" stroke-linecap="round" stroke-width="4">
+<path d="M-149.000,-41.562L37.157,-60.178 M149.000,41.562L-37.157,60.178" stroke="#008575"/>
+<path d="M37.157,-60.178L149.000,-48.994 M-37.157,60.178L-149.000,48.994" stroke="#335b97"/>
+<path d="M149.000,-48.994L149.000,41.562 M-149.000,48.994L-149.000,-41.562" stroke="#c85b29"/>
+</g>
+<circle cx="0" cy="0" r="3.3" fill="#143856"/>
+<text text-anchor="middle" y="92" font-size="19" xml:space="preserve">r = 0.3039      d = 0.2494</text>
+</g>
+<g transform="translate(190 369)">
+<polygon points="-149.000,-42.576 0.000,-57.476 149.000,-42.576 149.000,42.576 0.000,57.476 -149.000,42.576" fill="#e2edf2"/>
+<path d="M-161 0H161 M0 -70V70" stroke="#8ca7b7" stroke-width="1.25" stroke-dasharray="4 5"/>
+<g fill="none" stroke-linecap="round" stroke-width="4">
+<path d="M-149.000,-42.576L0.000,-57.476 M149.000,42.576L0.000,57.476" stroke="#008575"/>
+<path d="M0.000,-57.476L149.000,-42.576 M0.000,57.476L-149.000,42.576" stroke="#335b97"/>
+<path d="M149.000,-42.576L149.000,42.576 M-149.000,42.576L-149.000,-42.576" stroke="#c85b29"/>
+</g>
+<circle cx="0" cy="0" r="3.3" fill="#143856"/>
+<text text-anchor="middle" y="92" font-size="19" xml:space="preserve">r = 0.2857      d = 0</text>
+</g>
+<g transform="translate(570 369)">
+<polygon points="-149.000,-28.283 -97.694,-33.414 149.000,-8.745 149.000,28.283 97.694,33.414 -149.000,8.745" fill="#e2edf2"/>
+<path d="M-161 0H161 M0 -70V70" stroke="#8ca7b7" stroke-width="1.25" stroke-dasharray="4 5"/>
+<g fill="none" stroke-linecap="round" stroke-width="4">
+<path d="M-149.000,-28.283L-97.694,-33.414 M149.000,28.283L97.694,33.414" stroke="#008575"/>
+<path d="M-97.694,-33.414L149.000,-8.745 M97.694,33.414L-149.000,8.745" stroke="#335b97"/>
+<path d="M149.000,-8.745L149.000,28.283 M-149.000,8.745L-149.000,-28.283" stroke="#c85b29"/>
+</g>
+<circle cx="0" cy="0" r="3.3" fill="#143856"/>
+<text text-anchor="middle" y="92" font-size="19" xml:space="preserve">r = 0.1243      d = −0.6557</text>
+</g>
+<g transform="translate(950 369)">
+<polygon points="-149.000,-48.994 -37.157,-60.178 149.000,-41.562 149.000,48.994 37.157,60.178 -149.000,41.562" fill="#e2edf2"/>
+<path d="M-161 0H161 M0 -70V70" stroke="#8ca7b7" stroke-width="1.25" stroke-dasharray="4 5"/>
+<g fill="none" stroke-linecap="round" stroke-width="4">
+<path d="M-149.000,-48.994L-37.157,-60.178 M149.000,48.994L37.157,60.178" stroke="#008575"/>
+<path d="M-37.157,-60.178L149.000,-41.562 M37.157,60.178L-149.000,41.562" stroke="#335b97"/>
+<path d="M149.000,-41.562L149.000,48.994 M-149.000,41.562L-149.000,-48.994" stroke="#c85b29"/>
+</g>
+<circle cx="0" cy="0" r="3.3" fill="#143856"/>
+<text text-anchor="middle" y="92" font-size="19" xml:space="preserve">r = 0.3039      d = −0.2494</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,1162 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.09in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdftitle={When must Brownian search leave the top two?}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Brownian scanning at fixed confidence}
+\fancyhead[R]{\small\color{ink}Switching and rank constraints}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}When must Brownian search leave the top two?\par}
+\vspace{7pt}
+{\small Research manuscript \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+
+\begin{abstract}
+One of $n$ Brownian channels has a known positive drift. A searcher
+observes one channel at a time until a posterior probability reaches
+$b$. We solve the minimum mean time problem for four channels,
+for every prior and threshold. A scalar crossing gives an attaining
+single-channel policy. For $n\ge8$ and $b\le1/(n-1)$ a leader
+is optimal for every prior. In growing dimension there is a sharp limit
+to the sufficiency of the two highest current ranks. Let $q=b/(1-b)$.
+The supremum of odds for which some prior requires leaving the top
+two is $c_*(n+4\log n)+O(1)$, where $(2-c_*)^3=27c_*$ and
+$c_*=0.211785086\ldots$. Above this scale the same construction
+solves the unrestricted problem. On an interval below it we solve
+the rank-constrained problem and strictly improve on its optimum
+by starting with the unique third channel. The obstruction is a
+curvature term from the motion of the switching boundary.
+\end{abstract}
+
+\section{Results}
+
+Let $I$ have prior $\pi$ on $n$ cells. Under an observation of
+$J_t$ the signal is
+\[
+ dY_t=\mu\ind_{\{I=J_t\}}dt+dW_t,\qquad
+ p_i(t)=\PP(I=i\mid\mathcal F_t),\qquad
+ \tau=\inf\{t:\max_i p_i(t)\ge b\}.
+\]
+We use the weak observation formulation specified below.
+Time is measured in units in which $\mu=\sqrt2$, so multiply
+all means by $2/\mu^2$ for the original clock. Let $V$ be the
+infimum of $\E\tau$. Let $V^{[2]}$ impose the additional restriction
+that at almost every observation time the chosen probability
+is at least the second order statistic in decreasing order.
+All ties at rank two are eligible. Here $0<b<1$. Stop at once
+if already qualified. Remove null cells before counting $n$.
+
+\begin{theorem}[Four cells]\label{four}
+For $n=4$, every positive prior and every threshold,
+$V=V^{[2]}$. The policy in Table~\ref{rule} attains the infimum
+and formula \eqref{answer} gives its value.
+\end{theorem}
+
+For growing dimension define the constants
+\[
+ c_0=3-2\sqrt2,\qquad
+ c_*\in(0,1),\qquad (2-c_*)^3=27c_* .
+\]
+They are approximately $0.171573$ and $0.211785$, respectively.
+
+\begin{theorem}[A sharp asymptotic threshold]\label{large}
+The following statements hold uniformly over positive priors
+where a prior is not specified.
+\begin{enumerate}
+\item For every $\eta>0$, for all sufficiently large $n$ and
+$q\ge(c_0+\eta)n$, Table~\ref{rule} and \eqref{answer} solve
+the problem restricted to the top two.
+\item With $c_0$ replaced by $c_*$, they solve the unrestricted
+problem as well.
+\item If $q/n\to c\in(c_0,c_*)$, then for all sufficiently
+large $n$ there is an open set of priors with $V<V^{[2]}$.
+Observing the strict third for a short initial experiment and
+then using the table beats every policy confined to the top two.
+\end{enumerate}
+In particular, with the empty supremum taken as zero,
+\[
+ \sup\{q>0:\text{some positive prior has }V<V^{[2]}\}
+          =c_*(n+4\log n)+O(1).
+\]
+\end{theorem}
+
+A single trajectory in the constrained class may eventually
+observe all labels as their ranks change. Part 3 compares against
+that entire class. It does not identify the unrestricted optimizer
+in the counterexample region. Section~5 gives a complementary
+low-confidence result for all $n\ge5$.
+
+\paragraph{Background.}
+Posner and Rumsey and Zigangirov studied scanning in 1966
+\cite{PR,Z}. Ernst, Rogers and Zhou \cite{ERZ} give counterexamples
+to always following a leader, using a second-ranked competitor.
+Murtinu \cite[Chapter~3]{M} studies switching numerically.
+Doerks, Ekstr\"om and Tolonen-Weckstr\"om \cite[Section~1.1]{DET}
+distinguish the fixed-confidence question from their fixed-deadline
+problem. The companion manuscript \cite{ten} introduces the lift,
+the three-region construction for three cells, and a sufficient
+condition $q\ge100n$ in general dimension. We give the construction
+here with its initial point moved to a tie for second. This allows
+small confidence levels and switching below the total tail mass.
+The new estimates treat four cells without a lower bound on the
+odds beyond feasibility, and distinguish the two constants above.
+
+\subsection{How to compute the policy}
+
+Sort any positive weights proportional to the posterior as
+$(X,Y,z_3,\ldots,z_n)$. From now on $Y$ in a state denotes
+the second weight. Put
+\[
+ R=\sum_{i\ge3}z_i,\quad x=X/R,\quad y=Y/R,\quad
+ w_i=z_i/R,\quad u=w_3,\quad q=\frac b{1-b}.
+\]
+Write $t(v)=q(1+v)$, $d(v)=t(v)-v$ and
+$U=q/(1-q)$ if $q<1$, $U=\infty$ otherwise.
+In continuation $u\le y\le x<t(y)$ and $y<U$.
+Define
+\begin{equation}\label{defs}
+ J(v)=\frac{2v+q+1}{2qv^2(v+1)},\qquad
+ Q(v)=\int_v^U J(s)\frac2{d(s)}
+       \exp\left(-\int_v^s\frac{2\,dr}{d(r)}\right)ds .
+\end{equation}
+One number $\lambda$ describes the remaining weights for this
+calculation. To obtain it take the list $(u,w_3,\ldots,w_n)$
+and let $T(s)$ be the sum of its entries capped at $s$.
+Begin at its smallest entry with $L=0$ and integrate to $u$.
+On each interval let $h=T'(s)$, the count of capped entries.
+Use
+\begin{equation}\label{Lode}
+ (qT-s)L'+((2q+1)h-1)L
+       =(1+s/T)^2(T-hs)/s^2,\qquad \lambda=L(u).
+\end{equation}
+With no interval, $\lambda=0$. Now solve
+\begin{equation}\label{p}
+ d(v)P'(v)=2q(J(v)-P(v)),\qquad
+ P(u)=-\frac1{u(1+u)}+\lambda .
+\end{equation}
+Throughout the ranges in Theorems~\ref{four} and \ref{large}
+the stated problem has a unique crossing
+$a\in(u,U)$ of $P$ with $Q$. Set $B=t(a)$.
+
+\begin{table}[ht]
+\centering
+\caption{An attaining policy in the indicated ranges.}\label{rule}
+\smallskip
+\begin{tabular}{cl}
+\hline
+State at entry & Action until exit or the indicated handoff\\
+\hline
+$y\le a$ & Follow a current leader to confidence exit.\\
+$y>a,\ x<B$ & Choose either top label and keep it until its ratio\\
+ & hits $a$ or $B$. Enter the first or last row, respectively.\\
+$x\ge B$ & Follow the smaller of the two top labels to exit.\\
+\hline
+\end{tabular}
+\end{table}
+
+For the value use the primitive in $k$ variables
+$G_k(z)=\sum_{i=1}^k(2z_i-\sum_jz_j)\log z_i$.
+Let $g(v)=G_3(t(v),v,1)$, $m=Q(a)$ and
+\[
+ k(v)=\frac{g'(v)-d(v)P(v)}{q+1},\qquad
+ l(t(v))=\frac{g'(v)+qd(v)Q(v)}{q+1}.
+\]
+Put $v_x=x/q-1$ in the last row only. In table order set
+\begin{equation}\label{pieces}
+ h(x,y)=
+ \begin{cases}
+ g(y)+(x-t(y))k(y),\\
+ g(a)+(x-B)k(a)+(y-a)l(B)+m(x-B)(y-a),\\
+ g(v_x)+(y-v_x)l(x).
+ \end{cases}
+\end{equation}
+The minimum in the corresponding problem is
+\begin{equation}\label{answer}
+                  \frac{h(x,y)-G_3(x,y,1)}{x+y+1}.
+\end{equation}
+The auxiliary three-variable expression is evaluated even when
+the third argument exceeds the second. No confidence test is
+performed on the auxiliary third argument.
+
+\section{A verification argument and a moving corner}
+
+Under a reference law the observation is a Brownian motion in
+the policy filtration and $J_t$ is predictable. The unnormalized
+weights are the martingales
+\[
+ Z_i(t)=z_i\exp\left(\sqrt2\int_0^t\ind_{\{J_s=i\}}dY_s
+                          -\int_0^t\ind_{\{J_s=i\}}ds\right).
+\]
+With $S(z)=\sum z_i$, the mixture density is $S(Z(t))/S(z)$
+and $p=Z/S(Z)$. Conversely the conditional laws with likelihoods
+$Z_i/z_i$ give the signal model. Auxiliary randomness is allowed
+in a weak solution. Only one coordinate has quadratic variation
+at a time.
+
+Write $G=G_n$ and lift the proposed value $F$ of \eqref{answer}
+to $H=G+SF$. Then $G_{ii}=S/z_i^2$.
+If $H$ is locally $C^{1,1}$ in continuation, equals $G$ at
+confidence exit and $F$ is bounded, the localized identity is
+\begin{equation}\label{verify}
+ \E[\sigma+F(Z(\sigma))]-F(z)
+    =\E\int_0^\sigma\frac{Z_{J_s}^2}{S(Z)}H_{J_sJ_s}(Z)\,ds .
+\end{equation}
+Here $\E$ uses the mixture and $F$ is extended by scale
+invariance. For smooth pieces this follows by It\^o's formula
+under the reference law and changing measure. For the finite
+piecewise smooth constructions below, apply the one-dimensional
+occupation formula to each smooth defining equation of a seam.
+At almost every visit in time, the played direction is tangent
+to every incident seam. The adjacent Hessians agree on tangent
+directions since their gradients agree on the seam. Local
+mollification and bounded convergence therefore give the same
+identity, including at ties. The ordered formulas have smooth
+one-sided extensions at multiple ties.
+
+Thus nonnegative curvatures in the permitted directions give
+a lower bound on mean time, by exhausting the interior and
+then sending the time bound to infinity for any finite-mean
+competitor. A policy playing only zero curvatures attains it.
+Indeed boundedness of $F$ first bounds $\E(\tau\wedge t)$
+uniformly and then gives equality at exit. A strictly negative
+curvature in an open piece yields a strict improvement over
+an attaining constrained policy by playing that label up to
+exit from a small interior box or a fixed positive time, then
+restarting the constrained policy.
+
+\subsection{The leader extension and lower ties}
+
+Work with a general list $v=(Y,z_3,\ldots,z_n)$ behind $X$,
+of sum $T$. Temporarily write $\rho=X/(X+T)$ and let
+\[
+ \psi(s)=\int_{1/n}^s\frac{s-r}{r^2(1-r)^2}\,dr,\qquad
+ f(r)=\psi'(r/(1+r)),\qquad f'(r)=(1+r)^2/r^2 .
+\]
+On the path $v_i(s)=\min(s,v_i)$ write $T(s)=\sum v_i(s)$,
+$D=qT(s)-s$ and $h=T'(s)$. Define a scale-invariant function
+$K(v)$ along this path by starting at zero when all entries
+coincide and solving
+\begin{equation}\label{cap}
+ \frac{dK}{ds}=hL,\qquad L=\frac{f(s/T(s))-(q+1)K}{D}.
+\end{equation}
+The ratio $s/T(s)$ is nondecreasing up to the maximum entry
+and ends below $q$ in continuation. Differentiating gives
+\eqref{Lode}. In particular $L\ge0$, and $(q+1)K$ stays between
+zero and $f(1)$. The function
+\begin{equation}\label{hl}
+ H_L(X,v)=G(X,v)+(X+T)[\psi(b)-\psi(\rho)]+(X-qT)K(v)
+\end{equation}
+is affine in $X$, since the two nonzero second derivatives
+cancel. It agrees with $G$ at $X=qT$.
+
+Here are details on differentiability of the cap construction.
+Each ordering gives a smooth one-sided flow on every compact
+interior set, also when a step has length zero. At a join of
+$h+1$ caps with $h$ caps, differentiation of the matching values
+along the join gives the released partial $(h+1)L-hL=L$.
+The partials in other simultaneously released coordinates are
+inherited from the initial data. Induction from the full tie
+therefore gives equal first partials in tied maximal slots.
+A tie below the maximum retains this property through the later
+steps since the fixed entries enter their coefficients through
+their sum. Tangential differentiation of the vanishing normal
+derivative on each reflection plane gives zero mixed
+normal-tangential second derivatives. Hence the reflected
+Hessians agree and $K$ is $C^2$. In particular $K_Y=L$.
+At $X=Y$ the identity $(q+1)K+(qT-Y)K_Y=f(Y/T)$ matches the
+two leading first partials of \eqref{hl}. The same reflection
+argument gives a symmetric $C^2$ leader extension.
+
+Write $k^\circ(v)=(H_L)_X$. From \eqref{hl},
+\begin{equation}\label{mixed}
+ k^\circ_j=\frac1T-\frac1{v_j}+K_j,\qquad
+ (q+1)k^\circ=\partial_Y G(qT,v)- (qT-Y)k^\circ_Y .
+\end{equation}
+The derivative in the second identity acts on the composite
+$v\mapsto G(qT,v)$. It follows by matching at $X=Y$.
+At $R=1$ the difference $E_w=G_n(x,y,w)-G_3(x,y,1)$ is
+affine in the leading variables. Subtracting it leaves the
+leader line in \eqref{pieces}. Indeed $g''=2qJ$ and differentiating
+the second identity gives \eqref{p} for $P=k^\circ_Y$,
+with initial value from the first identity. In particular
+$k'=P$. This derives the tail-dependent initial datum.
+
+\subsection{Matching, verification in the top two, and attainment}
+
+Suppose that $P(u)<Q(u)$ for every admissible tail and that
+$q>1/3$. The kernel in \eqref{defs} has mass one, so
+$0<Q<J$ since $J$ is strictly decreasing. Differentiation gives
+$dQ'=2(Q-J)<0$ and $l'(t(v))=Q(v)$. To see that $P$ crosses
+$Q$, multiply $P-J$ by $I(v)=\exp(\int_u^v 2q/d)$.
+The derivative of the product is $-IJ'$, with divergent integral
+up to $U$. For $q>1$ the integrand has order
+$v^{2q/(q-1)-3}$ at infinity, for $q=1$ it grows exponentially,
+and for $q<1$ it has order $(U-v)^{-2q/(1-q)}$.
+Thus $P$ reaches $J$. Every crossing with $Q$ is transverse
+with $P'>0>Q'$, proving uniqueness and $P'>0$ up to $a$.
+
+The pieces in \eqref{pieces} are denoted by $L,M,R$ in their
+listed order, using subscripts to distinguish the pieces from
+the cap slope and tail sum. Their leading derivatives at $R=1$
+are
+\begin{equation}\label{table}
+\begin{array}{c|ccc}
+ & H_{XX}& H_{YY}&H_{XY}\\ \hline
+ L &0 &(x-y)P'(y)&P(y)\\
+ M &0 &0 &m\\
+ R &(y-x)Q'(v_x)/q&0&Q(v_x).
+\end{array}
+\end{equation}
+For instance the first $YY$ entry is affine in $x$ and vanishes
+at $x=y$ by matching leading partials there. The equation
+$l(B)-k(a)=(B-a)m$ makes the middle polynomial symmetric.
+At $y=a$ both lines have $x$-slope $k(a)$ and $y$-slope
+$k(a)+(x-a)m$. At $x=B$ they have $y$-slope $l(B)$ and
+$x$-slope $l(B)+(y-B)m$. The values agree as well.
+
+The moving threshold $A=R\,a(w)$ is locally $C^2$ even at
+tail ties. Indeed compute $P$ at a fixed normalized argument
+strictly between $u$ and $a$, using \eqref{mixed} and
+\eqref{cap} to express $K_Y$ through $K$. Continue by the
+scalar equation and use transversality. The tail first partials
+of $H$ agree by differentiation along the matching surfaces.
+Ties with a third occur only in the leader piece. Hence $H$
+is locally $C^{1,1}$, as its gradient is a continuous selection
+from finitely many smooth gradients with locally bounded
+derivatives. This last assertion also follows by restriction
+to lines.
+
+For fixed $n,q$ the quotient $F$ is bounded. In the first piece
+use \eqref{hl}. For $q\ge1$ the lower bound
+$P(u)\ge-1/[u(1+u)]$ and $u\ge1/(n-2)$ give a uniform upper
+bound on the crossing by the divergent integral above.
+For $q<1$ the ratios are bounded by $U$. The middle formulas
+use $m=Q(a)<J(a)$ and arguments bounded away from zero.
+In the last piece $g'$ is bounded since $g''=2qJ$ is integrable
+at infinity and $l$ is bounded as well. If $x,y$ grow, $x/y$
+remains bounded and
+$G_3(x,y,1)=(x-y)\log(x/y)-\log(xy)$ grows at most linearly.
+The quotient vanishes continuously on the positive confidence
+boundary. At a possible tip $x=y=U$ the bounded slopes and
+shrinking gap $d(y)$ give the same conclusion.
+
+For attainment in the first region use the leader process of
+\cite[Theorem~1]{ERZ} on tied maximal log weights, after time
+scaling and finite-time drift change. All except the active
+excursion are at a common nonincreasing floor. Enlarge the
+tied group as the floor reaches another cell. Up to the
+first tie with a third, $Y$ cannot increase and the tail is
+fixed. Afterwards $Y=z_3$ and the state remains in the first
+region. For the last region use the two-label construction
+on negative log weights. The larger weight cannot decrease
+and the smaller satisfies $y>v_x\ge a>u$ until exit. In the
+middle square $[a,B]^2$ observe a fixed label as in the table.
+No confidence exit occurs in the open square since $t(a)=B$.
+All these weak constructions use one cell at a time. Thus the
+played curvatures vanish, and \eqref{table} and \eqref{verify}
+give the constrained optimum. At a tie for second every tied
+eligible direction has the same curvature by reflection.
+
+\subsection{What the other coordinates require}
+
+The following two identities control the lower ranks. First
+fix a target of weight $z$ below a capped group in $v$ and
+write
+\[
+ M_j=k^\circ_{jj},\qquad r_j=k^\circ_{Yj}.
+\]
+Along a stage with $h$ capped entries at $s$, differentiation
+of \eqref{mixed} twice in the target gives
+\begin{equation}\label{M}
+ \frac{D}{h}\frac{dM_j}{ds}+(q+1)M_j
+   =\frac{q+1}{z^2}-\frac{q-1}{T^2}-2q r_j .
+\end{equation}
+Indeed the $jj$ derivative of the composite boundary data is
+$(q+1)T/z^2+(q-1)/T-2q/z$. The derivative along the tied
+group sums $h$ equal leading partials, equivalently one can
+differentiate the cap equation twice with fixed target.
+At release $M_j$ is the leading second partial of $k^\circ$
+at that tie, hence nonnegative by $P'(u)>0$ in the corresponding
+normalization. Whenever $M_j\ge0$ throughout the relevant stages,
+$(H_L)_{jj}\ge0$. To see this lower the tied leading prefix
+of the \emph{full} vector in stages until it reaches $z$.
+With $h+1$ tied leaders, the derivative of $(H_L)_{jj}$ in
+the increasing direction is $(h+1)M_j$, including $h=0$
+for a sole leader. This follows by differentiating the sum
+of the leading first partials twice in the fixed target.
+At the final tie the curvature is zero. Integrate back, using
+continuity at the joins.
+
+Second, in the runner region the lifted three-variable function
+has scaling law $\mathcal H(cz)=c\mathcal H(z)-cS\log c$.
+Consequently $D^2\mathcal H(z)z=-\mathbf1$. Eliminating the
+mixed entries involving its last coordinate and restoring
+$G_n-G_3$ gives at $R=1$
+\begin{equation}\label{runner}
+ (H_R)_{jj}= S/z^2-2+x^2(H_R)_{XX}+2xy Q(v_x)>0.
+\end{equation}
+Here $S=x+y+1\ge 1+2z$ and $z\le1$.
+
+For fixed tail $(H_M)_{jj}$ is bilinear in $X,Y$, including
+constant and linear terms. Check its four corners. On a
+matching face the Hessian difference kills tangent vectors
+and hence is a multiple of the outer product of the normal
+with itself. At $(a,a)$ and $(B,B)$ the difference from the
+adjacent outer Hessian is zero by \eqref{table}. The other
+two corners are symmetric. At $(B,a)$ use the face
+$X=q(R+A)$ and put
+\[
+ T_a=1+a,\qquad C=2(J(a)-Q(a))>0,\qquad A_j=\partial_{z_j}A .
+\]
+Since $(H_R)_{XX}=C/q$ there, \eqref{runner} gives exactly
+\begin{equation}\label{corner}
+ (H_M)_{jj}=\frac{(q+1)T_a}{z^2}-2+2qaT_a Q(a)
+                  +qC\big[T_a^2-(1+A_j)^2\big].
+\end{equation}
+All corner statements use one-sided limits. A negative value
+in \eqref{corner} persists inside the open square, where
+\eqref{verify} allows a strict improvement.
+
+\section{Growing dimension and the need for a third choice}
+
+We prove Theorem~\ref{large} first. Throughout this section
+$q\to\infty$ with $q/n$ bounded away from zero. All error
+estimates are uniform in the indicated weights. Use $R=1$,
+$u=z_3$, $w=1-u$, $m_0=n-3$. In this section $w$ without
+a subscript denotes the mass below third place.
+
+\subsection{Two estimates for the capped flow}
+
+On a cap path ending at a maximum $v\ge u$ in the list
+$(v,u,z_4,\ldots,z_n)$, the integrating factor in \eqref{cap}
+gives
+\begin{equation}\label{capint}
+ D(v)L(v)=\int_0^v
+ \exp\left(-\int_s^v\frac{(q+1)h(r)}{D(r)}\,dr\right)
+ (1+s/T(s))^2\frac{T(s)-h(s)s}{s^2}\,ds .
+\end{equation}
+The integrand is zero below the smallest entry.
+The exponential is at most $T(s)/T(v)$, since $T'=h$
+and $D\le qT$. Also $T(s)\le w+2s$ and
+$T(s)-h(s)s=\sum_{v_i<s}v_i$. Thus
+\begin{equation}\label{Lbound}
+ (q-1)(1+v)^2 L(v)
+ \le (n-2)w+5\log((n-2)v).
+\end{equation}
+Indeed $T(s)(1+s/T(s))^2\le w+5s$. Each entry other
+than the designated maximum contributes at most
+$w+5v_i\log(v/v_i)$ after integration from $v_i$ to $v$.
+Their sum is one and their entropy is at most $\log(n-2)$.
+For fixed $v\ge u>0$, $u<1$, and $m_0$ equal entries $w/m_0$
+below third, if $q/n\to c>0$ then
+\begin{equation}\label{equal}
+               L(v)\longrightarrow \frac{w}{c(1+v)^2}.
+\end{equation}
+For a matching lower bound restrict \eqref{capint} to
+$[w/m_0,u]$. There $T(s)=w+2s$ and the exponential equals
+$T(s)/T(v)$ times $1+O(1/q)$ uniformly, since $T(s)\ge w$
+and the difference of the two exponents is bounded by
+$2\log(T(v)/w)/(q-1)$. The integral of $w^2/s^2$ on this
+interval is $m_0 w-O(1)$.
+
+We will also need individual partials. For a released entry
+of weight $z$, let $e_j=K_j-L$ along the cap path. At release
+$e_j=0$. Differentiating \eqref{cap} and subtracting \eqref{Lode}
+gives
+\begin{equation}\label{ej}
+ D e_j'+h(q+1)e_j=-(1+s/T)^2 T/s^2-L .
+\end{equation}
+From \eqref{cap}, $0\le L\le C_1 n/((q-1)T)$ since
+$f(1)-f(1/(n-1))=O(n)$. The same exponential bound now gives
+\begin{equation}\label{eg}
+ 0\le-z e_j(v)\le
+ \frac{C_2(1+\log_+ v)}{(q-1)(1+v)} .
+\end{equation}
+In detail the numerator is bounded by a constant times
+$z\int_z^v[(1+s)/s^2+1/s]ds$ since $s\le T(s)\le1+s$
+and $z\le1$. This bound applies also at intermediate stages
+by renormalizing the sum outside one maximum to one.
+
+\subsection{The constrained optimum and the leader region}
+
+At $v=u$, \eqref{Lbound} gives
+\[
+ u(1+u)\lambda\le
+ \frac{n}{q-1}\frac{u(1-u)}{1+u}
+       + O(\log n/q).
+\]
+The maximum of the fraction is $c_0$ at $u=\sqrt2-1$.
+For $q/n\ge c_0+\eta$, $P(u)<0<Q(u)$ uniformly for large
+$n$. The verification in the preceding section proves part 1.
+
+In this range the remaining curvatures of $H_L$ are nonnegative
+away from leading ties. Indeed at any cap with target $z$
+below the cap level $s$,
+\begin{equation}\label{rform}
+ r_j=-\frac1{T^2}-
+ \frac{(1+s/T)^2/s+q L+(q+1)K_j}{D}.
+\end{equation}
+This follows from \eqref{mixed} and \eqref{cap}. Since
+$K_j=L+e_j$, \eqref{eg} gives $z^2 r_j\le O(1/q)$.
+For a lower target $z/T\le1/2$. Thus the right side of
+\eqref{M} is positive. Integrating from release and then
+lowering the leading prefix as above proves the claim of
+nonnegativity. The second direction in the leader region
+already has its sign from \eqref{table}.
+
+\subsection{The curvature at the critical corner}
+
+For $q\ge2$,
+\begin{equation}\label{Qlarge}
+ Q(v)\le J(v)/q,\qquad
+ C=\frac{1+2a/q}{a^2 T_a}\big(1+O(1/q)\big).
+\end{equation}
+To see the first bound, take the increasing flow
+$d v_s/ds=d(v_s)$, $v_0=v$. Then
+$Q(v)=\int_0^\infty 2e^{-2s}J(v_s)ds$,
+$v_s\ge v e^{(q-1)s}$ and $v^2J(v)$ is nonincreasing.
+At the crossing, $L(a)=Q(a)+1/(aT_a)$. Consequently
+\eqref{Lbound} implies
+\begin{equation}\label{aineq}
+   \frac{q-1}{n}(1+1/a)
+    \le 1-u+\frac5n\log((n-2)a).
+\end{equation}
+In particular $a$ stays bounded away from zero.
+
+We claim the uniform corner expansion
+\begin{equation}\label{limitcorner}
+ \frac{z^2}{q T_a}(H_M)_{jj}(B,a)
+   =1-\frac{z^2(1+2/a)}{1+2a/q}+o(1).
+\end{equation}
+The derivative in the physical weights is important here.
+At $Y=A$ the equation is $k^\circ_Y=Q(Y/R)/R$.
+Differentiating it before normalization and then setting $R=1$
+gives, with $D=d(a)$,
+\[
+ A_j=\frac{a}{q+1}-\frac{D(r_j+Q(a))}{(q+1)C}.
+\]
+Substitute \eqref{rform} and $K_j=L+e_j$ at $s=a$ to obtain
+\begin{align}
+ C(1+A_j)
+ &= C(1+a/(q+1))+\frac1a+\frac1{aT_a}
+        +\frac2{(q+1)T_a} \notag\\
+ &\quad+\left(1-\frac{(q-1)a}{q+1}\right)Q(a)+e_j(a).
+ \label{Aexact}
+\end{align}
+For bounded $a$, \eqref{eg} and \eqref{Qlarge} yield
+$z(1+A_j)=z T_a^2+o(1)$, using $C\sim1/(a^2 T_a)$.
+Inserting in \eqref{corner} proves \eqref{limitcorner} in
+this case.
+
+For $a\to\infty$ put $D_*=1+2a/q$. Multiply \eqref{Aexact}
+by $az/\sqrt{D_*}$. The term $1/a$ contributes
+$z/\sqrt{D_*}$. All others are $o(1)$. In fact the first
+term is $O(D_*^{3/2}/a^2)$, the term containing $Q$ is
+$O(\sqrt{D_*}/(qa))$ and the error from \eqref{eg} is
+$O((1+\log a)/(q\sqrt{D_*}))$, tending uniformly to zero
+by splitting at $a=q$. Thus
+$z^2 C(1+A_j)^2/T_a=z^2/D_*+o(1)$ and $CT_a=o(1)$.
+Also $aQ(a)=o(1)$. This proves \eqref{limitcorner} along
+all sequences, including exponentially large thresholds.
+
+\subsection{Optimizing the loss and giving the counterexamples}
+
+For $a>q^2$ the subtracted fraction in \eqref{limitcorner}
+is $o(1)$. Otherwise \eqref{aineq} gives
+\[
+  1+1/a\le(1-u)n/q+o(1).
+\]
+Here $(\log n+\log q)/q=o(1)$ even for unbounded $q/n$.
+For $q/n\ge c_*+\eta$ choose a fixed $c'\in(c_*,1)$
+below $c_*+\eta$. Since $z\le u$, the subtracted fraction
+is at most
+\[
+ u^2\left(\frac{2(1-u)}{c'}-1\right)+o(1)
+ \ \le\ \frac{(2-c')^3}{27c'}+o(1)<1 .
+\]
+The maximum is at $u=(2-c')/3$. The corner is positive,
+so all permitted and omitted curvatures are nonnegative.
+This proves part 2.
+
+For $q/n\to c\in(c_0,c_*)$ take
+\begin{equation}\label{family}
+ u=(2-c)/3,\qquad w=1-u,\qquad
+ (z_3,z_4,\ldots,z_n)=(u,w/m_0,\ldots,w/m_0).
+\end{equation}
+Here $w>c$. By \eqref{equal} and \eqref{Qlarge}, at each
+fixed $v\ge u$ the difference $P(v)-Q(v)$ tends to
+\[
+                \frac{w}{c(1+v)^2}-\frac1{v(1+v)} .
+\]
+It changes from negative to positive at $a_\infty=c/(w-c)>u$,
+where the last inequality follows from $c>c_0$.
+Bracketing the unique crossing proves $a\to a_\infty$.
+For $j=3$ the limit in \eqref{limitcorner} is therefore
+\[
+                1-\frac{(2-c)^3}{27c}<0.
+\]
+Take $X=B-\delta$, $Y=a+\delta$ with sufficiently small
+$\delta>0$ for the given $n$, then normalize the full vector.
+This is inside the square, with a unique third and negative
+third curvature. The inequality persists on a neighborhood,
+including perturbations separating the lower ties.
+The short experiment following \eqref{verify} proves part 3.
+Letting $c$ increase to $c_*$ and $\eta$ decrease to zero
+gives the leading term of the supremum.
+
+\subsection{The logarithmic correction}
+
+Write $q_n^{\rm bad}$ for the supremum in Theorem~\ref{large}.
+In fact
+\begin{equation}\label{logcorr}
+        q_n^{\rm bad}=c_*(n+4\log n)+O(1).
+\end{equation}
+We include the argument since the correction depends on how
+the small cells are distributed.
+
+First restrict $q/n$ to a compact neighborhood of $c_*$
+inside $(c_0,1)$, and $v\ge u$ to a compact subinterval
+of $(0,\infty)$. Put $N=n+4\log n$. Uniformly,
+\begin{equation}\label{sharp}
+       q(1+v)^2 L(v)\le wN+O(1).
+\end{equation}
+In the proof of \eqref{Lbound} keep the expression
+$T(s)+2s+s^2/T(s)$. The last term contributes at most $v$
+since $(T-hs)/T\le1$. For the others use $T(s)+2s\le w+4s$.
+The sum of $v_i\log(v/v_i)$ over the $m_0$ smallest
+entries is at most $w\log(m_0 v/w)$, and
+$u\log(v/u)=O(1)$. Replacing $q-1$ by $q$ costs $O(1)$.
+For fixed $u\in(0,1)$ and equal entries below $u$, equality
+holds up to $O(1)$ uniformly in these $v$. Indeed on the
+two-cap interval the terms $w+4s$ contribute
+\[
+  \int_{w/m_0}^u \frac{w(w+4s)}{s^2}\,ds
+       =m_0 w+4w\log m_0+O(1),
+\]
+and the integrating-factor error from \eqref{equal} costs
+only $O(1)$.
+
+For an upper bound it suffices to consider sequences of failures
+with $q/n\to c_*$. Earlier estimates show that a negative
+corner is necessary. Its $a$ stays bounded, for if $a\to\infty$,
+either $a>q^2$ or \eqref{aineq} forces $u\le1-c_*+o(1)$.
+Both contradict the negative sign in \eqref{limitcorner}.
+On compact $a$ intervals the error in \eqref{limitcorner}
+is $O(1/n)$ directly from \eqref{Aexact}, \eqref{eg} and
+\eqref{Qlarge}. At a crossing \eqref{sharp} gives
+$1+1/a\le wN/q+O(1/n)$. Thus with $r=q/N$ a negative corner
+requires
+\[
+            1\le \frac{(2-r)^3}{27r}+O(1/n).
+\]
+The right-hand main term has strictly negative derivative at
+$c_*$. This gives $q\le c_* N+O(1)$, by contradiction along
+any sequence violating this bound.
+
+Conversely fix $u=(2-c_*)/3$ and equal lower entries.
+For $q/n\to c_*$ the crossing stays in a compact interval
+by the same bracketing as in \eqref{family}. Equality to within
+$O(1)$ in \eqref{sharp} and $Q(a)=O(1/n)$ give
+$1+1/a=wN/q+O(1/n)$. The third corner score in
+\eqref{limitcorner} is
+$1-u^2(2w/r-1)+O(1/n)$, with uniform error for $r$ in a
+small fixed neighborhood of $c_*$. Its main term vanishes
+at $c_*$ with positive derivative. Taking $q=c_*N-K_0$
+for a sufficiently large fixed $K_0$ makes it negative.
+This proves \eqref{logcorr}.
+
+\subsection{A finite example with a strict sign}
+
+Take $n=100000$, $q=20000$, $u=3/5$ and equal weights
+$w/(n-3)$ below third, $w=2/5$. For \emph{all} tails in
+this dimension, the bound
+$[nc_0+5\log n]/(q-1)<1$ proves $P(u)<0$ by \eqref{Lbound}.
+The constrained verification therefore applies at this finite $n$.
+
+For the specified tail and $0.995\le v\le1.005$,
+\[
+                 1.999<(1+v)^2 L(v)<2.004.
+\]
+For the upper bound use \eqref{Lbound}. For the lower bound
+use \eqref{capint} on the two-cap interval as in \eqref{equal},
+giving at least
+\[
+ \frac{m_0w-w^2/u}{q}
+       \left(1-\frac{2\log(2.005/w)}{q-1}\right).
+\]
+On that interval of $v$, \eqref{Qlarge} gives $Q(v)<0.00002$.
+Comparison with $1+1/v+(1+v)^2Q(v)$ at the two endpoints
+places $a$ strictly between them. Hence $0.493<C<0.507$.
+From $u$ to $a$ one has $L\le6$ by \eqref{Lbound} and
+$|e_3(a)|<0.001$ by integrating \eqref{ej} with $D\ge(q-1)T$.
+It follows from \eqref{Aexact} that $C(1+A_3)>C+1.489$.
+In particular
+\[
+ \frac{u^2 C}{T_a}\big[(1+A_3)^2-T_a^2\big]
+  >\frac{0.36}{2.005}\left(\frac{1.489^2}{0.507}
+             +2(1.489)-0.507(2.005^2-1)\right)>1.04 .
+\]
+The other terms of \eqref{corner}, scaled by $u^2/(qT_a)$,
+sum to less than $1.001$. This proves the strict sign without
+numerical integration. For orientation, quadrature gives
+$a\simeq0.9991611110$, $B\simeq39983.222220$ and a scaled
+third curvature near $-0.080443$. The corner itself is on
+the exit boundary. Start just inside it as in \eqref{family}
+and the paragraph following that equation.
+
+\subsection{Propagation to larger dimensions}
+
+The sign argument in the finite example works unchanged for
+$q\ge20000$ and $n=\lceil5q\rceil$. Indeed $5q\le n<5q+1$.
+In the bounds used there, $n c_0/(q-1)$ is at most
+$(5q+1)c_0/(q-1)$, $m_0\ge5q-3$, and
+$\log((5q+1)2.005)/(q-1)$ decreases. Even using this larger
+logarithm keeps the upper bound below $2.004$.
+
+\begin{lemma}\label{embed}
+A strict gap at a positive prior on $k$ cells persists in
+any larger finite dimension at the same odds, after adding
+cells of sufficiently small positive total probability.
+\end{lemma}
+\begin{proof}
+Fix $n>k$. Multiply the old prior by $1-\varepsilon$ and
+distribute $\varepsilon$ over the new cells. Conditional on an
+old truth, let $S_0$ be the sum of the old weights, whose
+initial value is $1-\varepsilon$. Until the old posterior
+(normalized by $S_0$) reaches confidence, or a new weight
+reaches the old second weight, every top-two policy must play
+an old label. No full confidence exit can precede this race.
+If the new group reaches second first, its weights have not
+yet changed and $(1-b)S_0\le(k-1)\varepsilon$. By the stopped
+density $S_0/(1-\varepsilon)$ the probability of this event
+under an old truth averaged with the old prior is $O(\varepsilon)$.
+One may first restrict the event to bounded times. Continue
+in the old problem with a bounded-mean leader policy on this
+event. Such a bound follows from \eqref{hl} and the leader
+construction, which evaluate that policy without using any
+convexity of the other directions. Thus the enlarged constrained
+mean is at least $(1-\varepsilon)(V_k^{[2]}-O(\varepsilon))$.
+
+For the other direction, run a finite-mean improving old
+policy until its old confidence time or a deterministic time
+$M$, respecting any earlier full exit. Then use the full
+leader policy. Its mean is uniformly bounded for fixed $n,b$
+and is $O(b-\max_i p_i)$ in continuation by \eqref{hl}.
+At an old confidence hit by $M$, the full maximum is at least
+$bS_0/(S_0+\varepsilon)$, tending to $b$ or higher under
+the old law as $\varepsilon\downarrow0$. The initial experiment
+under a new truth costs at most $M$. First take
+$\varepsilon\downarrow0$, then $M\to\infty$. Bounded convergence
+shows that the limiting upper bound is the improving old mean.
+The strict gap therefore persists.
+\end{proof}
+
+Consequently every $q\ge20000$ with $n\ge5q$ admits a
+counterexample. More generally, there is a constant $K_1$ such
+that for all sufficiently large $n$ every
+\[
+           20000\le q\le c_*(n+4\log n)-K_1
+\]
+admits a counterexample. To see the remaining range $q>n/5$,
+take a subsequence of any alleged exceptions with convergent
+$q/n$. Limits in $[1/5,c_*)$ contradict part 3, while the
+uniform error bound in the lower-bound proof of \eqref{logcorr}
+rules out limit $c_*$ for large enough $K_1$.
+
+\section{Four cells at every confidence level}
+
+Here $u\in[1/2,1)$, $w=1-u$, $q>1/3$ and $d(u)>0$.
+We need estimates valid down to $d(u)\downarrow0$. Throughout
+this section the two cells in the normalized tail have weights
+$u,w$.
+
+\subsection{The initial slope}
+
+Put $t_0=u(1+u)\lambda$. At the cap $(s,s,1)$ write
+$T=2s+1$, $D=qT-s$ and denote the cap slope by $L_2(s)$.
+By scaling $\lambda=L_2(u/w)/w$ and
+\begin{equation}\label{fourcap}
+ D L_2'+(4q+1)L_2=\frac{(3s+1)^2}{s^2(2s+1)^2},\qquad L_2(1)=0 .
+\end{equation}
+
+\begin{lemma}\label{initial}
+One has $0\le t_0\le8/7$. Moreover
+\[
+ \begin{array}{c|cc}
+     &q u t_0&q t_0\\ \hline
+ 1/3<q\le1 &\le2/5&\le3/5\\
+ q\ge1     &\le3/5&\le18/25
+ \end{array}
+\]
+and $P(u)<Q(u)$.
+\end{lemma}
+\begin{proof}
+The ratio of $L_2(s)$ to $1/s-1/(2s+1)$ at $s=u/w$
+is $t_0$. Substituting $8/7$ times this denominator as
+a supersolution of \eqref{fourcap} gives a residual increasing
+in $q$ for $s\ge1$. At $q=s/(2s+1)$ the residual is
+\[
+ \frac{(s-1)(48s^2+41s+7)}{7s^2(2s+1)^2}\ge0 .
+\]
+This proves the first bound.
+
+Here is a short polynomial computation for the sharper bounds.
+As a function of $u$ the ratio solves $p t_0'+N t_0=F_0$ with
+\[
+ \begin{split}
+ p&=(1-u)d(u)u(1+u),\qquad F_0=(1-u)(1+2u)^2,\\
+ N&=q(u^3+3u^2+u-1)-u^3+3u^2+2u .
+ \end{split}
+\]
+Use the cubic $D_b(x)=\sum_{i=0}^3 b_i\binom3i x^i(1-x)^{3-i}$
+in $x=2u-1$. The coefficient vectors for $q\le1$ and $q\ge1$
+are respectively $(39,96,17,4)$ and $(0,90,75,56)$.
+Let $E=2pD_b'+ND_b-100qF_0$, with $D_b'$ taken in $x$.
+The following table supplies exact lower bounds, where
+$E_\infty$ means the coefficient of $q$:
+\[
+\begin{array}{c|rrrr}
+ &E_{1/3}\text{ or } E_\infty&E_1&40-uD_b\text{ or }60-uD_b
+     &60-D_b\text{ or }72-D_b\\ \hline
+ q\le1&19/12&15453/5120&963/1280&25/64\\
+ q\ge1&38453/15360&5/2&165/512&199/160
+\end{array}
+\]
+For reproducibility, for each displayed polynomial $W$ expand
+$W((j+r)/4)=\sum_{i=0}^6 c_i r^i$ for $j=0,1,2,3$.
+The entries are the minima over $j$ and $0\le k\le6$ of
+$\sum_{i=0}^k c_i\binom{k}{i}/\binom6i$, the degree-six
+Bernstein coefficients. Their convex combinations bound $W$
+on each subinterval. By affinity in $q$, $E\ge0$. Since
+$t_0(1/2)=0$, scalar comparison gives $100q t_0\le D_b$.
+
+For $q\ge1$ this makes $P(u)<0$. For $q<1$, $J(v)\ge1/v^2$.
+In the flow representation $Q(v)=\int_0^\infty2e^{-2s}J(v_s)ds$
+one has $v_s\le v+s$. Jensen's inequality gives
+$Q(u)\ge(u+1/2)^{-2}>1/[7u(1+u)]\ge P(u)$.
+\end{proof}
+
+\subsection{Leader curvatures}
+
+At the cap $(s,s,1)$ write $W=s^2 L_2$. Then
+\[
+ D W'+(3-2q/s)W=\left(\frac{3s+1}{2s+1}\right)^2 .
+\]
+The right side increases. Differentiating gives
+\[
+ D W''+(2+2q-2q/s)W'\ge-2qL_2 .
+\]
+Since $0\le L_2\le16/[9(4q+1)]$ by \eqref{fourcap} and
+$W'(1)>0$, comparison gives $W'\ge-4/9$.
+Homogeneity gives $K_4=-2s L_2$ at this cap. Differentiating
+with the correct scaling, and using symmetry in the two maxima,
+yields
+\[
+ M_4=1-1/T^2+2W'\ge0,\qquad
+ r_4=-1/T^2+L_2-W'/s .
+\]
+In particular, after rescaling, with target $z$ this gives
+\begin{equation}\label{bar}
+ r_j\le\frac{q+1}{2q z^2}-\frac{(q-1)_+}{2qT^2}.
+\end{equation}
+Indeed $16/[9(4q+1)]+4/9\le(q+1)/(2q)$.
+At the start of the final cap $(u,u,w)$ the third target
+has $M_3=P'(u)>0$ and $r_3<0$ by \eqref{rform} since
+$K_3=L$ there.
+
+On the final stage $(v,u,w)$ with $u\le v\le a$, $T=v+1$.
+Differentiate the second identity in \eqref{mixed} in $Y$
+and the target to get
+\begin{equation}\label{rprop}
+ d(v)r_j'+2q r_j=(q+1)/v^2-(q-1)/T^2-qP'(v).
+\end{equation}
+For $q\ge1$, \eqref{bar} is an increasing or constant
+supersolution since $z\le v$. For $q<1$ we use
+$qP'\ge q^2|Q'|\ge(1-q)/T^2$.
+The first inequality follows from $P\le Q$. For the second,
+$-J'(v)\ge(1+q)/(qv^3)$ and $\partial_v v_s=e^{(q-1)s}$.
+The bound $v_s\le v+s$ and $(1+s/v)^{-3}\ge e^{-3s/v}$
+give
+\[
+ q^2|Q'(v)|\ge\frac{q(1+q)}
+ {v^3(1+(1-q)/2+3/(2v))}\ge \frac{1-q}{(1+v)^2}.
+\]
+The last step uses $1-q<q/v$, $q>1/3$ and expansion of
+$(1+1/v)^2$. Thus \eqref{bar} persists in both cases.
+Equation \eqref{M} gives $M_j\ge0$, and the prefix argument
+proves all the required signs in the leader region.
+
+\subsection{The moving square for four cells}
+
+Put
+\[
+ \ell=\int_u^a\frac{dv}{d(v)},\qquad
+ t_1=t_0 e^{-(q+1)\ell},\qquad H_0=d(u)/u .
+\]
+We have $0<H_0\le3q-1$. Differentiating the initial datum
+in \eqref{p} using the equation for $t_0$ gives
+\[
+ \frac{d}{du}P(u;u)-\partial_v P(u;u)
+      =-\frac{(q+1)t_0}{u(1-u)d(u)} .
+\]
+Propagation to $a$ multiplies the difference by $e^{-2q\ell}$.
+Since $d(a)/d(u)=e^{(q-1)\ell}$ and
+$P'(a)-Q'(a)=(q+1)C/d(a)$, implicit differentiation yields
+\[
+ a_u=\frac{t_1}{u(1-u)C},\qquad
+ A_3=a+\frac{t_1}{uC},\qquad A_4=a-\frac{t_1}{(1-u)C}.
+\]
+Consequently \eqref{corner} is positive for both targets if
+\begin{equation}\label{threecosts}
+ D_1+D_2+D_3<1+q,\quad
+ D_1=2q u t_1,\quad D_2=\frac{q t_1^2}{C T_a},\quad
+ D_3=\frac{2u^2}{T_a}(1-qaT_a Q(a))_+ .
+\end{equation}
+For the fourth target the linear term in $t_1$ has the favorable
+sign and $1-u\le u$.
+
+We record elementary bounds used to prove \eqref{threecosts}.
+For $v\ge u$ in continuation,
+\begin{equation}\label{bracket}
+ \frac{vJ(v)}{v+3d(v)/2}\le Q(v)\le
+ \frac{vJ(v)}{v+d(v)/2}.
+\end{equation}
+For $F_k=vJ/(v+kd)$ the sign of $dF_k'-2(F_k-J)$ is the
+sign of
+\[
+ -2-\frac{v(q-1)}{(2v+q+1)(1+v)}+
+               \frac{kq}{v+kd}+2k .
+\]
+It is positive for $k=3/2$ and negative for $k=1/2$
+(use $q/(2v+d)\le1/(1+v)$). Integrate backwards with the
+kernel of \eqref{defs}. It follows that
+\begin{align}
+ D_2 &\le \frac{2(q t_0)^2}{2u+q+1}
+       a^2 e^{-2(q+1)\ell}\left(\frac{a}{d(a)}+\frac12\right),
+       \label{D2}\\
+ D_3 &\le \max\left(0,1-\frac2{3q-1},
+                          1-\frac{2(q+2)}{9q-1}\right).
+       \label{D3}
+\end{align}
+Here $C\ge J(a)d(a)/(a+d(a)/2)$, and for $D_3$ minimize
+$(2a+q+1)/((3q-1)a+3q)$ over $a\ge1/2$.
+
+\paragraph{Case $1/3<q\le1$.}
+Along the flow $a/u\le1+H_0\ell$. Lemma~\ref{initial}
+and \eqref{D2} give $D_1\le(4/5)e^{-(q+1)\ell}$ and
+\begin{equation}\label{rat}
+ D_2\le\frac{8}{25(q+2)}
+ \left[\frac{(1+H_0\ell)^3 e^{-(3q+1)\ell}}{H_0}
+       +\frac{(1+H_0\ell)^2 e^{-2(q+1)\ell}}2\right].
+\end{equation}
+The second summand is at most $1/2$ since $H_0\le q+1$.
+For $1/4\le H_0\le1$ the first is at most $1/H_0$ because
+$3q+1\ge H_0+2\ge3H_0$. For $H_0\ge1$ it is at most
+$27/(8e)<1.25$ since $3q+1\ge2H_0$.
+If $H_0\ge1/4$ and $q\le7/10$, then $q\ge5/12$ and
+$D_3=0$. Hence the sum is at most
+$4/5+(8/25)(9/2)/(2+5/12)<1+5/12$.
+If $q\ge7/10$, then $H_0\ge2q-1\ge2/5$ and $D_3\le1/4$.
+The sum is at most $4/5+(8/25)3/(2+7/10)+1/4<1+7/10$.
+
+For $H_0<1/4$ one has $q<5/8$. We show
+$e^{-\ell}\le H_0/(H_0+1/6)$. Indeed $J$ is convex
+by differentiation, so the affine flow representation makes
+$Q$ convex too. Thus $(J-Q)/d=-Q'/2$ is nonincreasing.
+Integrating the difference of the two scalar equations gives
+\[
+ Q(u)-P(u)=2(q+1)\int_0^\ell e^{2qs}(J-Q)(v_s)ds
+ \le 3(q+1)H_0 Q(u)\int_0^\ell e^{(3q-1)s}ds .
+\]
+Use \eqref{bracket} in the last step. Also
+$P(u)/Q(u)\le 2qu(1+3H_0/2)/[7(2u+q+1)]\le1/8$.
+As $3q-1<1$ this proves the claimed bound.
+In \eqref{rat}, $3q+1-3H_0\ge2-2H_0\ge3/2$.
+The first summand is at most
+$\sqrt{H_0}/(H_0+1/6)^{3/2}\le4/\sqrt3$.
+Now $D_1\le(4/5)(3/5)$, $D_3=0$, and \eqref{threecosts}
+follows.
+
+\paragraph{Case $q\ge1$.}
+Here $D_1\le6/5$.
+Use $a e^{-(q-1)\ell}\le u+q\ell$ and
+$a/d(a)\le(1+2q\ell)/(2q-1)$.
+Since $qt_0(u+q\ell)\le(3/5)(1+6q\ell/5)$,
+\eqref{D2} gives
+\begin{equation}\label{highD}
+ D_2\le\frac{18}{25(q+2)}\left(\frac1{2q-1}+\frac12\right)
+ \sup_{s\ge0}(1+4qs/3)^3 e^{-4s}
+ =\frac{18}{25(q+2)}\left(\frac1{2q-1}+\frac12\right)
+ q^3 e^{3/q-3}.
+\end{equation}
+In combining the factors use $4q/(2q+1)\le4q/3$.
+The prefactor decreases and $q^3 e^{3/q-3}$ increases.
+Using opposite endpoints on $[1,3/2]$, $[3/2,2]$, $[2,3]$
+gives $D_2\le0.45,0.38,0.55$, respectively.
+By \eqref{D3} the corresponding bounds on $D_3$ are
+$1/4+3(q-1)/4$, $3/5$, $3/4$. Each sum in \eqref{threecosts}
+is strictly below $1+q$.
+Finally for $q\ge3$ use
+$a e^{-(q-1)\ell}\le u+q/(q-1)$ and $a/d(a)\le1/(q-1)$
+in \eqref{D2}. Then
+$D_2\le2(3/5+(18/25)(3/2))^2/5<1.13$ and $D_3\le1$.
+This completes the corner proof and hence Theorem~\ref{four}.
+
+\section{A low-confidence solution in every higher dimension}
+
+There is also a uniform region at the other end of the odds
+range. It includes thresholds up to $1/(n-1)$ for $n\ge8$.
+Here the leader slope never meets the runner slope before exit.
+
+\begin{theorem}\label{low}
+Let $n\ge5$ and $\theta=\min(1,(n-4)/4)$. If
+\[
+           \frac1n<b\le\frac1{n-\theta},
+\]
+always following a leader is optimal for every prior with $n$
+positive entries. In continuation the minimum is
+$(H_L-G)/S$ with \eqref{hl}.
+\end{theorem}
+
+\begin{proof}
+We have $1/(n-1)<q\le1/(n-1-\theta)\le4/15$.
+On any cap write $r=s/T$ and $\kappa=(2q+1)h-1$. Then
+\[
+      0<D/s=q/r-1\le\theta q,\qquad
+      1/(n-1)\le r<q .
+\]
+First consider the cap path ending at $(u,u,z_4,\ldots,z_n)$
+in normalized coordinates. Until its endpoint $h\ge2$.
+For $W=s^2L$, \eqref{Lode} reads
+\[
+ D W'+(\kappa-2D/s)W=(1+r)^2(1-hr)T\le T\le1+u .
+\]
+Thus $u^2\lambda\le(1+u)/(1+(4-2\theta)q)$.
+Since $u<U\le(4-2\theta)q$ and $J(u)\ge1/(2qu^2)$,
+\begin{equation}\label{smallgap}
+ \frac{P(u)}{J(u)}
+ \le \frac{2q}{1+(4-2\theta)q}\le\frac8{29}.
+\end{equation}
+Indeed subtract $u/(1+u)$ from the bound for $u^2\lambda$.
+The last inequality follows by taking $n=5,6,7$ separately
+and using $q\le1/6$ thereafter.
+
+For $u\le v<U$ use $I(v)=((U-u)/(U-v))^{2q/(1-q)}$.
+The exponent is strictly below one. Since
+$-J'(v)\le 2J(u)/u$ and $d(u)/u\le\theta q$,
+\[
+  \int_u^U I(v)(-J'(v))\,dv
+       \le J(u)\frac{2\theta q}{1-3q}\le\frac23 J(u).
+\]
+The last step uses $4\theta\le n-4$.
+Now $(I(P-J))'=-I J'$ and $8/29+2/3<1$, so $P<J$
+and $P'>0$ throughout. Also $P<Q$: otherwise the increasing
+$P$ would exceed the decreasing $Q$ somewhere and eventually
+exceed $J$, as $Q(U-)=J(U)$. This proves the leading signs
+of \eqref{table} using only its first row.
+
+It remains to propagate the other curvatures along the caps.
+For $h\ge2$ let $V_0=s^2L'$ and write the right side of
+\eqref{Lode} as $F_s=(1+r)^2(T-hs)/s^2$. Within each stage
+$F_s'\ge-2F_s/s$, since $T-hs$ is constant and $r$ increases.
+Differentiation gives
+\[
+ D V_0'+((3q+1)h-2q/r)V_0=s^2 F_s'\ge-2/r .
+\]
+The coefficient is at least $4q$ and $1/r\le(1+q)/q$.
+The initial derivative is nonnegative, and at releases
+$L'$ can only jump upwards since $F_s$ increases and $\kappa$
+decreases. Hence $-q V_0\le(1+q)/(2q)$.
+
+For a fixed released target $z$, let $B_j=\partial_j L$.
+Writing $A_0=(1+r)^2/s$, differentiation of \eqref{cap}
+gives
+\[
+ D B_j=-A_0-qL-(q+1)K_j,\qquad
+ D B_j'+\kappa B_j=-A_0'-q L'.
+\]
+Here $K_j'=hB_j$. At release $K_j=L$, so $B_j<0$.
+It is continuous at subsequent joins by the first identity.
+Since $-s^2 A_0'=1+(2h-1)r^2+2hr^3\le1+2q(1+q)$,
+\[
+ s^2(-A_0'-qL')\le1+2q(1+q)+\frac{1+q}{2q}
+       \le\kappa\,\frac{1+q}{2q}.
+\]
+Thus $B_j\le(1+q)/(2qz^2)$ since $s\ge z$, and the same
+bound holds for $r_j=B_j-1/T^2$.
+
+On the final stage $h=1$ the same bound on $r_j$ follows
+from \eqref{rprop} and $qP'\ge q^2|Q'|\ge(1-q)/T^2$.
+Indeed the flow estimate before Section~4.3 still applies.
+For the last inequality here, $1-q<q/v$ and
+$(1+q)(1+1/v)^2\ge1+(1-q)/2+3/(2v)$ since $v<4/11$
+(with the endpoint interpreted by continuity).
+Equation \eqref{M} now propagates nonnegativity in all stages.
+The prefix argument, \eqref{hl} and \eqref{verify} prove the
+claim with the same leader construction.
+\end{proof}
+
+\section{Scope}
+
+Four cells give a full solution below the previous
+high-confidence range, including the case $b<1/3$ where
+grouping the last two cells could cause immediate false exit
+in the grouped problem. In higher dimensions the sign change
+in \eqref{limitcorner} rules out a universal solution based
+solely on the top two current ranks. It leaves open how to
+continue optimally after entering a region of strict improvement,
+whether further ranks are ever required, and exact single-cell
+attainment for general $n\ge5$ at arbitrary confidence.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{PR}
+E. Posner and H. Rumsey.
+Continuous sequential decision in the presence of a finite
+number of hypotheses. \emph{IEEE Transactions on Information
+Theory} 12 (1966), 248--255.
+\bibitem{Z}
+K. Sh. Zigangirov. On a problem in optimal scanning.
+\emph{Theory of Probability and its Applications} 11 (1966), 294--298.
+\bibitem{ERZ}
+P. A. Ernst, L. C. G. Rogers and Q. Zhou.
+When is it best to follow the leader?
+\emph{Stochastic Processes and their Applications} 130 (2020),
+3394--3407. \href{https://arxiv.org/abs/1804.05479}{arXiv:1804.05479}.
+\bibitem{M}
+M. Murtinu. \emph{Stochastic optimal control for problems
+arising in data science}. PhD thesis, University of Bath (2023).
+\href{https://purehost.bath.ac.uk/ws/portalfiles/portal/289631902/ThesisMurtinu.pdf}{Chapters 2--3}.
+\bibitem{DET}
+H. Doerks, E. Ekstr\"om and T. Tolonen-Weckstr\"om.
+The Brownian scanning problem over a fixed horizon.
+\href{https://arxiv.org/abs/2612.07553}{arXiv:2612.07553}.
+\bibitem{ten}
+Optimal switching in Brownian search.
+Companion research manuscript, round 10 (2026).
+\end{thebibliography}
+\medskip
+\noindent\small\textit{Provenance.} AI-generated research manuscript.
+Internal mathematical review only. Independent review and formal
+verification remain outstanding.
+\end{document}

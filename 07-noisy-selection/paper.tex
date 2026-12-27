@@ -1,0 +1,620 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.09in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143856}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdftitle={Sharp comparison costs for noisy multiselection}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Noisy multiselection}
+\fancyhead[R]{\small\color{ink}Search and ranking}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Sharp comparison costs for noisy multiselection\par}
+\vspace{7pt}
+{\small Research manuscript \quad $\cdot$ \quad 27 December 2026}
+\end{center}
+
+\begin{abstract}
+A comparison of two distinct items is independently reversed
+with probability $p<1/2$. We determine the leading expected cost
+of finding $r$ equally spaced ranks up to rank $k$ among $n$
+items, with worst-case error $\delta\to0$. For $k\le n/2$ or
+$r\ge2$ the answer is
+$n\log(k/\delta)/D+k\log r/C$ to relative error $o(1)$,
+where $D$ is the divergence between opposite comparisons and
+$C$ the information capacity of a comparison. The same cost
+suffices to return every induced rank class. The result includes
+single selection, unordered and ordered retrieval, and sorting
+at small error. A conditional independence argument forces
+local comparisons even when the output consists of a single
+label. A separate entropy argument charges comparisons crossing
+rank blocks without charging the local ones again.
+\end{abstract}
+
+\section{Statement}
+
+There is an unknown strict total order on $n$ labeled items,
+with rank one best. A query compares two items. The answer is
+reversed with a fixed probability $p\in(0,1/2)$ independently
+at each query, including repetitions. Algorithms may randomize
+and stop adaptively. We minimize the worst-case expected number
+of queries subject to probability of any output error at most
+$\delta$ on every order. Set
+\[
+  C=\log2+p\log p+(1-p)\log(1-p),\qquad
+  D=(1-2p)\log((1-p)/p).
+\]
+All logs are natural. For $1\le r\le k\le n$ put
+$Q=\{\lceil jk/r\rceil:1\le j\le r\}$.
+The basic output is the label at each requested rank. The
+partition output also assigns every remaining label to the
+correct open interval between successive requests or outside
+their range.
+
+\begin{theorem}\label{main}
+Along every sequence $n\to\infty$, $\delta\to0$, for either
+output, the optimal expected cost is
+\begin{equation}\label{mainformula}
+ (1+o(1))\left(\frac{n\log(k/\delta)}{D}
+                         +\frac{k\log r}{C}\right)
+\end{equation}
+if $k\le n/2$ or $r\ge2$. For $r=1$ the formula holds for all
+$k$ with $k$ in the first term replaced by $\min(k,n+1-k)$.
+\end{theorem}
+
+For example, finding just the median costs
+$(1+o(1))n\log(n/\delta)/D$. For $k\le n/2$ the same leading
+cost $n\log(k/\delta)/D$ applies to finding the $k$th item or
+returning the unordered best $k$. Indeed the partition output
+suffices for the latter task, and the proof below gives its
+lower bound separately. The sorted best $k$ cost an additional
+$k\log k/C$ at the precision of \eqref{mainformula}. This
+precision is relative to the sum. A smaller summand need not
+be identifiable when it is of lower order.
+
+\paragraph{Related work.}
+Feige et al.\ \cite{FRPU} developed the classical noisy
+comparison model. See also \cite{Zhu} for noisy function
+computation and \cite{BMW} for selection and partition in
+restricted rounds. Braverman, Mao and Peres \cite{BMP} study
+sorted top-$k$ with a round budget. Gu, Li and Xu \cite{GLX}
+obtain the same leading expression as our single selection bound
+for a threshold of noisy bits. Their queries read individual
+bits, while here the truth of a comparison depends on two ranks.
+Gu and Xu \cite{GX} obtained the sharp
+sorting constant for vanishing error with a suitable choice
+of error sequence, and sharp expected bounds for noisy binary
+search. Our proof uses their idea of separating within-block
+comparisons from the information required to identify the blocks,
+and their sampled-pivot approach. With few requested labels,
+the output itself can have far too little entropy. Our argument
+uses the conditional rank of a reported label under a uniform
+interleaving to recover the missing block information.
+
+\section{Local evidence for a requested rank}
+
+Use a uniform random order for lower bounds and expose the
+algorithm's independent seed as part of the transcript. We can
+generate the order by first assigning the labels uniformly to
+consecutive blocks of prescribed sizes, and then giving the labels
+in each block independent uniform coordinates in $[0,1]$,
+smaller first. Conditional on the assignments, cross-block
+answers do not depend on these coordinates.
+
+\begin{lemma}\label{local}
+Consider a partition into consecutive blocks of sizes $N_b$
+with $\min_b N_b\to\infty$. In each block request a label at
+local rank $a_b$ and write $v_b=\min(a_b,N_b+1-a_b)$.
+Suppose $L\to\infty$, $\delta\to0$, and for every block
+\begin{equation}\label{mass}
+ \log(n/\delta)+\log(v_b/N_b)\ \ge\ L-o(L)
+\end{equation}
+uniformly. If the expected total query count is $O(nL)$,
+the expected number of queries within blocks is at least
+$(1-o(1))nL/D$. 
+\end{lemma}
+
+We need the following elementary posterior fact.
+
+\begin{lemma}\label{atom}
+If independent Bernoulli variables have probabilities $p_i$,
+the probability that their sum equals any specified integer
+is at most
+\[
+  1-c_0\min\left(1,\sum_i\min(p_i,1-p_i)\right)
+\]
+for a numerical $c_0>0$.
+\end{lemma}
+\begin{proof}
+Represent each variable as its more likely outcome unless an
+independent flag of probability $2\min(p_i,1-p_i)$ turns it into
+a fair coin. If any flag is on, the maximum atom is at most
+$1/2$. Bound the probability of no flags by an exponential.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{local} for rank labels]
+We work with the actually sampled coordinates as well as the
+transcript. This joint law will be conditioned in two different
+ways. Fix $0<\alpha<1/4$. For each block take its reported pivot
+and let $z_b$ be its coordinate. If a reported label does not
+belong to its block, choose a fixed label of the block instead,
+using the true block assignments. The resulting success
+probability is still at least $1-\delta$.
+
+Put $w_b=v_b/(N_b L)$, and consider the strips
+$[z_b-w_b,z_b]$ and $[z_b,z_b+w_b]$. Use only blocks in which
+both strips fit. Call a nonpivot outside their union an exterior
+label. The expected number of labels outside the exterior of usable
+blocks is $o(n)$. To see this, on success use the true order statistic
+as pivot. The chance of either endpoint obstruction is at most
+$2/L$ by Markov's inequality for the count in an endpoint strip.
+The expected maximal fraction in any interval of length $2/L$
+is $o(1)$ uniformly for $N_b\ge\min_b N_b\to\infty$.
+For example use a fixed fine mesh, convergence of its empirical
+counts, then refine the mesh. The number of pivots is $o(n)$.
+On failure bound the lost fraction by one.
+
+For an exterior label $i$, consider moving only its coordinate
+to a uniform point $v$ in the strip across the pivot. Count in
+$d_i$ every comparison of $i$ to a label of the same block whose
+coordinate lies between its original coordinate and the far
+endpoint of that strip. Only such answers can change their law.
+Importantly,
+\begin{equation}\label{disjoint}
+         \sum_{i\text{ exterior}} d_i\le Q_{\rm in},
+\end{equation}
+where $Q_{\rm in}$ counts all internal comparisons. For two
+exterior labels on the same side only the one farther from the
+pivot can charge the pair. For labels on opposite exteriors
+neither can. This is the reason for leaving the two strips out
+of the charged population.
+
+Let $R_i(v)$ be the likelihood of the observed transcript at the
+original coordinates divided by that at the changed coordinates.
+On the joint law, except for $o(n)$ labels in expectation, exterior
+labels satisfy
+\begin{equation}\label{good}
+       \frac1{w_b}\int_{\text{opposite strip}}
+                  \log R_i(v)\,dv\le Dd_i+\alpha L .
+\end{equation}
+Here is the detail needed for adaptive queries. For this estimate
+alone, define the strips using the \emph{true} pivot before
+sampling any noise. Fix all true coordinates, assignments and
+random seed. Each log likelihood increment averaged over $v$
+is the fraction of this strip that reverses the order of the
+queried pair times a signed $\log((1-p)/p)$, with positive
+sign for a truthful answer. Its conditional mean is the same
+fraction times $D$. The fraction is predictable. After centering,
+the sum for $i$ is a stopped martingale of second moment bounded
+by a constant times the expected number of comparisons involving
+$i$, by truncation and the martingale isometry. Summing over
+labels and applying Chebyshev gives $O(n/(\alpha^2 L))$ exceptions
+in expectation. Switching to the reported pivots adds at most
+$n\delta$ expected exceptions. Query choices and stopping introduce
+no extra likelihood factors in a fixed transcript.
+
+Suppose along a subsequence $\E Q_{\rm in}\le(1-4\alpha)nL/D$.
+Call a label weak if it is exterior in a usable block, satisfies
+\eqref{good}, has $d_i\le(1-2\alpha)L/D$ and has total query
+degree at most $L^2$, counting repetitions. By \eqref{disjoint},
+Markov's inequality and the total cost assumption, the expected
+number of weak labels is at least $c_\alpha n$ for large $n$,
+where $c_\alpha>0$.
+
+Now fix the transcript and block assignments. Among nonpivots of
+degree at most $L^2$, color the comparison graph greedily using
+at most $\lfloor L^2\rfloor+1$ colors. Subdivide the classes to
+size at most $s=\lceil n/L^2\rceil$. There are at most
+$2\lceil L^2\rceil+2$ classes. Select a largest class in
+\emph{conditional expected weak count}, using only these fixed
+data. When $L^2>n$ use at most $n$ singleton classes. In either
+case the selected class has expected weak count at least
+$c'_\alpha s$ unconditionally, with an empty class allowed if
+no label is eligible. Indeed the number of classes is $O(n/s)$.
+
+Condition also on every coordinate outside that class. The
+remaining coordinates are conditionally independent. The
+transcript likelihood is a product over queries, no factor
+involving two remaining labels. Pivots, strip endpoints and
+all comparison partners are fixed. For each remaining $i$ write
+$p_i$ for the conditional probability of being below its pivot
+in coordinate and $b_i$ for its conditional probability of being
+weak. The following comparison is pointwise in the conditioning:
+\begin{equation}\label{switch}
+ \min(p_i,1-p_i)\ge
+       \tfrac12 w_b e^{-(1-\alpha)L}\, b_i .
+\end{equation}
+Indeed, for each possible weak coordinate $x$ on one side,
+\eqref{good} and Jensen's inequality give an integral of posterior
+density on the opposite strip at least
+$w_b e^{-(1-\alpha)L}$ times the density at $x$. Integrate
+over such $x$, a set of length at most one. The original side
+already has at least its weak mass. Use the side carrying at
+least half the weak mass to obtain \eqref{switch}.
+
+Success prescribes the total number of class members before
+their respective pivots, by summing the required within-block
+counts after subtracting known contributions. By Lemma~\ref{atom}
+and \eqref{switch}, the conditional error is at least
+\[
+ c_0\min\left(1,\tfrac12\min_b w_b\,
+                        e^{-(1-\alpha)L}\sum_i b_i\right).
+\]
+Since $0\le\sum_i b_i\le s$ and its expectation is at least
+$c'_\alpha s$, concavity of the truncated linear function
+(or its chord from zero to $s$) gives
+\[
+ \delta\ \ge\ c''_\alpha
+        \min\big(1,\,s\min_b w_b\,e^{-(1-\alpha)L}\big).
+\]
+The second entry divided by $\delta$ is at least
+$\exp(\alpha L-o(L))/L^3$ by \eqref{mass} and $s\ge n/L^2$.
+This contradicts $\delta\to0$ and proves the bound.
+\end{proof}
+
+\subsection{The unordered set alone}
+
+Suppose only the unordered first $k$ are needed, $k\le n/2$.
+Put $L=\log(k/\delta)$ and $w=\max(1,\lfloor k/L\rfloor)$.
+Omit the $2w$ ranks from $k-w+1$ to $k+w$.
+For a fixed remaining rank $j>k+w$ move the item there to
+rank $s\in\{k-w+1,\ldots,k\}$ by insertion, preserving all
+other relative orders. Denote the original order by $\sigma$
+and the alternative by $\sigma'$. For each $j,s$ this is a
+bijection of orders. Write $e(\sigma,j,s)$ for the probability
+under $\sigma'$ of reporting the original first-$k$ set.
+For fixed $\sigma'$ and $j$, the $w$ original answers are its
+first $k+1$ labels with rank $s$ deleted. They are distinct
+incorrect answers. Thus averaging uniformly in $\sigma,s$
+gives $\E e\le\delta/w$. For $j\le k-w$ insert instead at
+$s\in\{k+1,\ldots,k+w\}$. Now the original answers consist
+of the first $k-1$ labels of $\sigma'$ and its label at $s$.
+The same bound holds.
+
+For each pair of orders the transcript divergence from the
+original to the alternative equals $D$ times the expected number
+of comparisons whose true outcome changes. This follows by the
+likelihood chain rule, since the increments are bounded and
+the expected stopping time is finite. Projecting onto the event
+of returning the original set bounds the divergence below by
+$(1-\delta)\log(1/e)-\log2$. Average in $\sigma,s$ and use
+Jensen. For each $j$ the resulting bound is at least
+$(1-\delta)\log(w/\delta)-\log2$. Every changed comparison
+involves rank $j$ and a rank in the traversed interval. The
+maximal such charge sets over $s$ are disjoint across $j$,
+just as in \eqref{disjoint}. Summation gives the desired bound
+since $2w=o(n)$ and $\log(w/\delta)\ge L-O(\log L)$.
+
+\section{Information outside the blocks}
+
+\begin{lemma}\label{external}
+For $M=o(n)$ prescribed consecutive blocks of sizes $N_b$
+each containing a requested rank, assume $\E Q=O(n\log n)$,
+where $Q$ is the total number of comparisons. The expected
+number of cross-block comparisons satisfies
+\[
+ C\,\E Q_{\rm out}\ \ge\
+       \log\frac{n!}{\prod_b N_b!}-o(n\log n).
+\]
+\end{lemma}
+\begin{proof}
+Let $A$ be the uniform assignment of labels to blocks. Augment
+each comparison by a flag indicating that both labels belong
+to the same block. Connect the endpoints of each flagged pair.
+We first show that the augmented transcript, including the seed,
+leaves $o(n\log n)$ entropy in $A$.
+
+Condition on $A$, the seed and that transcript. Inside any block
+condition further on the relative orders within each connected
+component. All ways of interleaving these component orders remain
+uniform, since each gives the same likelihood for every answer.
+If a requested label is returned in a component of size $s$ in
+a block of size $N_b$, its chance of being at the requested rank
+is at most $s/N_b$. Indeed the component must occupy that position.
+Take $s=0$ for an answer outside its block. Thus $\E(N_b-s)\le
+N_b\delta$ for each block. The number of components there is at
+most $1+N_b-s$. Without conditioning on $A$, the graph is known
+from the augmented transcript. Its component identities need only
+one block index per component, giving conditional entropy at most
+$(M+n\delta)\log M=o(n\log n)$.
+
+To bound information gained, generate the internal orders by
+independent continuous priorities attached to the labels,
+independent of $A$ and the seed. Reveal these priorities for
+free in the information upper bound. An internal answer now has
+zero conditional information once the flag is given. A cross-block
+answer passes through a binary symmetric channel, giving at most
+$C$ nats. The flags themselves have low cost. Given the past,
+a flag is certain for endpoints already connected. On all other
+queries a positive flag merges two components, so there are at
+most $n$ such positives in total. Pad the transcript after stopping
+with deterministic symbols. The next query and whether to stop
+are determined by past answers and seed. By concavity of binary
+entropy $h$, the sum of conditional flag entropies is at most
+\[
+          \E Q\cdot h\big(\E R/\E Q\big),
+\]
+where $R$ counts merges. Indeed use the merge bit instead of the
+flag and apply Jensen with weights given by the probabilities of
+active histories. This is $O(n\log\log n)$ using $\E R\le n$
+and $h(x)\le x\log(e/x)$. The chain rule, first on finite prefixes
+and then by passage to the limit, proves the lemma.
+\end{proof}
+
+\subsection{Combining the charges}
+
+It suffices to argue along subsequences with limiting $k/n$ and
+$\log(1/\delta)/\log n$ in the extended reals, and with total
+expected cost at most a constant times the proposed answer.
+Reflect the order if necessary for a single request.
+If $k=o(n)$, use Lemma~\ref{local} on one block with rank $k$,
+$L=\log(k/\delta)$. The term $k\log r$ is $o(nL)$.
+For $k$ bounded below by a positive fraction of $n$ put
+$L=\log(n/\delta)$, changing the first term by $O(n)$.
+There is a request of depth $\Omega(n)$, using $j=\lfloor r/2
+\rfloor$ if $r\ge2$. The one-block proof suffices when
+$L/\log n\to\infty$ or $r<(\log n)^8$.
+
+In the remaining case let $l=\log n$, $H=\lceil n/l\rceil$.
+Split $[1,k-H]$ into $\lfloor r/l^4\rfloor$ consecutive blocks
+of lengths equal up to rounding. These lengths are
+$\Theta((k/r)l^4)$, so each block has a requested rank within
+$\lceil k/r\rceil$ of its midpoint. Make the rest one block.
+It contains a requested rank within $\lceil k/r\rceil$ of
+$k-H/2$, of local depth at least $H/3$. Thus \eqref{mass} holds
+and all block sizes diverge. The log multinomial coefficient is
+at least
+\[
+ (k-H)(\log r-4\log l-O(1))-O(n)=k\log r-o(n\log n)
+\]
+by bounding each block factorial by its size to its size and
+using $\log(n!)\ge n\log n-n$. Adding Lemmas~\ref{local}
+and \ref{external} proves the lower bound. This argument uses
+only the requested labels.
+
+\section{Upper bound}
+
+We give algorithms in both limiting regimes. This suffices for
+an assertion about the infimum, since any putative violating
+subsequence has a further subsequence with $k/n$ converging.
+All constants in cost bounds may depend on the fixed $p$.
+
+\subsection{Primitives}
+
+A sequential comparison with error at most $\gamma$ stops when
+the signed log likelihood ratio exits
+$(-\log(1/\gamma),\log(1/\gamma))$. Under either truth its
+expected cost is at most
+\[
+          \frac{\log(1/\gamma)+\log((1-p)/p)}{D}.
+\]
+This follows from the likelihood ratio bound for errors and
+the drift $D$ toward the correct boundary, with overshoot of
+at most one step. The drift estimate can first be applied at
+a bounded truncation and then passed to the limit.
+
+On a sorted list of length $s$ we use two noisy searches for
+the insertion gap. For preliminary routing, Theorem~10 and
+Remark~11 of \cite{GX} give error $\gamma$ and expected cost
+\begin{equation}\label{route}
+       (1+o(1))\log s/C+O_p(\log(1/\gamma))
+\end{equation}
+as $s\to\infty$, in natural log units. Here $O_p$ denotes
+dependence of a deterministic constant on $p$. For reliable
+operations use a bound of $O_p(\log(s+1)+\log(1/\gamma))$
+with a deterministic cap. For clarity, form a balanced binary
+tree of intervals of gaps with a downward chain at every leaf.
+At a node check the interval bounds and choose the proper child
+if inside, moving to the parent if outside. At a chain node
+check the leaf bounds and continue down if inside. Use constant
+size independent majorities so the entire step is correct with
+conditional probability at least $9/10$. Each correct step adds
+one to depth of the last common ancestor with the target ray
+minus distance from that ancestor, and a wrong step loses at
+most one. A binomial tail bound makes this progress exceed tree
+height within the stated cap except with probability $\gamma$.
+Return the corresponding gap, using an arbitrary default on
+an unfinished search. The cap applies even to malformed input.
+Repeated insertion thus sorts $s$ items with error at most
+$\gamma$ in $O_p(s\log((s+1)/\gamma))$ comparisons.
+
+\subsection{A small prefix}
+
+Suppose $k=o(n)$ and let $L=\log(k/\delta)$. First note a
+fallback procedure on $s\ge k$ items costing $O_p(sL)$ and
+returning the sorted best $k$ with error at most $\delta/4$.
+Make groups of size at most $k$, full except possibly the last,
+and combine by a balanced binary tree padded with empty groups.
+At every merge keep the best $k$ of at most $2k$ labels, or all
+if fewer. Deterministic linear-time selection and partition use
+at most $B k$ noiseless comparisons for a constant $B$.
+For example, grouping by fives and selecting the median of
+the group medians gives recursive sizes at most $\lceil s'/5
+\rceil$ and $7s'/10+O(1)$ on an input of size $s'$.
+At height $h\ge1$ above the leaves use independent majorities
+with error $\delta/(16 B k^2 2^h)$ per comparison, capping
+the number of simulated comparisons even on inconsistent data.
+Only the at most $k$ nodes per height containing true best-$k$
+labels among their original leaves need to be correct. Their
+failure probabilities sum to at most $\delta/16$. The cost
+is $O_p(s\sum_{h\ge1}2^{-h}(L+h))$. Finish by reliable sorting
+of the final $k$ with error at most $\delta/16$.
+
+Now sample uniformly without replacement
+\[
+        a=\left\lceil k\min\{\sqrt{n/k},L\}\right\rceil
+\]
+items. Eventually $k<a=o(n)$. Sort these with error at most
+$\delta/10$, costing $o(nL)$ since $\log(a/\delta)=O(L)$.
+Use their $(k+1)$st item as pivot. Keep all sampled items.
+For each remaining item use one sequential comparison with
+error $\delta/(10k)$ to decide whether it beats the pivot.
+Keep the putative winners. Provided the sample order was correct,
+no best-$k$ label is lost except with probability at most
+$\delta/10$ by a union bound. The expected number kept is at
+most
+\[
+        a+(k+1)(n+1)/(a+1)+n\delta/10+n\delta/(10k)=o(n),
+\]
+using the unconditional mean of the true sample order statistic
+and charging all items on a sample error. Apply the fallback to
+the survivors. Everything discarded belongs after rank $k$ on
+success. The sequential comparisons cost at most $n(L+O_p(1))/D$
+in expectation and all other costs are $o(nL)$.
+
+\subsection{A macroscopic prefix}
+
+Assume $k/n$ is bounded away from zero. Write $l=\log n$,
+$L=\log(n/\delta)$ and
+\[
+       m=\min\{\lceil n/l^6\rceil,\lceil r l^6\rceil\},
+       \quad a=\min\{m,\lceil (k/n+1/l)m\rceil\},
+       \quad b=\lceil l^{10}\rceil .
+\]
+Use error $\gamma_*=\delta/(100n^5)$ per reliable insertion
+or repair. There will be fewer than $10n^2$ such operations,
+including fallbacks. Each has deterministic cost $O_p(L)$.
+Use fresh randomness and noise in all calls.
+
+\paragraph{Pivots and preliminary routing.}
+Reliably sort a uniform sample of $m$ pivots, at cost $o(nL)$.
+Use the first $a$ of these to define $a+1$ open cells, with
+sentinels at the ends. Treat all other labels, including unused
+sample items, as ordinary items. If $a<m$, first compare each
+ordinary item with pivot $a$ by a majority with error at most
+$l^{-25}$. Put predicted losers in the tail cell and route the
+rest by \eqref{route} on the $a$ pivots, with error $l^{-25}$
+and cap $\lceil l^{30}\rceil$ (default to an arbitrary cell).
+If $a=m$, route every ordinary item directly by \eqref{route}.
+On a correct pilot sort the cap adds error $O_p(l^{-29})$
+by Markov. The expected number wrongly routed, counting every
+item on pilot failure, is $O_p(n l^{-25})$.
+
+The $a$th true sample rank has mean $a(n+1)/(m+1)$.
+For $a<m$ this and the majority error bound give at most
+$k+o(n)$ expected full routes, counting pilot failure separately.
+If $a=m$ then $k=n-o(n)$. The capped cost on pilot failure
+contributes at most $n\lceil l^{30}\rceil m\gamma_*=o(n)$
+in expectation. Since $\log a\le\log r+O(\log l)$,
+the expected preliminary cost, including majorities, is at most
+\begin{equation}\label{pre}
+                    k\log r/C+o(nL).
+\end{equation}
+
+\paragraph{Certification.}
+In each cell divide its provisional items arbitrarily into
+groups of size $b$ with one possible smaller group. Sort each
+group by mergesort with majorities, giving failure probability
+at most $l^{-5}$ per group at total cost $O_p(n(\log l)^2)$.
+Verify each proposed chain, including the two bounding pivots
+when present, by sequential comparisons of consecutive entries
+with error $\delta/(100n)$ per edge. A rejected chain sends
+all its items to repair. There are at most $n/b+a+1=o(n)$
+groups and at most $n+o(n)$ edges. Thus verification costs at
+most $(1+o(1))nL/D$ in expectation. With probability at least
+$1-\delta/40$ all its answers are truthful for large $n$.
+On that event and correct pilot sorting, all retained chains
+are in their correct cells and in true order.
+
+The expected number of items sent to repair is $o(n)$. Charge
+at most $b$ per wrong route, at most $nl^{-5}$ in expectation
+for bad group sorts, and at most $b$ per false rejection of
+a correct edge. Use reliable insertion search on the pivot list
+to assign every repair item to its true cell at expected total
+cost $o(nL)$. Cell sizes now give all pivot ranks.
+
+\paragraph{Finishing the answer.}
+If $a<m$ and the computed rank of pivot $a$ is below $k$
+numerically, sort the entire input reliably. The probability
+of this fallback is $o(1)$. Indeed the number of sample labels
+among the best $k$ has mean $km/n$ and variance at most $m$,
+so the chance of at least $a$ is at most $l^2/m=o(1)$.
+The total failure probability of the high-confidence operations
+is also $o(1)$. Otherwise we need only cells containing requested
+ranks. If $a<m$ these exclude the tail. If $a=m$ they may
+include it.
+
+With probability $1-o(1)$ every gap of the original full sample,
+including its ends, contains at most $G=\lceil 4n l/m\rceil$
+items. Indeed a specified interval of $G$ ranks misses the
+sample with probability at most $e^{-mG/n}$. Take a union bound
+over starting positions. This gap bound applies to all needed
+cells on correct classification without fallback.
+If $m=\lceil r l^6\rceil$, there are at most $rG=o(n)$ items
+in needed cells on that event. Reliably sort those cells.
+
+In the other case $G=O(l^7)=o(b)$. In any needed cell with
+at most one retained chain, reliably insert the repaired items
+into that chain or an empty list. A needed cell with multiple
+retained chains must have received more than $b$ provisional
+items, hence at least $b-G$ wrong routes on the good event.
+Reliably sort these cells from scratch. Their total true size
+is at most $G/(b-G)$ times the number of wrong routes, hence
+$o(n)$. Exceptional events of probability $o(1)$ cost at most
+$O_p(nL)$ in this finishing stage. The expected finishing cost
+is therefore $o(nL)$. Both branches give the full partition
+because a cell without a request lies within one output interval.
+
+A union bound on verification errors and all reliable operations
+gives error below $\delta$. Preliminary errors were charged to
+work, without any requirement that they all be absent. Combining
+the verification cost with \eqref{pre} proves Theorem~\ref{main}.
+
+\section{Scope}
+
+The formula concerns expected queries under a worst-case input
+and vanishing error. It uses independent repeatable comparisons.
+A persistent error on each pair would invalidate the verification
+step. The grid allows an additive entropy charge because many
+disjoint blocks contain a sufficiently deep requested rank. The
+argument here does not give a sharp formula for arbitrary
+irregular rank sets.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{FRPU}
+U. Feige, P. Raghavan, D. Peleg and E. Upfal.
+Computing with noisy information.
+\emph{SIAM Journal on Computing} 23 (1994), 1001--1018.
+\bibitem{Zhu}
+B. Zhu, Z. Wang, N. Ghaddar, J. Jiao and L. Wang.
+On the optimal bounds for noisy computing.
+\href{https://arxiv.org/abs/2306.11951}{arXiv:2306.11951}.
+\bibitem{BMW}
+M. Braverman, J. Mao and S. M. Weinberg.
+Parallel algorithms for select and partition with noisy comparisons.
+\href{https://arxiv.org/abs/1603.04941}{arXiv:1603.04941}.
+\bibitem{BMP}
+M. Braverman, J. Mao and Y. Peres. Sorted top-$k$ in rounds.
+\href{https://arxiv.org/abs/1906.05208}{arXiv:1906.05208}.
+\bibitem{GLX}
+Y. Gu, X. Li and Y. Xu. Tight bounds for noisy computation of
+high-influence functions, connectivity, and threshold.
+\href{https://arxiv.org/abs/2502.04632}{arXiv:2502.04632}.
+\bibitem{GX}
+Y. Gu and Y. Xu. Optimal bounds for noisy sorting.
+\emph{STOC} (2023).
+\href{https://arxiv.org/abs/2302.12440}{arXiv:2302.12440}.
+\end{thebibliography}
+\medskip
+\noindent\small\textit{Provenance.} AI-generated research manuscript.
+Internal mathematical review only. Independent review and formal
+verification remain outstanding.
+\end{document}
